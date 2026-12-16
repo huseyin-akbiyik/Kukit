@@ -30,7 +30,7 @@ async function gonder() {
         // Öğün hatırlatma (D61): kaydırılana kadar panelde durur (Android); aynı etiketle yenisi eskisinin yerine geçer
         requireInteraction: x.kat == 'ogun',
         renotify: x.kat == 'ogun',
-        data: { h: x.h, k: x.k },
+        data: { h: x.h, k: x.k, id: x.id },
       });
   }
   await yaz('gosterilen', [...G].slice(-100));
