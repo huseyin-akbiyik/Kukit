@@ -25,8 +25,8 @@
     <link rel="apple-touch-icon" href="./apple-touch-icon-180x180.png" />
     <!-- Açılış ekranı: sayfa yüklenirken hemen görünsün diye stili burada (main.tsx kısa süre sonra kaldırır) -->
     <style>#splash{z-index:100;color:#fff;background:#6c7075;flex-direction:column;justify-content:center;align-items:center;gap:18px;transition:opacity .28s;display:flex;position:fixed;inset:0}#splash svg{width:120px;height:120px}#splash b{letter-spacing:-.02em;font:700 30px/1 Lora Variable,Georgia,serif}#splash.out{opacity:0;pointer-events:none}@media (prefers-reduced-motion:reduce){#splash{transition:none}}</style>
-    <script type="module" crossorigin src="./assets/index-N8h3FJjK.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-DPhtX5GC.css">
+    <script type="module" crossorigin src="./assets/index-Cn695xy4.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-OM1QdIRt.css">
   <link rel="manifest" href="./manifest.webmanifest"></head>
   <body>
     <div id="splash" role="img" aria-label="LezzApp"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
@@ -62,31 +62,44 @@ var Alan = (() => {
   // src/domain/index.ts
   var index_exports = {};
   __export(index_exports, {
+    ACIK_GUN: () => ACIK_GUN,
     ADIM_PILOT: () => ADIM_PILOT,
     HAREKET: () => HAREKET,
     MENU_ALANLARI: () => MENU_ALANLARI,
     OLCU: () => OLCU,
+    RAF_TAHMIN: () => RAF_TAHMIN,
+    RXR: () => RXR,
     SEMA: () => SEMA,
+    SHELF: () => SHELF,
+    SHELF_KAYNAK: () => SHELF_KAYNAK,
     TAZE: () => TAZE,
     adayUygun: () => adayUygun,
+    adaylar: () => adaylar,
     adimBilgisi: () => adimBilgisi,
     adimSuresi: () => adimSuresi,
     ayniSayac: () => ayniSayac,
     bagCoz: () => bagCoz,
+    balikHedefi: () => balikHedefi,
     baslat: () => baslat,
     bittiMi: () => bittiMi,
     cssAdi: () => cssAdi,
     disaAktarim: () => disaAktarim,
     duraklat: () => duraklat,
+    eksikAletler: () => eksikAletler,
     eksikMiktar: () => eksikMiktar,
+    enIyi: () => enIyi,
     haftaKur: () => haftaKur,
     hataMetni: () => hataMetni,
+    hedefPuani: () => hedefPuani,
     iceAktarim: () => iceAktarim,
     kalanGun: () => kalanGun,
     kalanSn: () => kalanSn,
     kelimeTutar: () => kelimeTutar,
     kisiselBag: () => kisiselBag,
+    kisitNedeni: () => kisitNedeni,
     kokler: () => kokler,
+    malzemeDizini: () => malzemeDizini,
+    malzemeSozcugu: () => malzemeSozcugu,
     menuyuEtkiler: () => menuyuEtkiler,
     metindekiMalzemeler: () => metindekiMalzemeler,
     miktarMetni: () => miktarMetni,
@@ -97,6 +110,7 @@ var Alan = (() => {
     pilotDenetle: () => pilotDenetle,
     pistiGeriAl: () => pistiGeriAl,
     porsiyonCarpani: () => porsiyonCarpani,
+    porsiyonMaliyeti: () => porsiyonMaliyeti,
     profilGuncelle: () => profilGuncelle,
     semaDurumu: () => semaDurumu,
     sonGun: () => sonGun,
@@ -107,6 +121,8 @@ var Alan = (() => {
     tarifHavuzu: () => tarifHavuzu,
     tercihPuani: () => tercihPuani,
     toplamIhtiyac: () => toplamIhtiyac,
+    uygunDegil: () => uygunDegil,
+    yagPuani: () => yagPuani,
     yaz: () => yaz,
     yeterliMi: () => yeterliMi
   });
@@ -223,7 +239,7 @@ var Alan = (() => {
     const L = p.lots;
     if (L == null) return true;
     if (!Array.isArray(L) || !L.every(
-      (x) => x && gunGecerli(x.bd) && (x.son == null || gunGecerli(x.son)) && (x.acildi == null || gunGecerli(x.acildi)) && (x.acikGun == null || Number.isInteger(x.acikGun) && x.acikGun > 0) && (x.tip == null || ["normal", "uht"].includes(x.tip)) && (x.yer == null || ["dolap", "donuk"].includes(x.yer)) && (x.qty == null || Number.isFinite(x.qty) && x.qty > 0)
+      (x) => x && gunGecerli(x.bd) && (x.son == null || gunGecerli(x.son)) && (x.tarihTuru == null || ["stt", "tett"].includes(x.tarihTuru)) && (x.acildi == null || gunGecerli(x.acildi)) && (x.etiketAcik == null || typeof x.etiketAcik === "boolean") && (x.acikGun == null || Number.isInteger(x.acikGun) && x.acikGun > 0) && (x.tip == null || ["normal", "uht"].includes(x.tip)) && (x.yer == null || ["dolap", "donuk"].includes(x.yer)) && (x.qty == null || Number.isFinite(x.qty) && x.qty > 0)
     ))
       return false;
     return !L.length || p.c == null || Math.abs(L.reduce((a, x) => a + (x.qty || 0), 0) - p.c) < 1e-6;
@@ -525,6 +541,29 @@ var Alan = (() => {
     egriCik: "ease-in"
   };
   var OLCU = {
+    "--switch-knob": "#ffffff",
+    "--size-xs": "12px",
+    "--size-caption": "13px",
+    "--size-sm": "14px",
+    "--size-label": "15px",
+    "--size-body": "16px",
+    "--size-action": "17px",
+    "--size-lead": "18px",
+    "--size-section": "20px",
+    "--size-meal": "22px",
+    "--size-lg": "24px",
+    "--size-xl": "26px",
+    "--size-display": "28px",
+    "--size-title": "30px",
+    "--size-hero": "32px",
+    "--motion-quick": "80ms",
+    "--motion-feedback": "120ms",
+    "--motion-fade": "150ms",
+    "--motion-toggle": "180ms",
+    "--motion-reveal": "220ms",
+    "--motion-slide": "240ms",
+    "--motion-enter": "360ms",
+    "--motion-confirm": "420ms",
     "--font-heading": '"Lora Variable", Georgia, serif',
     "--font-body": '"Plus Jakarta Sans Variable", system-ui, sans-serif',
     "--type-title": "700 1.875rem/1.267 var(--font-heading)",
@@ -585,6 +624,76 @@ var Alan = (() => {
     return list;
   }
 
+  // src/domain/aday.ts
+  function adaylar(liste, uygun, oncelik, anahtar, sinir = 144) {
+    const n = liste.length;
+    if (n <= 1e3) return liste.filter(uygun);
+    let h = 2166136261;
+    for (const c of anahtar) h = Math.imul(h ^ c.charCodeAt(0), 16777619) >>> 0;
+    let adim = 1 + (h >>> 8) % (n - 1);
+    const ebob = (x, y) => y ? ebob(y, x % y) : x;
+    while (ebob(adim, n) !== 1) adim++;
+    const secilen = /* @__PURE__ */ new Set();
+    for (let i = 0, k = h % n; i < n && secilen.size < sinir; i++, k = (k + adim) % n) {
+      const r = liste[k];
+      if (uygun(r)) secilen.add(r);
+    }
+    if (secilen.size === sinir) {
+      for (const r of liste) if (!secilen.has(r) && oncelik(r) && uygun(r)) secilen.add(r);
+    }
+    return [...secilen];
+  }
+  function enIyi(liste, puan, esik = -Infinity) {
+    let en = null;
+    for (const r of liste) {
+      const v = puan(r);
+      if (v > esik) {
+        esik = v;
+        en = r;
+      }
+    }
+    return en;
+  }
+  function balikHedefi(kalanGun2) {
+    return Math.min(2, Math.ceil(Math.max(0, kalanGun2) * 2 / 7));
+  }
+
+  // src/domain/menu-puan.ts
+  function hedefPuani(s, o) {
+    const { k, p, hedef: t } = o;
+    if (t && k > 0) {
+      const want = t.p * 4 / t.k, dens = p * 4 / k;
+      s -= Math.max(0, want - dens) * 12 + Math.max(0, dens - want - 0.06) * 6;
+      if (o.ver) s -= Math.max(0, k - (o.kahvalti ? 350 : 550)) / 200;
+      s -= o.bugun() * 1.2;
+      if (o.yarin) s -= o.yarin() * 0.6;
+    } else if (o.spor) s += Math.min(p, 50) / 20;
+    if (!t && o.ver) s += Math.min(p, 40) / 40 - Math.max(0, k - (o.kahvalti ? 350 : 500)) / 150;
+    if (o.koru && !o.spor) s -= Math.max(0, k - 700) / 200;
+    if (t && k > 0) {
+      const nd = t.k * o.pay(), lo = nd / 2, hi = nd / 0.75;
+      if (k < lo) s -= (lo - k) / lo * 5;
+      else if (k > hi) s -= (k - hi) / hi * 5;
+    }
+    return s;
+  }
+  function yagPuani(s, i, spor, doymus, toplam) {
+    if (i.k > 0) {
+      const se = i.sf * 9 / i.k * 100, fe = i.f * 9 / i.k * 100;
+      if (se > 10) s -= (se - 10) / (doymus * (spor ? 2 : 1));
+      if (fe > 45) s -= (fe - 45) / toplam;
+    }
+    return s;
+  }
+  function porsiyonMaliyeti(satirlar, porsiyon, birim, gram, katsayi) {
+    let toplam = 0;
+    for (const x of satirlar) {
+      const miktar = birim(x) === "adet" ? x.q * gram(x) : x.q;
+      toplam += miktar / 1e3 * katsayi(x);
+    }
+    return toplam / (porsiyon || 2);
+  }
+
   // src/domain/hafta.ts
   function haftaKur(o) {
     const bos = [];
@@ -613,7 +722,7 @@ var Alan = (() => {
       return Math.min(
         etiket,
         x.acildi + gun,
-        x.tip === "uht" || Number.isFinite(etiket) ? Infinity : x.bd + tahmin
+        x.tip === "uht" || Number.isFinite(etiket) || x.etiketAcik === true ? Infinity : x.bd + tahmin
       );
     }
     return Number.isFinite(etiket) || x.tip === "uht" ? etiket : x.bd + tahmin;
@@ -644,6 +753,164 @@ var Alan = (() => {
       if (kalan > 0) list.push({ ...x, qty: kalan });
     }
     partiYaz(p, list);
+  }
+
+  // src/domain/raf.ts
+  var RAF_TAHMIN = {
+    "Tavuk göğsü": 2,
+    "Tavuk but": 2,
+    "Hindi göğsü": 2,
+    "Az yağlı kıyma": 2,
+    "Az yağlı kuşbaşı": 3,
+    Antrikot: 3,
+    "Kuzu pirzola": 3,
+    "Kuzu eti": 3,
+    Somon: 2,
+    Levrek: 2,
+    Hamsi: 1,
+    Uskumru: 2,
+    Çipura: 2,
+    Palamut: 2,
+    Karides: 2,
+    Süt: 5,
+    Kefir: 7,
+    Krema: 5,
+    "Lor peyniri": 5,
+    Tofu: 5,
+    Yoğurt: 10,
+    "Süzme yoğurt": 10,
+    Ispanak: 3,
+    Maydanoz: 4,
+    Dereotu: 4,
+    "Taze soğan": 4,
+    Mantar: 4,
+    Çilek: 3,
+    Üzüm: 5,
+    Marul: 5,
+    Roka: 3,
+    Kivi: 7,
+    Brokoli: 5,
+    "Taze fasulye": 5,
+    Avokado: 4,
+    Muz: 5,
+    Ekmek: 3,
+    Lavaş: 4,
+    Yufka: 4,
+    "Dana ciğer": 1,
+    "Balık fileto": 2,
+    Semizotu: 3,
+    Bamya: 3,
+    Enginar: 3,
+    "Hamburger ekmeği": 4
+  };
+  var ACIK_GUN = {
+    Süt: 2,
+    Kefir: 3,
+    Krema: 3,
+    "Lor peyniri": 3,
+    Tofu: 3,
+    Yoğurt: 3,
+    "Süzme yoğurt": 5
+  };
+  var us = "https://www.foodsafety.gov/food-safety-charts/cold-food-storage-charts";
+  var ca = "https://www.canada.ca/en/health-canada/services/general-food-safety-tips/safe-food-storage.html";
+  var kaynaklar = {};
+  function ekle(adlar, urun, url, dolapGun, donukKaliteAy, durum = "taze") {
+    for (const ad of adlar)
+      kaynaklar[ad] = { url, kontrol: "2026-12-17", urun, durum, dolapGun, donukKaliteAy };
+  }
+  ekle(["Tavuk göğsü", "Tavuk but", "Hindi göğsü"], "Çiğ kanatlı parçaları", us, [1, 2], [9, 9]);
+  ekle(["Az yağlı kıyma"], "Çiğ kıyma", us, [1, 2], [3, 4]);
+  ekle(["Antrikot", "Kuzu pirzola"], "Taze biftek veya pirzola", us, [3, 5], [4, 12]);
+  ekle(["Kuzu eti"], "Çiğ kuzu", ca, [2, 4], [8, 12]);
+  ekle(["Somon", "Uskumru"], "Taze yağlı balık", us, [1, 3], [2, 3]);
+  ekle(
+    ["Hamsi", "Çipura", "Levrek", "Palamut", "Balık fileto"],
+    "Taze balık, tür ayrımı yok",
+    us,
+    [1, 3],
+    null
+  );
+  ekle(["Karides"], "Karides", ca, [1, 2], [2, 4]);
+  ekle(["Taze fasulye"], "Taze fasulye", ca, [5, 5], [8, 8]);
+  ekle(["Süt"], "Açılmış süt", ca, [3, 3], null, "acik");
+  ekle(["Yoğurt"], "Açılmış yoğurt", ca, [3, 3], null, "acik");
+  var SHELF_KAYNAK = "Ambalaj öncelikli · kaynaksız değerler uygulama tahminidir";
+  var SHELF = Object.fromEntries(
+    Object.entries(RAF_TAHMIN).map(([n, dolap]) => {
+      const belge = kaynaklar[n] ?? null;
+      return [
+        n,
+        {
+          dolap,
+          acik: ACIK_GUN[n] ?? null,
+          donuk: null,
+          kaynak: belge?.url ?? null,
+          belge,
+          durum: belge?.durum ?? "tahmin",
+          urun: belge?.urun ?? n,
+          kapali: "etiket",
+          dolapEnFazlaC: 4,
+          donukEnFazlaC: -18
+        }
+      ];
+    })
+  );
+
+  // src/domain/arama.ts
+  function malzemeSozcugu(s) {
+    return s === "kiymali" ? "kiyma" : s;
+  }
+  function malzemeDizini(aday, malzeme) {
+    const satirlar = /* @__PURE__ */ new Map();
+    for (const r of aday) {
+      for (const m of malzeme(r)) {
+        for (const k of m.trim().split(/\s+/)) {
+          if (!satirlar.has(k)) satirlar.set(k, /* @__PURE__ */ new Set());
+          satirlar.get(k).add(r);
+        }
+      }
+    }
+    return (s) => {
+      const q = malzemeSozcugu(s);
+      const ilk = satirlar.get(q.split(" ")[0]) ?? /* @__PURE__ */ new Set();
+      if (!q.includes(" ")) return ilk;
+      return new Set(
+        [...ilk].filter((r) => malzeme(r).some((m) => (" " + m + " ").includes(" " + q + " ")))
+      );
+    };
+  }
+
+  // src/domain/uygunluk.ts
+  var RXR = [
+    ["gluten", "G", "Glüten içerir"],
+    ["vegan", "EBSYH", "Hayvansal ürün içerir"],
+    ["vejet", "EB", "Et/balık içerir"],
+    ["laktoz", "S", "Süt ürünü içerir"],
+    ["kuruyemis", "K", "Kuruyemiş içerir"],
+    ["yumurta", "Y", "Yumurta içerir"],
+    ["deniz", "B", "Deniz ürünü içerir"],
+    ["susam", "Z", "Susam içerir"],
+    ["soya", "O", "Soya içerir"]
+  ];
+  function kisitNedeni(rx, bilgi) {
+    if (!rx.length) return "";
+    if (bilgi.unk.length) return "Kontrol edilemeyen malzeme: " + bilgi.unk.join(", ");
+    for (const [k, c, msg] of RXR)
+      if (rx.includes(k) && [...c].some((ch) => bilgi.tg.includes(ch))) return msg;
+    return "";
+  }
+  function eksikAletler(gereken, elde) {
+    return gereken.filter((e) => !e.split("/").some((x) => elde.includes(x)));
+  }
+  function uygunDegil(o) {
+    if (o.reddetti) return "Beğenmediğin yemek (“bir daha önerme” demiştin)";
+    const alet = o.alet();
+    if (alet) return "Gerekli: " + alet;
+    const neden = o.kisit();
+    if (neden) return neden;
+    const ad = o.sevmedigi();
+    return ad ? "Sevmediğin: " + ad : "";
   }
   return __toCommonJS(index_exports);
 })();
@@ -1076,7 +1343,7 @@ const LIB=[
 ['chili-con-carne','Chili con carne',45,'a','','Az yağlı kıyma:200,Haşlanmış barbunya:250,Domates:300,Domates salçası:20,Soğan:1a,Kırmızı biber:1a,Mısır:80,Sarımsak:2a,Kimyon:2,Pul biber:3,Sıvı yağ:10'],
 ['burrito-kasesi','Burrito kasesi',35,'oa','','Pirinç:120,Tavuk göğsü:250,Haşlanmış barbunya:150,Mısır:80,Domates:150,Avokado:0.5a,Limon:0.5a,Kimyon:2,Pul biber:1,Sıvı yağ:10'],
 ['tavuklu-quesadilla','Tavuklu quesadilla',20,'oa','','Lavaş:2a,Tavuk göğsü:200,Kaşar peyniri:80,Kırmızı biber:0.5a,Mısır:60,Kimyon:1,Sıvı yağ:5'],
-['hint-usulu-tereyagli-tavuk','Hint usulü tereyağlı tavuk',40,'oa','','Tavuk göğsü:400,Yoğurt:100,Domates:300,Domates salçası:15,Soğan:1a,Sarımsak:2a,Zencefil:3,Tereyağı:15,Krema:50,Köri:4'],
+['hint-usulu-tereyagli-tavuk','Hint usulü tereyağlı tavuk',40,'oa','','Tavuk göğsü:400,Yoğurt:100,Domates:300,Domates salçası:15,Soğan:1a,Sarımsak:2a,Zencefil:3,Tereyağı:15,Krema:50m,Köri:4'],
 ['nohut-kori','Nohut köri',30,'oa','','Haşlanmış nohut:400,Domates:300,Soğan:1a,Sarımsak:2a,Zencefil:3,Köri:4,Kimyon:2,Zeytinyağı:15,Maydanoz:0.5a'],
 ['hint-usulu-mercimek-dal','Hint usulü mercimek (dal)',35,'oa','','Kırmızı mercimek:140,Domates:200,Soğan:1a,Sarımsak:2a,Zencefil:3,Zerdeçal:2,Kimyon:2,Zeytinyağı:15,Limon:0.5a'],
 ['tavuklu-biryani','Tavuklu biryani',50,'a','','Pirinç:150,Tavuk but:300,Yoğurt:100,Soğan:2a,Sarımsak:2a,Zencefil:3,Köri:4,Zerdeçal:1,Sıvı yağ:15,Maydanoz:0.5a'],
@@ -1090,7 +1357,7 @@ const LIB=[
 ['tavuklu-gyros','Tavuklu gyros',35,'oa','','Tavuk but:350,Yoğurt:150,Lavaş:2a,Domates:150,Soğan:0.5a,Salatalık:1a,Sarımsak:1a,Kekik:1,Zeytinyağı:10'],
 ['yunan-salatasi','Yunan salatası',15,'o','-','Domates:300,Salatalık:1a,Dolmalık biber:1a,Soğan:0.5a,Beyaz peynir:120,Zeytin:40,Zeytinyağı:20,Kekik:1'],
 ['tavuklu-sezar-salata','Tavuklu Sezar salata',25,'oa','','Tavuk göğsü:300,Marul:250,Ekmek:60,Kaşar peyniri:30,Yoğurt:100,Limon:0.5a,Sarımsak:1a,Zeytinyağı:15'],
-['stroganoff','Stroganoff',35,'a','','Az yağlı kuşbaşı:300,Mantar:200,Soğan:1a,Krema:100,Un:10,Tereyağı:10,Sıvı yağ:5'],
+['stroganoff','Stroganoff',35,'a','','Az yağlı kuşbaşı:300,Mantar:200,Soğan:1a,Krema:100m,Un:10,Tereyağı:10,Sıvı yağ:5'],
 ['macar-gulasi','Macar gulaşı',75,'a','','Az yağlı kuşbaşı:300,Patates:300,Soğan:2a,Kırmızı biber:1a,Domates:200,Domates salçası:15,Sarımsak:2a,Kimyon:1,Pul biber:3,Sıvı yağ:15'],
 ['shakshuka','Shakshuka',25,'ko','','Yumurta:4a,Domates:400,Kırmızı biber:1a,Soğan:1a,Sarımsak:2a,Kimyon:2,Pul biber:2,Zeytinyağı:15,Maydanoz:0.5a'],
 ['falafel','Falafel',40,'oa','firin/airfryer+blender','Nohut:140,Soğan:1a,Maydanoz:1a,Sarımsak:3a,Kimyon:3,Un:20,Zeytinyağı:10,Lavaş:2a,Domates:150,Yoğurt:100,Tahin:10'],
@@ -1112,13 +1379,30 @@ const LIB=[
 ["ispanyol-nohut","İspanyol usulü ıspanaklı nohut",25,"oa","","Haşlanmış nohut:350,Ispanak:350,Sarımsak:2a,Zeytinyağı:20,Kimyon:2,Domates:200"],
 ["yunan-limonlu-pirinc","Limonlu ıspanaklı pirinç",35,"oa","","Pirinç:150,Ispanak:300,Soğan:1a,Zeytinyağı:20,Limon:1a,Dereotu:0.25a"],
 ["hint-dal","Zencefilli kırmızı mercimek dal",30,"oa","","Kırmızı mercimek:180,Soğan:1a,Zencefil:8,Zerdeçal:2,Domates:200,Kimyon:2,Zeytinyağı:15"],
+// Aşama 5 · Yerel ve dünya mutfağı uyarlamaları
+["ege-bezelye-ezmesi","Ege usulü dereotlu bezelye ezmesi",18,"ko","","Bezelye:320,Dereotu:0.25a,Limon:0.5a,Zeytinyağı:20,Ceviz:30"],
+["tahinli-elma-ceviz","Tahinli elma ve ceviz tabağı",8,"k","-","Elma:2a,Tahin:50,Ceviz:40,Pekmez:20"],
+["karadeniz-pirasa-kayganasi","Mısır unlu pırasa tavası",25,"ko","","Pırasa:300,Mısır unu:90,Zeytinyağı:20,Pul biber:2"],
+["sumakli-barbunya-ezme","Sumaklı barbunya ezmesi",10,"ko","-","Haşlanmış barbunya:300,Sumak:3,Zeytinyağı:15,Domates:200,Maydanoz:0.25a,Ceviz:30"],
+["antep-nohut-tava","Antep esintili salçalı nohut tavası",18,"koa","","Haşlanmış nohut:400,Biber salçası:25,Kimyon:2,Soğan:1a,Sumak:3,Zeytinyağı:20,Maydanoz:0.25a"],
+["ege-kereviz-nohut","Limonlu nohutlu kereviz",40,"oa","","Kereviz:400,Haşlanmış nohut:300,Havuç:1a,Limon:1a,Zeytinyağı:20,Dereotu:0.25a"],
+["yesil-mercimekli-patlican","Yeşil mercimekli patlıcan silkmesi",50,"oa","","Yeşil mercimek:130,Patlıcan:2a,Domates:300,Sarımsak:2a,Zeytinyağı:20,Nane:2"],
+["karadeniz-lahana-pirinc","Karadeniz esintili pirinçli lahana",35,"oa","","Beyaz lahana:450,Pirinç:120,Soğan:1a,Domates salçası:20,Zeytinyağı:20,Pul biber:2"],
+["meksika-misir-avokado","Meksika esintili mısırlı avokado",12,"ko","-","Avokado:1a,Mısır:160,Haşlanmış barbunya:200,Limon:1a,Domates:180,Kimyon:2"],
+["hint-kirmizi-mercimek-krep","Hint usulü mercimek krebi",55,"ko","ocak+blender","Kırmızı mercimek:160,Zencefil:5,Kimyon:2,Zeytinyağı:15,Taze soğan:2a"],
+["amerikan-muzlu-misir","Muzlu mısır unu pankeki",22,"k","","Mısır unu:100,Muz:2a,Soya sütü:160m,Sıvı yağ:12,Fıstık ezmesi:30"],
+["japon-susam-tofu","Susamlı tofu ve salatalık",15,"ko","","Tofu:300,Salatalık:2a,Susam:20,Zencefil:5,Limon:0.5a,Sıvı yağ:12"],
+["italyan-fasulye-corbasi","İtalyan usulü sebzeli barbunya çorbası",32,"oa","","Haşlanmış barbunya:320,Kabak:1a,Havuç:1a,Domates:250,Sarımsak:2a,Zeytinyağı:20,Kekik:2"],
+["hint-karnabahar-bezelye","Hint usulü bezelyeli karnabahar",30,"oa","","Karnabahar:400,Bezelye:200,Haşlanmış nohut:200,Domates:250,Zerdeçal:2,Kimyon:2,Zeytinyağı:20"],
+["ispanyol-patates-biber","İspanyol usulü biberli patates ve fasulye",35,"oa","","Patates:350,Kırmızı biber:2a,Haşlanmış barbunya:300,Sarımsak:2a,Zeytinyağı:20,Pul biber:2"],
+["levant-pancar-tahin","Tahin soslu pancar ve yeşil mercimek",40,"oa","","Kırmızı pancar:300,Yeşil mercimek:150,Tahin:35,Limon:1a,Sarımsak:1a,Maydanoz:0.25a"],
 ];
 // Popülerlik (2 nişte popüler … 5 ulusal ölçekte en üst; D36). Listede olmayan 3 sayılır. Menüde hafif ağırlık, Tarifler'de sıralama.
 // Dünya mutfağı (D39): tarif → mutfak. Tarifler'de "🌍 Dünya mutfağı" filtresi ve tarif sayfasındaki etiket.
-const DUNYA={"Meksika usulü ezilmiş fasulye":"Meksika","Hint usulü zerdeçallı patates":"Hint","Hindistan cevizli muzlu kinoa":"Brezilya","Limonlu sıcak nohut ve tahin":"Levant","Mantarlı polenta":"İtalyan","İspanyol usulü ıspanaklı nohut":"İspanyol","Limonlu ıspanaklı pirinç":"Yunan","Zencefilli kırmızı mercimek dal":"Hint","Lazanya":"İtalyan","Evde pizza":"İtalyan","Ev yapımı hamburger":"Amerikan","Pankek":"Amerikan","Kahvaltılık krep":"Fransız","Fırında çıtır tavuk (şinitzel)":"Avusturya","Özbek pilavı":"Özbek","Maklube":"Arap","Köri soslu tavuk":"Hint","Ballı soya soslu tavuk":"Uzak Doğu","Humus":"Orta Doğu","Spagetti Bolonez":"İtalyan","Mantarlı risotto":"İtalyan","Minestrone çorbası":"İtalyan","Fırında beyaz peynirli makarna":"İtalyan","Tavuklu fajita":"Meksika","Chili con carne":"Meksika","Burrito kasesi":"Meksika","Tavuklu quesadilla":"Meksika","Hint usulü tereyağlı tavuk":"Hint","Nohut köri":"Hint","Hint usulü mercimek (dal)":"Hint","Tavuklu biryani":"Hint","Çin usulü yumurtalı pilav":"Çin","Kung pao tavuk":"Çin","Tavuklu chow mein":"Çin","Ratatouille":"Fransız","Ispanaklı kiş":"Fransız","İspanyol omleti":"İspanyol","Tavuklu paella":"İspanyol","Tavuklu gyros":"Yunan","Yunan salatası":"Yunan","Tavuklu Sezar salata":"Amerikan","Stroganoff":"Rus","Macar gulaşı":"Macar","Shakshuka":"Orta Doğu","Falafel":"Orta Doğu","Acı ballı kıymalı tatlı patates kasesi":"Amerikan"};
+const DUNYA={"Meksika esintili mısırlı avokado":"Meksika","Hint usulü mercimek krebi":"Hint","Muzlu mısır unu pankeki":"Amerikan","Susamlı tofu ve salatalık":"Japon","İtalyan usulü sebzeli barbunya çorbası":"İtalyan","Hint usulü bezelyeli karnabahar":"Hint","İspanyol usulü biberli patates ve fasulye":"İspanyol","Tahin soslu pancar ve yeşil mercimek":"Levant","Meksika usulü ezilmiş fasulye":"Meksika","Hint usulü zerdeçallı patates":"Hint","Hindistan cevizli muzlu kinoa":"Brezilya","Limonlu sıcak nohut ve tahin":"Levant","Mantarlı polenta":"İtalyan","İspanyol usulü ıspanaklı nohut":"İspanyol","Limonlu ıspanaklı pirinç":"Yunan","Zencefilli kırmızı mercimek dal":"Hint","Lazanya":"İtalyan","Evde pizza":"İtalyan","Ev yapımı hamburger":"Amerikan","Pankek":"Amerikan","Kahvaltılık krep":"Fransız","Fırında çıtır tavuk (şinitzel)":"Avusturya","Özbek pilavı":"Özbek","Maklube":"Arap","Köri soslu tavuk":"Hint","Ballı soya soslu tavuk":"Uzak Doğu","Humus":"Orta Doğu","Spagetti Bolonez":"İtalyan","Mantarlı risotto":"İtalyan","Minestrone çorbası":"İtalyan","Fırında beyaz peynirli makarna":"İtalyan","Tavuklu fajita":"Meksika","Chili con carne":"Meksika","Burrito kasesi":"Meksika","Tavuklu quesadilla":"Meksika","Hint usulü tereyağlı tavuk":"Hint","Nohut köri":"Hint","Hint usulü mercimek (dal)":"Hint","Tavuklu biryani":"Hint","Çin usulü yumurtalı pilav":"Çin","Kung pao tavuk":"Çin","Tavuklu chow mein":"Çin","Ratatouille":"Fransız","Ispanaklı kiş":"Fransız","İspanyol omleti":"İspanyol","Tavuklu paella":"İspanyol","Tavuklu gyros":"Yunan","Yunan salatası":"Yunan","Tavuklu Sezar salata":"Amerikan","Stroganoff":"Rus","Macar gulaşı":"Macar","Shakshuka":"Orta Doğu","Falafel":"Orta Doğu","Acı ballı kıymalı tatlı patates kasesi":"Amerikan"};
 const POP={"Spagetti Bolonez":5,"Hint usulü tereyağlı tavuk":5,"Tavuklu fajita":4,"Tavuklu gyros":4,"Fırında beyaz peynirli makarna":4,"Tavuklu Sezar salata":4,"Stroganoff":4,"Falafel":4,"Shakshuka":4,"Mantarlı risotto":4,"Tavuklu quesadilla":4,"Çin usulü yumurtalı pilav":4,"Erişteli yeşil mercimek çorbası":4,"Alaca çorbası":4,"Mevlana çorbası":4,"Terbiyeli ıspanak çorbası":3,"Mercimekli ıspanak çorbası":3,"Sebzeli pırasa çorbası":3,"Etli buğday çorbası":3,"Terbiyeli şehriye çorbası":3,"Yalancı kelle paça":4,"Tutmaç çorbası":3,"Ekşili köfte":3,"Patates çorbası":2,"Ayran aşı çorbası":3,"Sucuklu kuru fasulye":3,"Kıymalı nohut":3,"İçli köfte (fırında)":5,"Patatesli yeşil mercimek köftesi":4,"İrmikli bulgur köftesi":3,"Fava":3,"Fakir sucuğu":3,"Beyti kebabı (lokanta usulü)":5,"Kıymalı çıtır lavaş ruloları":4,"Fırında soslu köfte patates":5,"Köfteli tencere yemeği":4,"Tepsi kebabı (Hatay usulü)":4,"Püreli köfte (tepsi)":4,"Orman kebabı":3,"Ev usulü İskender":4,"Beğendili köfte":3,"Patates köftesi (Kıbrıs köftesi)":3,"Fırında patlıcan kebabı":3,"Antep tava":4,"Etli bamya":3,"Arnavut ciğeri":2,"Evde lahmacun (lavaşla)":5,"Kıymalı pide":4,"Tantuni (evde)":4,"Ev yapımı hamburger":4,"Etli lahana sarması":4,"Kabak dolması":4,"Soğan dolması":5,"Kuru patlıcan biber dolması":3,"Tavuklu sultan kebabı":5,"Tavuklu çökertme kebabı":5,"Beşamel soslu patatesli tavuk":4,"Püreli tavuk":4,"Kekikli kremalı tavuklu makarna":5,"Köri soslu tavuk":4,"Tavuk kapama":3,"Fırında çıtır tavuk (şinitzel)":4,"Ballı soya soslu tavuk":3,"Fırında patatesli tavuk pirzola":4,"Tavada tavuk kebabı":3,"Tavuklu Belen tava":3,"Evde tavuk döner":4,"Tavuk yahnisi (haşlama)":3,"Tavuklu makarna salatası":4,"Fırında sebzeli balık":4,"Hamsili pilav":3,"Şakşuka":4,"Fırında beşamel soslu karnabahar":4,"Karnabahar mücver":3,"Patatesli ıspanak graten":3,"Yoğurtlu pırasa kavurması":3,"Zeytinyağlı kereviz":3,"Zeytinyağlı enginar":3,"Fırında soslu sebze":3,"Peynirli kabak sandal":3,"Fırında kaşarlı mantar dolması":3,"Meyhane pilavı":4,"Mercimekli bulgur pilavı":4,"Maklube":4,"Arpa şehriye pilavı":4,"Nohutlu pilav":3,"Domatesli pirinç pilavı":3,"Tavuklu keşkek":2,"Lazanya":5,"Kremalı domatesli makarna (tek tencere)":4,"Tepsi mantısı (yufkadan)":4,"Kahvaltılık krep":5,"Pankek":5,"Yoğurtlu pişi":4,"Kuymak (mıhlama)":4,"Sebzeli lavaş omlet":3,"Mayasız patatesli bazlama":3,"Kahvaltılık yumurta salatası":3,"Yumuşacık mayalı poğaça":5,"Dereotlu poğaça":4,"Su böreği tadında peynirli börek":4,"Kıymalı börek (yufkadan)":3,"Kayseri yağlaması":5,"Evde pizza":5,"Yufkadan tepsi pizzası":4,"Haydari":4,"Köz biberli yoğurtlu patates salatası":4,"Patates salatası":4,"Arpa şehriye salatası":4,"Gavurdağı salatası":3,"Mor lahana salatası":3,"Havuç tarator":5,"Acılı ezme":4,"Piyaz":3,"Elmalı pancar salatası":3,"Brokoli salatası":3,"Kuskus salatası":3,"Mevsim salatası":3,"Yoğurtlu semizotu salatası":3,"Fırında sütlaç":5,"Trileçe":5,"Kıbrıs tatlısı":5,"Islak kek":5,"Magnolia":5,"Revani":4,"Şekerpare":4,"İrmik helvası":4,"Muhallebili kadayıf":4,"Mercimek çorbası":5,"Ezogelin çorbası":5,"Yayla çorbası":5,"Domates çorbası":5,"Tarhana çorbası":5,"Mantar çorbası":4,"Tavuk çorbası":4,"Brokoli çorbası":3,"Mercimek köftesi":5,"Fellah köftesi":4,"Etli kuru fasulye":4,"Kuru fasulye":3,"Etli nohut":4,"Nohut yemeği":3,"Yeşil mercimek yemeği":3,"Kısır":5,"Mücver":5,"Karnıyarık":5,"İzmir köfte":5,"Kadınbudu köfte":4,"Sulu köfte":4,"Izgara köfte":4,"Tavuk sote":5,"Fırında tavuk şiş":4,"Tavuk buğu kebabı":3,"Yoğurtlu tavuk salatası":3,"Patates oturtma":4,"Kıymalı patates":4,"İslim kebabı":4,"Hünkâr beğendi":3,"Zeytinyağlı biber dolması":5,"Biber dolması":4,"Zeytinyağlı yaprak sarma":4,"Barbunya pilaki":3,"Özbek pilavı":4,"Pirinç pilavı":5,"Sebzeli bulgur":4,"Patatesli yumurta":4,"Yumurtalı ekmek":4,"Çılbır":3,"Peynirli omlet":3,"Ispanaklı yumurta":3,"Ispanak yemeği":3,"Zeytinyağlı pırasa":3,"Kabak yemeği":3,"Fırın makarna":5,"Patatesli börek":4,"Ispanaklı börek":3,"Peynirli gözleme":3,"Fırında yoğurtlu patates":4,"Fırında palamut":3,"Fırında levrek":3,"Yeşil mercimek salatası":3,"Tavuklu pilav":3};
 // Takma adlar (aramada bulunur; D36)
-const ALIAS={"Spagetti Bolonez":["Bolognese","Spaghetti bolognese","Kıymalı spagetti"],"Mantarlı risotto":["Risotto"],"Minestrone çorbası":["Minestrone","İtalyan sebze çorbası"],"Fırında beyaz peynirli makarna":["Feta pasta","Baked feta pasta"],"Tavuklu fajita":["Fajita"],"Chili con carne":["Chili","Acılı kıymalı fasulye"],"Burrito kasesi":["Burrito","Burrito bowl"],"Tavuklu quesadilla":["Quesadilla","Kesadiya"],"Hint usulü tereyağlı tavuk":["Butter chicken","Murgh makhani","Tikka masala"],"Nohut köri":["Chana masala","Hint usulü nohut"],"Hint usulü mercimek (dal)":["Dal","Daal","Mercimek köri"],"Tavuklu biryani":["Biryani","Hint pilavı"],"Çin usulü yumurtalı pilav":["Fried rice","Kızarmış pilav"],"Kung pao tavuk":["Kung pao","Fıstıklı tavuk"],"Tavuklu chow mein":["Chow mein","Noodle","Çin eriştesi"],"Ratatouille":["Ratatuy"],"Ispanaklı kiş":["Quiche","Kiş"],"İspanyol omleti":["Tortilla de patatas","Patatesli omlet"],"Tavuklu paella":["Paella","Paelya"],"Tavuklu gyros":["Gyros","Souvlaki"],"Yunan salatası":["Greek salad","Horiatiki"],"Tavuklu Sezar salata":["Caesar salad","Sezar salata"],"Stroganoff":["Beef stroganoff","Strogonof"],"Macar gulaşı":["Gulaş","Goulash"],"Shakshuka":["Shakshouka","Yumurtalı şakşuka"],"Falafel":["Nohut köftesi"],"Acı ballı kıymalı tatlı patates kasesi":["Hot honey","Tatlı patates kasesi"],"Ballı soya soslu tavuk":["Teriyaki tavuk"],"Mercimek çorbası":["Kırmızı mercimek çorbası","Limonlu mercimek çorbası"],"Yayla çorbası":["Yoğurt çorbası"],"Domates çorbası":["Sütlü domates çorbası"],"Tarhana çorbası":["Nohutlu erişteli tarhana"],"Tavuk çorbası":["Şehriyeli tavuk suyu çorbası","Tavuklu şifa çorbası"],"Kuru fasulye":["Etsiz kuru fasulye"],"Nohut yemeği":["Etsiz nohut yemeği"],"Mücver":["Kabak mücveri","Fırında kabak mücver"],"Karnıyarık":["Fırında karnıyarık"],"Sulu köfte":["Patatesli sulu köfte"],"Izgara köfte":["Anne köftesi","Tekirdağ köfte"],"Fırında tavuk şiş":["Tavuk çöp şiş"],"Patates oturtma":["Beşamel soslu mantarlı patatesli oturtma"],"Kıymalı patates":["Fırında kıymalı patates"],"İslim kebabı":["Köfteli islim kebabı","Kürdan kebabı"],"Biber dolması":["Kıymalı biber dolması"],"Zeytinyağlı yaprak sarma":["Yaprak sarması"],"Barbunya pilaki":["Zeytinyağlı barbunya"],"Pirinç pilavı":["Şehriyeli pirinç pilavı"],"Sebzeli bulgur":["Sebzeli bulgur pilavı"],"Yumurtalı ekmek":["Kahvaltılık yumurtalı ekmek","Tavada yumurtalı tost"],"Ispanaklı yumurta":["Yumurtalı ıspanak"],"Zeytinyağlı pırasa":["Pırasa yemeği"],"Fırın makarna":["Beşamel soslu fırın makarna"],"Patatesli börek":["Patatesli çıtır börek"],"Ispanaklı börek":["Ispanaklı yufkasız börek"],"Peynirli gözleme":["Krep gözleme"],"Yeşil mercimek salatası":["Yoğurtlu yeşil mercimek salatası"],"Tavuklu pilav":["Tavuk kapama"]};
+const ALIAS={"Hint usulü mercimek krebi":["Masoor dal chilla","Mercimekli krep"],"Antep esintili salçalı nohut tavası":["Gaziantep nohut tava"],"Mısır unlu pırasa tavası":["Pırasa kayganası"],"Muzlu mısır unu pankeki":["Muzlu pancake"],"Zencefilli kırmızı mercimek dal":["Masoor dal"],"Spagetti Bolonez":["Bolognese","Spaghetti bolognese","Kıymalı spagetti"],"Mantarlı risotto":["Risotto"],"Minestrone çorbası":["Minestrone","İtalyan sebze çorbası"],"Fırında beyaz peynirli makarna":["Feta pasta","Baked feta pasta"],"Tavuklu fajita":["Fajita"],"Chili con carne":["Chili","Acılı kıymalı fasulye"],"Burrito kasesi":["Burrito","Burrito bowl"],"Tavuklu quesadilla":["Quesadilla","Kesadiya"],"Hint usulü tereyağlı tavuk":["Butter chicken","Murgh makhani","Tikka masala"],"Nohut köri":["Chana masala","Hint usulü nohut"],"Hint usulü mercimek (dal)":["Dal","Daal","Mercimek köri"],"Tavuklu biryani":["Biryani","Hint pilavı"],"Çin usulü yumurtalı pilav":["Fried rice","Kızarmış pilav"],"Kung pao tavuk":["Kung pao","Fıstıklı tavuk"],"Tavuklu chow mein":["Chow mein","Noodle","Çin eriştesi"],"Ratatouille":["Ratatuy"],"Ispanaklı kiş":["Quiche","Kiş"],"İspanyol omleti":["Tortilla de patatas","Patatesli omlet"],"Tavuklu paella":["Paella","Paelya"],"Tavuklu gyros":["Gyros","Souvlaki"],"Yunan salatası":["Greek salad","Horiatiki"],"Tavuklu Sezar salata":["Caesar salad","Sezar salata"],"Stroganoff":["Beef stroganoff","Strogonof"],"Macar gulaşı":["Gulaş","Goulash"],"Shakshuka":["Shakshouka","Yumurtalı şakşuka"],"Falafel":["Nohut köftesi"],"Acı ballı kıymalı tatlı patates kasesi":["Hot honey","Tatlı patates kasesi"],"Ballı soya soslu tavuk":["Teriyaki tavuk"],"Mercimek çorbası":["Kırmızı mercimek çorbası","Limonlu mercimek çorbası"],"Yayla çorbası":["Yoğurt çorbası"],"Domates çorbası":["Sütlü domates çorbası"],"Tarhana çorbası":["Nohutlu erişteli tarhana"],"Tavuk çorbası":["Şehriyeli tavuk suyu çorbası","Tavuklu şifa çorbası"],"Kuru fasulye":["Etsiz kuru fasulye"],"Nohut yemeği":["Etsiz nohut yemeği"],"Mücver":["Kabak mücveri","Fırında kabak mücver"],"Karnıyarık":["Fırında karnıyarık"],"Sulu köfte":["Patatesli sulu köfte"],"Izgara köfte":["Anne köftesi","Tekirdağ köfte"],"Fırında tavuk şiş":["Tavuk çöp şiş"],"Patates oturtma":["Beşamel soslu mantarlı patatesli oturtma"],"Kıymalı patates":["Fırında kıymalı patates"],"İslim kebabı":["Köfteli islim kebabı","Kürdan kebabı"],"Biber dolması":["Kıymalı biber dolması"],"Zeytinyağlı yaprak sarma":["Yaprak sarması"],"Barbunya pilaki":["Zeytinyağlı barbunya"],"Pirinç pilavı":["Şehriyeli pirinç pilavı"],"Sebzeli bulgur":["Sebzeli bulgur pilavı"],"Yumurtalı ekmek":["Kahvaltılık yumurtalı ekmek","Tavada yumurtalı tost"],"Ispanaklı yumurta":["Yumurtalı ıspanak"],"Zeytinyağlı pırasa":["Pırasa yemeği"],"Fırın makarna":["Beşamel soslu fırın makarna"],"Patatesli börek":["Patatesli çıtır börek"],"Ispanaklı börek":["Ispanaklı yufkasız börek"],"Peynirli gözleme":["Krep gözleme"],"Yeşil mercimek salatası":["Yoğurtlu yeşil mercimek salatası"],"Tavuklu pilav":["Tavuk kapama"]};
 const LIBX=["Yumuşacık mayalı poğaça","Dereotlu poğaça","Su böreği tadında peynirli börek","Fırında sütlaç","Trileçe","Kıbrıs tatlısı","Islak kek","Magnolia","Revani","Şekerpare","İrmik helvası","Muhallebili kadayıf"];
 // Tatlılar öğün sayılmaz: Tarifler'de okunur, plana eklenmez; besin değeri 1 dilim/kase için (değer = tarifin verdiği dilim sayısı)
 const TATLI={'Fırında sütlaç':4,'Trileçe':8,'Kıbrıs tatlısı':9,'Islak kek':8,'Magnolia':6,'Revani':9,'Şekerpare':12,'İrmik helvası':6,'Muhallebili kadayıf':9};
@@ -1275,22 +1559,22 @@ const DUNN={};Object.keys(DUNYA).forEach(k=>DUNN[norm(k)]=DUNYA[k]);const dunyaO
 // Kalıcı adım kimliği, metin, malzeme kimlikleri. Diziliş değişse de kimlikler korunur.
 // Yedi elle doğrulanmış tarifin sayaçları ADIM_PILOT içinde. Diğer bağlar toplu geçişten gelir.
 const TARIF_ADIM = {
-"tahinli-nohut-piyazi":[["s1","Nohudu süz ve yarısını çatalla hafifçe ez.",["m62"]],["s2","Tahini limon suyu, kimyon ve bir kaşık suyla aç.",["m63","m18","m38"]],["s3","Sosu nohuda yedir. İnce kıydığın maydanoz ve taze soğanı kat.",["m62","m34","m61"]]],
-"zeytinli-patates-ezmesi":[["s1","Patatesleri soyup küçük küplere ayır. Üzerini geçecek suyla 15 dk yumuşayana kadar haşla.",["m21"]],["s2","Süzüp sıcakken zeytinyağı ve limon suyuyla iri parçalar kalacak şekilde ez.",["m21","m4","m18"]],["s3","Çekirdekleri çıkarılmış zeytin, kıyılmış dereotu ve pul biberi ekle.",["m68","m60","m10"]]],
-"cevizli-biber-ezmesi":[["s1","Cevizleri bıçakla ince kıy.",["m76"]],["s2","Biber salçasını zeytinyağı ve kimyonla karıştır. Cevizleri ekleyip ez.",["m76","m100","m4","m38"]],["s3","Salatalık ve domatesi dilimleyip ezmeyle servis et.",["m45","m2"]]],
-"pekmezli-karabugday":[["s1","Karabuğdayı yıka. İki buçuk katı suyla kısık ateşte 15 dk pişir.",["m58"]],["s2","Elmayı rendeleyip ekle. Karıştırarak 4 dk daha pişir.",["m75"]],["s3","Ocaktan alıp pekmezi gezdir. Kırılmış cevizle tamamla.",["m72","m76"]]],
-"semizotlu-barbunya":[["s1","Semizotunu yıkayıp kurula, domatesleri küp doğra.",["m128","m2"]],["s2","Sumağı limon suyu ve zeytinyağıyla çırp.",["m108","m18","m4"]],["s3","Süzdüğün barbunyayı sebzelerle karıştırıp sosla harmanla.",["m135","m128","m2"]]],
-"kahvaltilik-kabak":[["s1","Kabağı ince yarım ay doğra. Zeytinyağında geniş tavada 7 dk sotele.",["m22","m4"]],["s2","Süzülmüş nohudu ve ezilmiş sarımsağı ekle. Karıştırarak 5 dk pişir.",["m62","m53"]],["s3","Naneyi avucunda ufalayıp üzerine serp.",["m14"]]],
-"pirinc-unlu-muz":[["s1","Pirinç ununu soğuk soya sütüyle pürüzsüz olana kadar çırp.",["m82","m129"]],["s2","Karıştırarak 8 dk koyulaşana kadar pişir.",["m82","m129"]],["s3","Ocaktan alıp ezdiğin muzu ve tahini yedir, iki kâseye paylaştır.",["m71","m63"]]],
-"yesil-mercimek-borani":[["s1","Mercimeği yıka. Bol suda 25 dk yumuşayana kadar haşla ve süz.",["m32"]],["s2","Soğanı küp doğra, zeytinyağında 4 dk çevir.",["m7","m4"]],["s3","Yıkanmış ıspanağı doğrayıp mercimekle tavaya ekle. Kapağı kapalı olarak 6 dk pişir.",["m32","m29"]],["s4","Sarımsağı ezip yoğurda kat. Ilık yemeğin üzerine gezdir.",["m15","m53"]]],
-"mex-fasulye":[["s1","İnce kıydığın soğanı zeytinyağında 4 dk kavur.",["m7","m4"]],["s2","Süzülmüş barbunya, kimyon ve yarım bardak su ekle. 6 dk karıştırarak pişir ve çatalla ez.",["m135","m38"]],["s3","Dilimlediğin avokadoyu üzerine koyup limon sık.",["m50","m18"]]],
-"hint-patates":[["s1","Patatesleri soy ve küçük küplere ayır.",["m21"]],["s2","Zeytinyağını tavada ılıt. Kimyon ve zerdeçalı kısa süre çevir.",["m137","m38","m4"]],["s3","Patates, bezelye ve yarım bardak su ekle. Kapalı tavada 18 dk yumuşayana kadar pişir.",["m21","m30"]],["s4","İnce doğranmış taze soğanla servis et.",["m61"]]],
-"tropik-kinoa":[["s1","Kinoayı ince süzgeçte yıka. İki katı suyla 15 dk kısık ateşte pişir.",["m44"]],["s2","Muzun yarısını ezip Hindistan ceviziyle kinoaya karıştır.",["m130","m71"]],["s3","Kalan muzu dilimle. Üstüne iri kırılmış yer fıstığı serpiştir.",["m71","m138"]]],
-"levant-fatte":[["s1","Süzdüğün nohudu yarım bardak suyla 6 dk ısıt.",["m62"]],["s2","Tahin, ezilmiş sarımsak ve limon suyunu birkaç kaşık sıcak nohut suyuyla aç.",["m18","m63","m53"]],["s3","Nohutların bir kısmını ezip sosa kat. Kalanı üzerine koyup zeytinyağı ve kimyon ekle.",["m62","m38","m4"]]],
-"italyan-misir-lapasi":[["s1","Mısır ununu dört katı kaynar suya azar azar ekle. Kısık ateşte karıştırarak 18 dk pişir.",["m124"]],["s2","Dilimlediğin mantarları zeytinyağında 6 dk sotele.",["m23","m4"]],["s3","Ezilmiş sarımsağı ve kekiği tavaya ekle, kısa süre çevir. Sıcak lapanın üzerine al.",["m114","m53"]]],
-"ispanyol-nohut":[["s1","Sarımsağı ince dilimleyip zeytinyağında çevir.",["m53","m4"]],["s2","Rendelenmiş domatesi ve kimyonu ekle. 6 dk kıvam alana dek pişir.",["m38","m2"]],["s3","Süzülmüş nohut ve yıkanmış doğranmış ıspanağı kat. Kapağını kapatıp 10 dk pişir.",["m62","m29"]]],
-"yunan-limonlu-pirinc":[["s1","Küçük doğradığın soğanı zeytinyağında 4 dk kavur.",["m7","m4"]],["s2","Yıkanmış ve doğranmış ıspanağı, ardından yıkanmış pirinci ekle.",["m12","m29"]],["s3","Pirincin bir buçuk katı sıcak su kat. Kısık ateşte 15 dk pişir.",["m12"]],["s4","Ocaktan alıp 8 dk demlendir. Limon suyu ve kıyılmış dereotu ekle.",["m18","m60"]]],
-"hint-dal":[["s1","İnce doğranmış soğanı zeytinyağında 4 dk sotele.",["m7","m4"]],["s2","Rendelenmiş zencefil, kimyon ve zerdeçalı katıp kokusu çıkana kadar çevir.",["m136","m137","m38"]],["s3","Doğranmış domates, yıkanmış mercimek ve mercimeğin üç katı suyu ekle. Kısık ateşte 20 dk karıştırarak pişir.",["m6","m2"]]],
+"tahinli-nohut-piyazi":[["s1","Haşlanmış nohudu süz, yarısını çatalla hafifçe ez.",["m62"]],["s2","Tahini limon suyu, kimyon ve bir kaşık suyla aç.",["m63","m18","m38"]],["s3","Sosu nohuda yedir. İnce kıydığın maydanoz ve taze soğanı kat.",["m62","m34","m61"]]],
+"zeytinli-patates-ezmesi":[["s1","Patatesleri soyup küçük küplere ayır. Üzerini geçecek kadar su ekle. Kaynadıktan sonra yaklaşık 15 dk, patatesler yumuşayana kadar haşla.",["m21"]],["s2","Süzüp sıcakken zeytinyağı ve limon suyuyla iri parçalar kalacak şekilde ez.",["m21","m4","m18"]],["s3","Çekirdekleri çıkarılmış zeytin, kıyılmış dereotu ve pul biberi ekle.",["m68","m60","m10"]]],
+"cevizli-biber-ezmesi":[["s1","Cevizleri bıçakla ince kıy.",["m76"]],["s2","Biber salçasını zeytinyağı ve kimyonla karıştır. Kıyılmış cevizi ekleyip çatalla bastırarak salçaya yedir.",["m76","m100","m4","m38"]],["s3","Salatalık ve domatesi dilimleyip ezmeyle servis et.",["m45","m2"]]],
+"pekmezli-karabugday":[["s1","Karabuğdayı yıka. Karabuğdayın hacminin iki buçuk katı kadar su ekle. Kaynayınca kısık ateşte 15 dk pişir.",["m58"]],["s2","Elmayı rendeleyip ekle. Karıştırarak 4 dk daha pişir.",["m75"]],["s3","Ocaktan alıp pekmezi gezdir. Kırılmış cevizle tamamla.",["m72","m76"]]],
+"semizotlu-barbunya":[["s1","Semizotunu yıkayıp kurula, domatesleri küp doğra.",["m128","m2"]],["s2","Sumağı limon suyu ve zeytinyağıyla çırp.",["m108","m18","m4"]],["s3","Haşlanmış barbunyayı süz. Semizotu ve domatesle karıştırıp sosu gezdir.",["m135","m128","m2"]]],
+"kahvaltilik-kabak":[["s1","Kabakları ince yarım ay şeklinde kes. Geniş tavada zeytinyağını ısıtıp kabakları 7 dk sotele.",["m22","m4"]],["s2","Süzülmüş nohudu ve ezilmiş sarımsağı ekle. Karıştırarak 5 dk pişir.",["m62","m53"]],["s3","Naneyi avucunda ufalayıp üzerine serp.",["m14"]]],
+"pirinc-unlu-muz":[["s1","Pirinç ununu soğuk soya sütüyle pürüzsüz olana kadar çırp.",["m82","m129"]],["s2","Orta ateşte sürekli karıştır. Karışım koyulaşıp kabarcıklar çıkana kadar yaklaşık 8 dk pişir.",["m82","m129"]],["s3","Ocaktan alıp ezdiğin muzu ve tahini yedir, iki kâseye paylaştır.",["m71","m63"]]],
+"yesil-mercimek-borani":[["s1","Mercimeği yıka. Bol suda yaklaşık 25 dk haşla. Mercimekler yumuşayınca süz.",["m32"]],["s2","Soğanı küp doğra, zeytinyağında 4 dk çevir.",["m7","m4"]],["s3","Yıkanmış ıspanağı doğrayıp mercimekle tavaya ekle. Kapağı kapalı olarak 6 dk pişir.",["m32","m29"]],["s4","Sarımsağı ezip yoğurda kat. Ilık yemeğin üzerine gezdir.",["m15","m53"]]],
+"mex-fasulye":[["s1","İnce kıydığın soğanı zeytinyağında 4 dk kavur.",["m7","m4"]],["s2","Süzülmüş barbunyayı ve kimyonu kat. Tavanın tabanını kaplayacak kadar sıcak su ekle. 6 dk karıştırarak pişir ve çatalla ez.",["m135","m38"]],["s3","Dilimlediğin avokadoyu üzerine koyup limon sık.",["m50","m18"]]],
+"hint-patates":[["s1","Patatesleri soy ve küçük küplere ayır.",["m21"]],["s2","Zeytinyağını tavada ılıt. Kimyon ve zerdeçalı kısa süre çevir.",["m137","m38","m4"]],["s3","Patatesi ve bezelyeyi kat. Tabanı örtecek kadar sıcak su ekle. Kapak kapalı olarak yaklaşık 18 dk, patatesler yumuşayana kadar pişir.",["m21","m30"]],["s4","İnce doğranmış taze soğanla servis et.",["m61"]]],
+"tropik-kinoa":[["s1","Kinoayı ince süzgeçte yıka. Hacminin iki katı kadar su ekle. Kaynayınca kısık ateşte 15 dk pişir.",["m44"]],["s2","Muzun yarısını ezip Hindistan ceviziyle kinoaya karıştır.",["m130","m71"]],["s3","Kalan muzu dilimle. Üstüne iri kırılmış yer fıstığı serpiştir.",["m71","m138"]]],
+"levant-fatte":[["s1","Haşlanmış nohudu süz. Tencerenin tabanını örtecek kadar su ekleyip 6 dk ısıt. Suyunu sos için ayır.",["m62"]],["s2","Tahin, ezilmiş sarımsak ve limon suyunu birkaç kaşık sıcak nohut suyuyla aç.",["m18","m63","m53"]],["s3","Nohutların bir kısmını ezip sosa kat. Kalanı üzerine koyup zeytinyağı ve kimyon ekle.",["m62","m38","m4"]]],
+"italyan-misir-lapasi":[["s1","Mısır ununun hacminin dört katı kadar su kaynat. Unu çırparak azar azar kat. Kısık ateşte karıştırarak 18 dk pişir.",["m124"]],["s2","Dilimlediğin mantarları zeytinyağında 6 dk sotele.",["m23","m4"]],["s3","Ezilmiş sarımsağı ve kekiği tavaya ekle, kısa süre çevir. Sıcak lapanın üzerine al.",["m114","m53"]]],
+"ispanyol-nohut":[["s1","Sarımsağı ince dilimleyip zeytinyağında çevir.",["m53","m4"]],["s2","Rendelenmiş domatesi ve kimyonu ekle. 6 dk kıvam alana dek pişir.",["m38","m2"]],["s3","Haşlanmış nohudu süz. Ispanağı yıkayıp doğra ve nohutla birlikte tavaya ekle. Kapağını kapatıp 10 dk pişir.",["m62","m29"]]],
+"yunan-limonlu-pirinc":[["s1","Küçük doğradığın soğanı zeytinyağında 4 dk kavur.",["m7","m4"]],["s2","Yıkanmış ve doğranmış ıspanağı, ardından yıkanmış pirinci ekle.",["m12","m29"]],["s3","Pirincin hacminin bir buçuk katı kadar sıcak su ekle. Kısık ateşte 15 dk pişir.",["m12"]],["s4","Ocaktan alıp 8 dk demlendir. Limon suyu ve kıyılmış dereotu ekle.",["m18","m60"]]],
+"hint-dal":[["s1","İnce doğranmış soğanı zeytinyağında 4 dk sotele.",["m7","m4"]],["s2","Rendelenmiş zencefil, kimyon ve zerdeçalı katıp kokusu çıkana kadar çevir.",["m136","m137","m38"]],["s3","Doğranmış domatesi, yıkanmış mercimeği ve mercimeğin hacminin üç katı kadar suyu ekle. Kaynayınca kısık ateşte ara sıra karıştırarak yaklaşık 20 dk pişir. Mercimekler dağılınca ocaktan al.",["m6","m2"]]],
 "menemen":[["s1","Biberleri ince doğra; tavada zeytinyağında 3 dk kavur.",["m3","m4"]],["s2","Domatesleri küp doğrayıp ekle, suyunu biraz çekene kadar 5 dk pişir.",["m2"]],["s3","Yumurtaları kır, tuzunu ekle.",["m1","m5"]],["s4","Karıştırarak ya da karıştırmadan, yumurtalar istediğin kıvama gelene kadar 2-3 dk pişir. Hamileysen ya da yaşlılar ve küçük çocuklar için yumurtayı iyice pişir.",["m1"]]],
 "mercimek-corbasi":[["s1","Mercimeği bol suda yıkayıp süz.",["m6"]],["s2","Soğanı ve havucu küçük doğra; tencerede zeytinyağında 3-4 dk kavur.",["m7","m8","m4"]],["s3","Unu ekleyip 1 dk daha kavur, sonra mercimeği ekle.",["m9","m6"]],["s4","Mercimeğin yaklaşık 5 katı sıcak su ve tuzu ekle; kapağı aralık, kısık ateşte 25 dk mercimek dağılana kadar pişir.",["m6","m5"]],["s5","Kaşıkla ezerek ya da tel çırpıcıyla çırparak pürüzsüz hâle getir.",[]],["s6","Servis ederken üzerine pul biber serp.",["m10"]]],
 "ezogelin-corbasi":[["s1","Mercimek, bulgur ve pirinci birlikte yıkayıp süz.",["m6","m11","m12"]],["s2","Soğanı ince doğra; tencerede biraz yağda 3 dk kavur, salçayı ekleyip 1 dk daha çevir.",["m7","m13"]],["s3","Mercimek, bulgur ve pirinci ekle; üzerine yaklaşık 5 katı sıcak su ve tuz koy.",["m6","m11","m12"]],["s4","Kısık ateşte ara ara karıştırarak 30 dk pişir; koyulaşırsa biraz sıcak su ekle.",[]],["s5","Ocaktan almadan önce nane ve pul biberi ekleyip 1 dk kaynat.",["m14","m10"]]],
@@ -1594,6 +1878,22 @@ const TARIF_ADIM = {
 "shakshuka":[["s1","Soğanı ve kırmızı biberi küçük doğra, sarımsağı ez.",["m43","m7","m53","m10"]],["s2","Tavada zeytinyağında soğan ve biberi 5 dk kavur; sarımsak, kimyon ve pul biberi ekleyip 1 dk çevir.",["m43","m7","m53","m38","m10","m4"]],["s3","Rendelenmiş domates ve tuzu ekleyip 10 dk koyulaşana kadar pişir.",["m2"]],["s4","Sosta her yumurta için bir çukur açıp yumurtaları kır; kapağı kapalı kısık ateşte 5-6 dk, beyazı pişip sarısı akışkan kalana kadar pişir.",["m1"]],["s5","Kıyılmış maydanoz serpip tavada servis et.",["m34"]]],
 "falafel":[["s1","Nohudu bir gece önceden bol suya koy (bu süreye dahil değil); haşlamadan süz.",["m27"]],["s2","Nohut, soğan, maydanoz, sarımsak, kimyon ve tuzu blenderda irmik kıvamına gelene kadar çek; unu katıp 15 dk buzdolabında beklet.",["m27","m7","m34","m53","m38","m9"]],["s3","Fırını ya da airfryer’ı 200 °C’ye ısıt. Ceviz büyüklüğünde yassı toplar yap, zeytinyağı sürüp 20 dk (airfryer’da 14 dk) çevirerek pişir.",["m4"]],["s4","Yoğurt, tahin, tuz ve biraz suyu karıştırıp sosu hazırla; domatesi doğra.",["m2","m15","m63"]],["s5","Isıtılmış lavaşa falafel, domates ve sosu koyup sar.",["m47","m2"]]],
 "aci-balli-kiymali-tatli-patates-kasesi":[["s1","Fırını ya da airfryer’ı 200 °C’ye ısıt. Tatlı patatesi küp doğra, zeytinyağının yarısı ve tuzla harmanla; 25 dk (airfryer’da 18 dk) yumuşayıp kızarana kadar pişir.",["m42","m4"]],["s2","Tavada kalan zeytinyağında kıymayı suyunu çekene kadar 7 dk pişir; ezilmiş sarımsak, tuz ve karabiberi ekleyip 1 dk çevir.",["m31","m53","m4"]],["s3","Balı ve pul biberi karıştırıp acı ballı sosu hazırla.",["m74","m10"]],["s4","Kaselere lor peyniri, tatlı patates ve kıymayı koy.",["m42","m31","m66"]],["s5","Üzerine acı ballı sosu gezdirip doğranmış taze soğan serp.",["m74","m61"]]],
+"ege-bezelye-ezmesi":[["s1","Bezelyeyi kaynar suda 10 dk haşla. Yumuşadığında süz, suyundan biraz ayır.",["m30"]],["s2","Bezelyeyi limon suyu ve zeytinyağıyla çatalla ez. Koyuysa haşlama suyundan azar azar kat.",["m30","m18","m4"]],["s3","İnce kıyılmış dereotu ve iri dövülmüş cevizi üzerine serp.",["m60","m76"]]],
+"tahinli-elma-ceviz":[["s1","Elmaları yıka, çekirdeklerini çıkarıp ince dilimle.",["m75"]],["s2","Tahini pekmezle karıştır. Akışkan olması için azar azar su ekle.",["m63","m72"]],["s3","Elma dilimlerini tabaklara diz, sosu gezdir ve üzerine ceviz kır.",["m75","m76"]]],
+"karadeniz-pirasa-kayganasi":[["s1","Pırasayı iyice yıkayıp ince halkalara kes. Yağın yarısıyla geniş tavada 7 dk çevir.",["m88","m4"]],["s2","Mısır ununu ve pul biberi karıştır. Koyu bir hamur elde edene kadar azar azar su kat.",["m124","m10"]],["s3","Pırasayı hamura karıştır. Kalan yağı tavaya alıp karışımı ince bir kat hâlinde yay.",["m88","m4"]],["s4","Orta ateşte her yüzünü 5 dk pişir. İçinin hamur kalmadığını kontrol edip dilimle.",["m124"]]],
+"sumakli-barbunya-ezme":[["s1","Barbunyayı süz, zeytinyağıyla çatalla ez.",["m135","m4"]],["s2","Domatesi küçük küpler hâlinde doğra. Kıyılmış maydanoz ve sumakla karıştır.",["m108","m2","m34"]],["s3","Ezmeyi geniş bir tabağa yay. Domatesli karışımı üzerine alıp cevizle tamamla.",["m135","m76"]]],
+"antep-nohut-tava":[["s1","Soğanı ince doğra. Sumakla ovup kıyılmış maydanozla karıştır.",["m7","m108","m34"]],["s2","Zeytinyağını tavaya al. Salçayı kimyonla 2 dk çevir.",["m100","m38","m4"]],["s3","Süzülmüş nohudu kat, tabanı örtecek kadar su ekle. Orta ateşte 8 dk pişir, bir kısmını ez.",["m62"]],["s4","Nohudu tabaklara paylaştır, sumaklı soğanla servis et.",["m62","m7"]]],
+"ege-kereviz-nohut":[["s1","Kerevizi soyup küçük küpler hâlinde doğra. Havucu dilimle ve zeytinyağında 4 dk çevir.",["m119","m8","m4"]],["s2","Kerevizi, limon suyunun yarısını ve sebzelerin yarısına gelecek kadar suyu ekle. Kapak kapalı 20 dk pişir.",["m119","m18"]],["s3","Süzülmüş nohudu ekle. Kereviz çatalla kolayca bölünene kadar yaklaşık 8 dk daha pişir.",["m62"]],["s4","Kalan limon suyu ve kıyılmış dereotuyla tamamla.",["m18","m60"]]],
+"yesil-mercimekli-patlican":[["s1","Mercimeği yıkayıp bol suda 20 dk hafif diri kalacak şekilde haşla ve süz.",["m32"]],["s2","Bu sırada patlıcan ve domatesi küp doğra. Sarımsağı dilimle, patlıcanla birlikte zeytinyağında 6 dk çevir.",["m35","m2","m53","m4"]],["s3","Mercimek ve domatesi ekle. Tencerenin kapağını kapatıp kısık ateşte 18 dk pişir. Kurursa biraz sıcak su ekle.",["m32","m35","m2"]],["s4","Patlıcan yumuşayınca tencereyi hafifçe sallayıp üzerine nane serp.",["m14"]]],
+"karadeniz-lahana-pirinc":[["s1","Lahanayı ince kıy. Küp doğranmış soğanı yağda 4 dk kavur, salçayı karıştır.",["m95","m7","m13","m4"]],["s2","Lahanayı ekleyip hacmi azalana kadar 6 dk çevir.",["m95"]],["s3","Yıkanmış pirinci ve pirincin hacminin bir buçuk katı kadar sıcak suyu ekle. Kapak kapalı kısık ateşte 16 dk pişir.",["m12"]],["s4","Pirinç yumuşayınca ocaktan alıp pul biber serp.",["m10"]]],
+"meksika-misir-avokado":[["s1","Avokadonun içini çıkar, limon suyu ve kimyonla iri parçalar kalacak şekilde ez.",["m50","m18","m38"]],["s2","Pişmiş mısırı ve barbunyayı süz, küp doğranmış domatesle karıştır.",["m46","m135","m2"]],["s3","Avokado ezmesini tabaklara yay. Üzerine mısırlı karışımı paylaştır.",["m50"]]],
+"hint-kirmizi-mercimek-krep":[["s1","Yıkanmış mercimeği sıcak suda 30 dk beklet ve süz.",["m6"]],["s2","Mercimeği zencefil ve kimyonla blenderdan geçir. Akışkan bir krep hamuru elde edene kadar azar azar su ekle.",["m6","m136","m38"]],["s3","İnce kıyılmış taze soğanı kat. Yağı partilere ayır, her seferinde tavayı hafifçe yağlayıp hamuru ince bir kat yay.",["m4","m61"]],["s4","Orta ateşte kenarları kalkınca çevir. İki yüzü de kızarıp içi tamamen pişene kadar her krep için yaklaşık 5 dk ayır.",["m6"]]],
+"amerikan-muzlu-misir":[["s1","Muzun yarısını ez. İnce mısır unu ve soya sütüyle karıştırıp 5 dk dinlendir.",["m124","m71","m82"]],["s2","Geniş tavayı hafifçe yağla. Karışımı küçük yuvarlaklar hâlinde dök.",["m25"]],["s3","Orta ateşte her yüzünü yaklaşık 3 dk pişir. İçinin hamur kalmadığını kontrol et. Kalan karışımla tekrarla.",["m124"]],["s4","Üzerine fıstık ezmesi sürüp kalan muzu dilimleyerek ekle.",["m71","m70"]]],
+"japon-susam-tofu":[["s1","Susamı kuru tavada 2 dk karıştırıp tabağa al.",["m117"]],["s2","Tofuyu süz, kurula ve küp doğra. Yağda yüzleri renk alana kadar 7 dk çevir.",["m64","m25"]],["s3","Salatalığı ince dilimle, rendelenmiş zencefil ve limon suyuyla harmanla.",["m45","m136","m18"]],["s4","Ilık tofuyu salatalığın üzerine koy, susam serp.",["m64","m117"]]],
+"italyan-fasulye-corbasi":[["s1","Havuç ve kabağı küçük doğra. Havucu zeytinyağında 5 dk çevir, ezilmiş sarımsağı ekle.",["m22","m8","m53","m4"]],["s2","Kabağı, rendelenmiş domatesi ve kekiği ekle. Sebzelerin üzerini geçecek kadar sıcak su koyup 15 dk kaynat.",["m22","m2","m114"]],["s3","Barbunyayı süz. Bir kısmını çatalla ez, tamamını çorbaya kat ve 6 dk daha pişir.",["m135"]]],
+"hint-karnabahar-bezelye":[["s1","Karnabaharı küçük çiçeklere ayır. Zerdeçal ve kimyonu zeytinyağında kısa süre çevir.",["m65","m137","m38","m4"]],["s2","Karnabaharı ve bezelyeyi ekle. Domatesi rendeleyip kat, tabanı örtecek kadar sıcak su ekle.",["m65","m30","m2"]],["s3","Kapak kapalı 15 dk pişir. Süzülmüş nohudu ekle, karnabahar yumuşayana kadar yaklaşık 6 dk daha pişir.",["m65","m62"]]],
+"ispanyol-patates-biber":[["s1","Patatesi küçük küplere, biberi şeritlere kes. Zeytinyağında 6 dk çevir.",["m21","m43","m4"]],["s2","Dilimlenmiş sarımsak ve pul biberi ekle. Tabanı örtecek kadar su katıp kapağı kapalı 16 dk pişir.",["m21","m53","m10"]],["s3","Süzülmüş barbunyayı kat. Patates yumuşayıncaya kadar yaklaşık 5 dk daha pişir.",["m21","m135"]]],
+"levant-pancar-tahin":[["s1","Yıkanmış mercimeği bol suda yaklaşık 25 dk yumuşayana kadar haşla ve süz.",["m32"]],["s2","Bu sırada pancarı soyup küçük küplere kes. Ayrı tencerede üzerini geçecek suyla yaklaşık 20 dk yumuşayana kadar haşla, süz.",["m126"]],["s3","Tahini limon suyu ve ezilmiş sarımsakla karıştır. Akışkan olana kadar azar azar su kat.",["m63","m18","m53"]],["s4","Pancarı mercimekle harmanla, sosu gezdir ve kıyılmış maydanoz serp.",["m126","m32","m34"]]],
 };
 const STN=Object.fromEntries(LIB.map(([id,n])=>[norm(n),TARIF_ADIM[id].map(row=>row[1])]));
 const stepsOf = (r) => r.y && r.y.length ? r.y : STN[norm(r.n)] || [];
@@ -1850,7 +2150,15 @@ function info(r) {
 }
 let MEMO = null, MEMD = 0;
 const memoRun = (fn) => {
-  if (MEMD++ == 0) MEMO = { w: /* @__PURE__ */ new WeakMap(), s: /* @__PURE__ */ new WeakMap() };
+  if (MEMD++ == 0)
+    MEMO = {
+      w: /* @__PURE__ */ new WeakMap(),
+      s: /* @__PURE__ */ new WeakMap(),
+      oncelik: /* @__PURE__ */ new WeakMap(),
+      protein: /* @__PURE__ */ new WeakMap(),
+      tahil: /* @__PURE__ */ new WeakMap(),
+      ad: /* @__PURE__ */ new Map()
+    };
   try {
     return fn();
   } finally {
@@ -1897,12 +2205,13 @@ const prcOf = (n) => {
   return PRCN.get(norm(n)) || 1;
 };
 function cost(r) {
-  let c = 0;
-  r.i.forEach((x) => {
-    const N = nutOf(x) || [], u = x.u || U(x.n), g = u == "adet" ? x.q * (N[5] || 100) : x.q, t = prcOf(x.n);
-    c += g / 1e3 * TP[t];
-  });
-  return c / (r.s || 2);
+  return Alan.porsiyonMaliyeti(
+    r.i,
+    r.s,
+    (x) => x.u || U(x.n),
+    (x) => nutOf(x)?.[5] || 100,
+    (x) => TP[prcOf(x.n)]
+  );
 }
 const BUDS = [
   ["eko", "Ekonomik", "", "Uygun fiyatl\u0131 malzemeler \xF6ncelikli"],
@@ -1923,17 +2232,7 @@ function labels(I) {
   if (I.p >= 30) L.push("Y\xFCksek protein");
   return L;
 }
-const RXR = [
-  ["gluten", "G", "Gl\xFCten i\xE7erir"],
-  ["vegan", "EBSYH", "Hayvansal \xFCr\xFCn i\xE7erir"],
-  ["vejet", "EB", "Et/bal\u0131k i\xE7erir"],
-  ["laktoz", "S", "S\xFCt \xFCr\xFCn\xFC i\xE7erir"],
-  ["kuruyemis", "K", "Kuruyemi\u015F i\xE7erir"],
-  ["yumurta", "Y", "Yumurta i\xE7erir"],
-  ["deniz", "B", "Deniz \xFCr\xFCn\xFC i\xE7erir"],
-  ["susam", "Z", "Susam i\xE7erir"],
-  ["soya", "O", "Soya i\xE7erir"]
-];
+const RXR = Alan.RXR;
 const fbOf = (n) => (S.fb || {})[norm(n)] || 0;
 function why(r) {
   if (!MEMO) return why0(r);
@@ -1945,31 +2244,25 @@ function why(r) {
 }
 const eqName = (e) => e.split("/").map((x) => (EQ.find((y) => y[0] == x) || [, x])[1]).join(" ya da ");
 function rxWhy(r, P = S.prof) {
-  if (!P || !P.rx.length) return "";
-  const I = info(r);
-  if (I.unk.length) return "Kontrol edilemeyen malzeme: " + I.unk.join(", ");
-  for (const [k, c, msg] of RXR)
-    if (P.rx.includes(k) && [...c].some((ch) => I.tg.includes(ch))) return msg;
-  return "";
+  return P?.rx.length ? Alan.kisitNedeni(P.rx, info(r)) : "";
 }
 function eksikEkipman(r) {
   const eq = S.prof?.eq;
-  if (!eq) return "";
-  return (r.eq || ["ocak"]).filter((e) => !e.split("/").some((x) => eq.includes(x))).map(eqName).join(", ");
+  return eq ? Alan.eksikAletler(r.eq || ["ocak"], eq).map(eqName).join(", ") : "";
 }
 function why0(r) {
   const P = S.prof;
   if (!P) return "";
-  if (fbOf(r.n) == -1) return "Be\u011Fenmedi\u011Fin yemek (\u201Cbir daha \xF6nerme\u201D demi\u015Ftin)";
-  const eksik = eksikEkipman(r);
-  if (eksik) return "Gerekli: " + eksik;
-  if (!P.rx.length && !P.dis?.length) return "";
-  const I = info(r);
-  if (P.rx.length && I.unk.length) return "Kontrol edilemeyen malzeme: " + I.unk.join(", ");
-  for (const [k, c, msg] of RXR)
-    if (P.rx.includes(k) && [...c].some((ch) => I.tg.includes(ch))) return msg;
-  const dis = disList(P.dis), bad = r.i.find((x) => dis.some((d) => disHit(x.n, d)));
-  return bad ? "Sevmedi\u011Fin: " + bad.n : "";
+  return Alan.uygunDegil({
+    reddetti: fbOf(r.n) === -1,
+    alet: () => eksikEkipman(r),
+    kisit: () => rxWhy(r, P),
+    sevmedigi: () => {
+      if (!P.dis?.length) return;
+      const dis = disList(P.dis);
+      return r.i.find((x) => dis.some((d) => disHit(x.n, d)))?.n;
+    }
+  });
 }
 const RED = [
   "Az ya\u011Fl\u0131 k\u0131yma",
@@ -2101,6 +2394,13 @@ function mig(x) {
     }
     if (!["g", "ml", "adet"].includes(p.u)) p.u = "g";
     const cu = CU[canon(p.n)];
+    if (canon(p.n) === "Krema" && cu === "ml" && p.u === "g" && Number.isFinite(p.c)) {
+      p.oncekiGram = { miktar: p.c, partiler: p.lots };
+      p.l = p.c > 0 ? 2 : 0;
+      delete p.c;
+      if (Array.isArray(p.lots))
+        p.lots = Alan.partiler(p).map((lot) => ({ ...lot, qty: void 0 }));
+    }
     if (cu && p.u != cu && p.c == null) p.u = cu;
   });
   if (x.home || x.ex || x.arr) {
@@ -2238,7 +2538,7 @@ function mig(x) {
 function load() {
   let raw = null;
   try {
-    raw = localStorage.getItem("mp1");
+    raw = localStorage.getItem(window.kayitAdi?.() ?? "mp1");
   } catch {
   }
   if (raw) {
@@ -2247,7 +2547,7 @@ function load() {
       if (x && typeof x == "object" && !Array.isArray(x)) {
         if (Alan.semaDurumu(x) == "yeni") {
           try {
-            localStorage.setItem("mp1_yeni", raw);
+            localStorage.setItem(window.kayitAdi?.("mp1_yeni") ?? "mp1_yeni", raw);
           } catch {
           }
           KAYIT.yeni = true;
@@ -2258,7 +2558,7 @@ function load() {
     } catch {
     }
     try {
-      localStorage.setItem("mp1_yedek", raw);
+      localStorage.setItem(window.kayitAdi?.("mp1_yedek") ?? "mp1_yedek", raw);
     } catch {
     }
     KAYIT.bozuk = true;
@@ -2287,7 +2587,7 @@ function save() {
   }
   let sonuc;
   try {
-    sonuc = Alan.yaz(localStorage, "mp1", veri);
+    sonuc = Alan.yaz(localStorage, window.kayitAdi?.() ?? "mp1", veri);
   } catch {
     sonuc = { ok: false, neden: "izin" };
   }
@@ -2296,7 +2596,10 @@ function save() {
     KAYIT.hata = h;
     kayitBildir();
   }
-  if (sonuc.ok) window.bildirimYenile?.();
+  if (sonuc.ok) {
+    window.esitlemeBeklet?.();
+    window.bildirimYenile?.();
+  }
   return sonuc.ok;
 }
 const esc = (s) => String(s).replace(
@@ -2341,7 +2644,7 @@ else{if(tab=='plan')hpush();if(tab!=t)ANIM=tabDir(tab,t);tab=t}GECIS=tmz?1:0;dra
 // Sekmeler arası geçiş yönü (D54): sağdaki sekmeye geçince içerik sağdan, soldakine geçince soldan gelir
 function tabDir(a,b){const i=TABS.findIndex(x=>x[0]==a),j=TABS.findIndex(x=>x[0]==b);return i<0||j<0?'':j>i?'tabr':'tabl'}
 function backNav(fromHist){closeSheets();let ok=true;
-if(OB){if(OB.ed){tab=OB.don||'set';OB=null}else if(OB.s>0){OB.s--;if(!OB.v2&&OB.s==5)OB.s=4;OB.err=null}else if(LOGIN_ON&&!OB.login){OB.login=true;OB.err=null}else ok=false}
+if(OB){if(OB.ed){tab=OB.don||'set';OB=null}else if(OB.s>0){OB.s--;if(!OB.v2&&OB.s==5)OB.s=4;OB.err=null}else if(LOGIN_ON&&OB.dev&&!OB.login){OB.login=true;OB.err=null}else ok=false}
 else if(tab=='det')tab=DPREV||'plan';else if(SUBT(tab))tab=PREV||'plan';else if(tab!='plan')tab='plan';else ok=false;
 if(ok){if(fromHist)HD=Math.max(0,HD-1);else hback(1);ANIM='pop';GECIS=1;draw();scrollTo(0,0)}return ok}
 // Açık onay paneli kendi geçmiş kaydına sahiptir: geri tuşu önce paneli kapatır (Menü ana sayfasındayken de uygulamadan çıkmaz)
@@ -2387,12 +2690,8 @@ function vib(n){if(S&&S.titresimYok)return;try{if(navigator.vibrate)navigator.vi
 // Geliştirme aşaması (D40): uygulama her açılışta ilk tanışmayla (giriş ekranları) başlar, böylece o ekranlardaki
 // değişiklikler görülebilir; sağ üstteki ✕ ile geçilir. Yayına hazır olunca false yapılır: ilk tanışma yalnızca
 // bilgiler hiç girilmemişken görünür (eski davranış).
-const INTRO_DEV=false;// rapor 5.3: yayın düzeni (D71); geliştirirken true yapılabilir
-// Giriş yap ekranı (D48) şimdilik kapalı (D57): uygulama her açılışta doğrudan ilk tanışmayla ("Hoş geldin!") başlar.
-// Ekranın kodu duruyor; true yapılınca geri gelir.
-const LOGIN_ON=false;
-// ✕ ile geçince ad/e-posta boşsa kullanılan deneme bilgileri
-const DEMO_USER={ad:'Deneme',soyad:'Kullanıcı',email:'deneme@lezzapp.com'};
+const INTRO_DEV=true; // Test bitince false yapmak yeterli.
+const LOGIN_ON=INTRO_DEV;
 const QP=['Yumurta','Süt','Yoğurt','Beyaz peynir','Kaşar peyniri','Tereyağı','Domates','Salatalık','Soğan','Sarımsak','Patates','Havuç','Sivri biber','Ispanak','Limon','Muz','Elma','Pirinç','Bulgur','Makarna','Un','Yulaf ezmesi','Ekmek','Kırmızı mercimek','Nohut','Kuru fasulye','Domates salçası','Tavuk göğsü','Az yağlı kıyma','Ton balığı','Zeytin','Bal'];
 // Kısıtlara uymayan ürünler (laktozsuza süt ürünü, vegana hayvansal…) hızlı seçimde gösterilmez (8an)
 const QPN=()=>{const rx=(OB&&OB.d?OB.d.rx:(S.prof||{}).rx)||[];return QP.filter(n=>{const t=(nutOf({n})||[])[4]||'';return!RXR.some(([k,c])=>rx.includes(k)&&[...c].some(ch=>t.includes(ch)))})};
@@ -2401,7 +2700,7 @@ function obStock(n){const a=OB.d.stock,i=a.indexOf(n);if(i<0)a.push(n);else a.sp
 function qpAll(){QPN().forEach(n=>stockSet(n,true));QPO=true;up()}
 function qpTog(n){const p=find(n);stockSet(n,!(p&&LV(p)==2));up()}
 // bd: beden ve hedef tamamlama (Rutin'deki kart): yeni düzenin OB2_BEDEN soruları, sonunda kişisel özet; beden girilmemişse (bt 0) hedef ve hareket boş başlar (profildeki "Orta / Kilomu korumak" yalnız varsayılan)
-function obStart(st,dev,bd){const p=S.prof||{},u=S.user||{},v2=!st&&!obEski();OB={s:st||(S.prof&&!dev&&!v2?1:0),ed:!!st,don:tab,dev:!!dev&&!st,v2,seq:bd?OB2_BEDEN:OB2,bd:!!bd,login:LOGIN_ON&&!st&&!bd,d:{ad:u.ad||'',soyad:u.soyad||'',eq:p.eq?[...p.eq]:['ocak'],ppl:p.ppl||2,day:p.day||'',meals:cp(p.meals||RPRE.evden),gun:{...(p.gun||{})},age:p.age||'',sex:p.sex||'',h:p.h||'',w:p.w||'',bt:p.bt,snk:p.snk===0?0:1,goals:p.bt===0?[]:p.goals?[...p.goals]:p.goal?[p.goal]:[],act:p.bt===0?'':p.act||'',bud:p.bud||'',rx:p.rx?[...p.rx]:[],dis:p.dis||'',stock:[]}};if(st||bd){closeSheets();hpush();ANIM='push'}draw();scrollTo(0,0)}
+function obStart(st,dev,bd){const p=S.prof||{},u=S.user||{},v2=!st&&!obEski();OB={s:st||(S.prof&&!dev&&!v2?1:0),ed:!!st,don:tab,dev:!!dev&&!st,v2,seq:bd?OB2_BEDEN:OB2,bd:!!bd,login:LOGIN_ON&&!!dev&&!st&&!bd,d:{ad:u.ad||'',soyad:u.soyad||'',eq:p.eq?[...p.eq]:['ocak'],ppl:p.ppl||2,day:p.day||'',meals:cp(p.meals||RPRE.evden),gun:{...(p.gun||{})},age:p.age||'',sex:p.sex||'',h:p.h||'',w:p.w||'',bt:p.bt,snk:p.snk===0?0:1,goals:p.bt===0?[]:p.goals?[...p.goals]:p.goal?[p.goal]:[],act:p.bt===0?'':p.act||'',bud:p.bud||'',rx:p.rx?[...p.rx]:[],dis:p.dis||'',stock:[]}};if(st||bd){closeSheets();hpush();ANIM='push'}draw();scrollTo(0,0)}
 // Rutin'deki beden kartı (D71): "Şimdi değil" kartı kapatır (Ayarlar'daki satır kalır)
 function bedenSonra(){S.bdk=1;up()}
 // ---- Giriş yap ekranı (D48; çizim: src/screens/LoginScreen.tsx) ----
@@ -2411,11 +2710,11 @@ function obJoin(){if(!OB)return;OB.login=false;OB.err=null;hpush();ANIM='push';d
 function loginTry(e,p){e=String(e||'').trim();
  if(!EMAIL_RE.test(e))return{f:'email',m:'E-posta adresi geçerli görünmüyor (ör. ad@ornek.com).'};
  if(String(p||'').length<6)return{f:'pw',m:'Şifre en az 6 karakter olmalı.'};
- const U=window.uyelik;if(!U||!U.hazir()){alert('Üyelik sistemi yakında. Şimdilik “Kayıt ol” ile devam edebilirsin.');return null}
+ const U=window.uyelik;if(!U||!U.hazir()){alert('Üyelik sistemi yakında. Şimdilik üye olmadan devam edebilirsin.');return null}
  U.girisEposta(e,p).then(r=>{if(r.hata)alert(r.hata);else U.kim().then(loginOk)});return null}
 // Supabase açıksa (src/services/uyelik.ts, .env) gerçek işlem yapılır; değilse "yakında" denir
 function loginForgot(e){e=String(e||'').trim();const U=window.uyelik;
- if(!U||!U.hazir())return alert('Şifre sıfırlama üyelik sistemiyle birlikte gelecek. Şimdilik “Kayıt ol” ile devam edebilirsin.');
+ if(!U||!U.hazir())return alert('Şifre sıfırlama üyelik sistemiyle birlikte gelecek. Şimdilik üye olmadan devam edebilirsin.');
  if(!EMAIL_RE.test(e))return alert('Önce e-posta adresini yaz, sıfırlama kodunu oraya gönderelim.');
  U.sifreSifirla(e).then(r=>alert(r.hata||e+' adresine şifre sıfırlama e-postası gönderildi.'))}
 // Oturum açıldı (girişten ya da açılışta hatırlanan oturumdan): giriş ekranı kapanır. Profil varsa doğrudan
@@ -2424,7 +2723,7 @@ function loginOk(u){if(!u)return;if(u.email&&!(S.user&&S.user.email))setUser('em
  if(!OB||!OB.login)return;if(S.prof){OB=null;tab='plan';draw();scrollTo(0,0)}else obJoin()}
 // Yasal metinler (ALTYAPI): yayımlanınca kendi sayfalarına açılacak; şimdilik hazırlanıyor
 function legalDoc(k){alert((k=='gizlilik'?'Gizlilik politikası':'Kullanım koşulları')+' hazırlanıyor; yayından önce burada olacak.')}
-function loginGoogle(){const U=window.uyelik;if(!U||!U.hazir())return alert('Google ile giriş yakında. Şimdilik “Kayıt ol” ile devam edebilirsin.');
+function loginGoogle(){const U=window.uyelik;if(!U||!U.hazir())return alert('Google ile giriş yakında. Şimdilik üye olmadan devam edebilirsin.');
  U.saglayici('google').then(r=>{if(r.hata)alert(r.hata)})}
 // Hedef çoklu seçim: çelişen hedef seçilince diğeri kaldırılır
 function obGoal(g){const a=OB.d.goals,i=a.indexOf(g);if(i>=0)a.splice(i,1);else{(GCONF[g]||[]).forEach(c=>{const j=a.indexOf(c);if(j>=0)a.splice(j,1)});a.push(g)}draw()}
@@ -2633,15 +2932,18 @@ let OBT=0;function obPick(k,v){if(k=='day')obDay(v);else obSet(k,v,1);vib();cons
 function obTarget(){const d=OB.d;return target({age:numTR(d.age),sex:d.sex,h:numTR(d.h),w:numTR(d.w),act:d.act,goals:d.goals})}
 function obNext(){if(OB.v2)return obNext2();const e=obErr(OB.s,OB.d);if(e){if(OB.s==5||(OB.s==0&&OB.d.ad.trim())){OB.err=bodyErr(OB.d);draw();const el=document.getElementById('ob-'+OB.err.f);if(el)el.focus();return}return alert(e)}OB.err=null;if(OB.ed||OB.s==OBN-1)return obSave();OB.s++;if(OB.s==5)OB.s=6;hpush();ANIM='push';draw();scrollTo(0,0)}
 function obBack(){backNav()}
-// ✕ (yalnız geliştirme girişinde, D40): ilk tanışmayı geçip uygulamaya girer. Yazılan ad ve soyad korunur; ad boşsa
-// deneme bilgileri kullanılır, e-posta boşsa deneme e-postası. Profil hiç yoksa (ilk açılış) eksik cevaplar
-// ortalama değerlerle tamamlanır ve menü oluşturulur; profil varsa menüye ve ayarlara dokunulmaz.
-function obSkip(){if(!OB||!OB.dev)return;const d=OB.d,u=S.user||{},ad=d.ad.trim();
-const user={ad:ad||DEMO_USER.ad,soyad:ad?d.soyad.trim():DEMO_USER.soyad,email:u.email||DEMO_USER.email};
-if(!S.prof){if(!d.eq.length)d.eq=['ocak'];if(!d.day){d.day='evden';d.meals=cp(RPRE.evden)}const a=numTR(d.age);if(!(a>=14&&a<=100))d.age=30;
- if(bodyErr(d)){d.h=170;d.w=70}if(!d.goals.length)d.goals=['koru'];d.act=d.act||'orta';d.bud=d.bud||'orta';
- d.ad=user.ad;d.soyad=user.soyad;S.user={...u,email:user.email};OB.err=null;obSave();return}
-S.user={...u,...user};OB=null;tab='plan';hback(HD);ANIM='';up();scrollTo(0,0)}
+// Test girişini kapat. Mevcut profil veya programı değiştirme.
+function obSkip(){
+ if(!OB||!OB.dev||PANEL)return;
+ if(!S.prof){
+  // İlk hızlı geçişte kişisel bilgi uydurma, girilmemiş beden alanlarını boş bırak.
+  obStart(0,true);
+  Object.assign(OB.d,{ad:'Misafir',soyad:'',day:'evden',meals:cp(RPRE.evden),bud:'orta',bt:0});
+  obKaydet(obProfil(),true);
+  return;
+ }
+ OB=null;tab='plan';hback(HD);ANIM='';draw();scrollTo(0,0)
+}
 // İlk açılış ekranı React'te: src/screens/OnboardingScreen.tsx
 // Ayarlar ekranı (tema kartı ve günlük hedef dahil) React'te: src/screens/SettingsScreen.tsx
 function thMode(){Theme.set({mode:Theme.get().mode=='dark'?'light':'dark'})}
@@ -2687,7 +2989,7 @@ function planDuzeniniKoru(){
 }
 const planProfili=()=>S.planDuzen?.[S.wk]||S.prof;
 const MEALS=()=>planProfili()?.meals||RPRE.evden;
-const LIM=()=>MEALS().a.l||45,DL=()=>S.dl||(S.dl=DLDEF()),limOf=di=>DL()[di]!=null?DL()[di]:di>=5?0:LIM();
+const LIM=()=>MEALS().a.l||45,DL=()=>S.dl||DLDEF(),limOf=di=>DL()[di]!=null?DL()[di]:di>=5?0:LIM();
 // Gün-öğün tablosu (D56): G["gün-öğün"] = 'ev' | 'yok' o günün varsayılanını değiştirir (tabloda açılan / kapatılan kutu).
 // Öğle "akşamdan kalan" ise ve önceki akşam evde pişmiyorsa götürülecek yemek yoktur: o öğle de yok sayılır.
 const AKT=['ev','hizli','aksam'];
@@ -2736,7 +3038,7 @@ const prevD=di=>(di+6)%7,feedsLunch=di=>!tatilde(di+1)&&slotMode((di+1)%7,1)=='k
 const limTxt=m=>m===0?'Bol vaktim var':m+' dk';
 // Gün süresi değişince: akşam yemeği yeni süreye sığmıyorsa evdeki malzemelerle yapılabilen hızlı bir yemeğe geç (eskisi sığdığı güne kayar)
 // Akşamdan hazırlanan kahvaltı varsa: önce akşam yemeği çözülür (kahvaltı geçici olarak çıkarılır), sonra kahvaltı kalan süreye sığmıyorsa kısa bir hazırlıkla değişir
-function setDL(di,v){v=+v;const d=DL();if(v===LIM()&&di<5)delete d[di];else d[di]=v;const k=di+'-2',r=rOf(S.plan[k]);
+function setDL(di,v){v=+v;const d=S.dl??=DLDEF();if(v===LIM()&&di<5)delete d[di];else d[di]=v;const k=di+'-2',r=rOf(S.plan[k]);
 const pk=prepK(di),pv=pk&&!S.done[pk]?S.plan[pk]:undefined;if(pv!==undefined)delete S.plan[pk];
 const L=[];if(active(di,2)&&r&&!held(k)&&!fits(r,di))L.push(quickFix(di));
 if(pv!==undefined){S.plan[pk]=pv;const b=rOf(pv),n=+pk[0];if(b&&!held(pk)&&!fitsS(b,n,0)){const nb=pick(n,0,new Set([norm(b.n)]));if(nb){degisimTemizle(pk);S.plan[pk]=ensure(nb);L.push(`Yarının kahvaltısı da kısaldı: ${b.n} yerine ${nb.n} (${nb.t} dk).`)}}}
@@ -2789,11 +3091,6 @@ function planTarih(d,w=S.wk||weekKey()){
  return [z.getFullYear(),String(z.getMonth()+1).padStart(2,'0'),String(z.getDate()).padStart(2,'0')].join('-');
 }
 function tatilde(d,w){const t=S.tatil;if(!t)return false;const a=planTarih(d,w);return a>=t.bas&&a<=t.son}
-function kilit(k,nx=false){
- const h=nx?S.next:S;
- if(!h||h.plan[k]==null||(!nx&&S.done[k]))return;
- h.man??={};if(h.man[k])delete h.man[k];else h.man[k]=1;up()
-}
 function korunur(k){
  const r=S.man?.[k]&&rOf(S.plan[k]);
  return !!r&&!rxWhy(r)&&S.wk>=weekKey()
@@ -2854,7 +3151,7 @@ function etkiHesap(profil){
   const sonra=ihtiyac(),artan=Object.keys(sonra).filter(n=>sonra[n]>(once[n]||0)&&!yeter({n,q:sonra[n]},1));
   const kalan=Object.keys(once).filter(n=>!sonra[n]&&find(n)?.l>0);
   const ozet=adlar.length?adlar.length+' öğün etkilenebilir. '+artan.length+' üründe ek ihtiyaç, '+kalan.length+' üründe kullanılmayan stok olabilir. '+(kalan.length?'Depoda kalabilecekler · '+kalan.slice(0,4).join(', '):''):'';
-  return {ozet:ozet||'Mevcut öğünlerde doğrudan bir uyumsuzluk bulunmadı. Tam yenilemede kilitsiz tarifler değişebilir.',hedef:duzen?[]:hedef};
+  return {ozet:ozet||'Mevcut öğünlerde doğrudan bir uyumsuzluk bulunmadı. Tam yenilemede otomatik seçilen tarifler değişebilir.',hedef:duzen?[]:hedef};
  }finally{S=asil}
 }
 function etkiUygula(hedef){
@@ -2963,7 +3260,11 @@ function pool() {
       const r = libR(e);
       return [norm(r.n), r];
     });
-  return Alan.tarifHavuzu(LIBR, S.recipes, norm);
+  const once = MEMO?.havuz;
+  if (once && once.kaynak === S.recipes && once.boy === S.recipes.length) return once.liste;
+  const liste = Alan.tarifHavuzu(LIBR, S.recipes, norm);
+  if (MEMO) MEMO.havuz = { kaynak: S.recipes, boy: S.recipes.length, liste };
+  return liste;
 }
 function ensure(r) {
   let x = S.recipes.find((x2) => r.id && x2.id == r.id || norm(x2.n) == norm(r.n));
@@ -3003,28 +3304,81 @@ function slotOk(r, di, si) {
     sure: () => fitsS(r, di, si)
   });
 }
+const TEMEL_TATLAR = new Set(
+  [
+    "Tuz",
+    "Zeytinya\u011F\u0131",
+    "S\u0131v\u0131 ya\u011F",
+    "Tereya\u011F\u0131",
+    "So\u011Fan",
+    "Sar\u0131msak",
+    "Limon",
+    "Pul biber",
+    "Kimyon",
+    "Domates sal\xE7as\u0131",
+    "Biber sal\xE7as\u0131",
+    "Kekik",
+    "Nane",
+    "Sumak",
+    "Zerde\xE7al",
+    "Zencefil",
+    "\u015Eeker",
+    "Un",
+    "Kabartma tozu"
+  ].map(norm)
+);
+function anaTatlar(r) {
+  const sonuc = /* @__PURE__ */ new Set();
+  for (const x of r.i) {
+    const ad = norm(x.n);
+    if (!TEMEL_TATLAR.has(ad)) sonuc.add(ad);
+    if (sonuc.size === 2) break;
+  }
+  return sonuc;
+}
+function damakSecimi() {
+  if (MEMO?.damak) return MEMO.damak;
+  const say = /* @__PURE__ */ new Map();
+  for (const [key, v] of Object.entries(S.fb || {})) {
+    if (v !== 1) continue;
+    const e = libE(key);
+    const r = S.recipes.find((x) => norm(x.n) === key) || (e ? libR(e) : null);
+    if (!r || isTatli(r) || r.snack) continue;
+    for (const ad of anaTatlar(r)) say.set(ad, (say.get(ad) || 0) + 1);
+  }
+  const tercih = new Set([...say].filter(([, n]) => n >= 2).map(([ad]) => ad));
+  if (MEMO) MEMO.damak = tercih;
+  return tercih;
+}
+function damakPuani(r) {
+  if (!S.fb || fbOf(r.n) !== 0 || isTatli(r) || r.snack) return 0;
+  const tercih = damakSecimi();
+  if (tercih.size) {
+    for (const ad of anaTatlar(r)) if (tercih.has(ad)) return 0.35;
+  }
+  return 0;
+}
 function score(r, di, si, plan) {
   const I = addI(info(r), sideAuto(r, di, si, SIDEP()));
   let s = Math.random() * 1.2 + yogunPuan(r, di, si);
   s += 1.5 * r.i.filter(has).length / r.i.length;
   const T = target();
   s += artanPuan(r, di, si, plan);
-  if (T && I.k > 0) {
-    const want = T.p * 4 / T.k, dens = I.p * 4 / I.k;
-    s -= Math.max(0, want - dens) * 12 + Math.max(0, dens - want - 0.06) * 6;
-    if (hasG("ver")) s -= Math.max(0, I.k - (si == 0 ? 350 : 550)) / 200;
-    const DR = dayRange(), ov = { [di + "-" + si]: r };
-    s -= ratioPen(dayAgg(di, ov), DR) * 1.2;
-    if (si == 2 && di < 6 && feedsLunch(di)) s -= ratioPen(dayAgg(di + 1, ov), DR) * 0.6;
-  } else if (hasG("kas") || hasG("spor")) s += Math.min(I.p, 50) / 20;
-  if (!T && hasG("ver"))
-    s += Math.min(I.p, 40) / 40 - Math.max(0, I.k - (si == 0 ? 350 : 500)) / 150;
-  if (hasG("koru") && !hasG("kas") && !hasG("spor")) s -= Math.max(0, I.k - 700) / 200;
-  if (T && I.k > 0) {
-    const nd = T.k * sshare(di, si), lo = nd / 2, hi = nd / 0.75;
-    if (I.k < lo) s -= (lo - I.k) / lo * 5;
-    else if (I.k > hi) s -= (I.k - hi) / hi * 5;
-  }
+  const spor = !!(hasG("kas") || hasG("spor"));
+  const ov = { [di + "-" + si]: r };
+  const DR = T && I.k > 0 ? dayRange() : null;
+  s = Alan.hedefPuani(s, {
+    k: I.k,
+    p: I.p,
+    hedef: T,
+    spor,
+    ver: !!hasG("ver"),
+    koru: !!hasG("koru"),
+    kahvalti: si === 0,
+    bugun: () => ratioPen(dayAgg(di, ov), DR),
+    yarin: T && si === 2 && di < 6 && feedsLunch(di) ? () => ratioPen(dayAgg(di + 1, ov), DR) : null,
+    pay: () => sshare(di, si)
+  });
   s += Alan.tercihPuani({
     maliyet: cost(r),
     agirlik: BW[S.prof?.bud || "orta"] ?? 0.8,
@@ -3036,14 +3390,62 @@ function score(r, di, si, plan) {
     dunyaGeri: WORLD.has(norm(r.n)) && !worldOk(),
     premium: S.prof?.bud === "rahat" && r.i.some((x) => PREM.includes(canon(x.n)))
   });
-  if (I.k > 0) {
-    const se = I.sf * 9 / I.k * 100;
-    if (se > 10) s -= (se - 10) / (SATW * (hasG("kas") || hasG("spor") ? 2 : 1));
-  }
-  if (I.k > 0) {
-    const fe = I.f * 9 / I.k * 100;
-    if (fe > 45) s -= (fe - 45) / FATW;
-  }
+  s += damakPuani(r);
+  s = Alan.yagPuani(s, I, spor, SATW, FATW);
+  return cesitlilikPuani(s, r, di, si, plan);
+}
+const PREM = ["Antrikot", "Kuzu pirzola", "Kuzu eti"];
+const WORLD = new Set(
+  [
+    ...Object.keys(DUNYA),
+    "Tofu menemen",
+    "Tofulu sebze sote",
+    "Nohutlu tofu kavurma",
+    "Tofu ve nohutlu kahvalt\u0131 kasesi",
+    "Izgara tavuk ve kinoa",
+    "Tavuklu kinoa salatas\u0131",
+    "Kinoal\u0131 sebze salatas\u0131",
+    "Somonlu kinoa kasesi",
+    "Mercimekli kinoa kasesi",
+    "Chia puding",
+    "Soya s\xFCtl\xFC chia puding",
+    "Kefirli smoothie",
+    "Meyveli yulaf smoothie",
+    "Avokadolu nohut ezmesi",
+    "Ha\u015Flanm\u0131\u015F yumurta ve avokado",
+    "F\u0131st\u0131k ezmeli muzlu tost",
+    "F\u0131st\u0131k ezmeli yulaf kasesi",
+    "Soya s\xFCtl\xFC proteinli yulaf",
+    "Tavuk ve pirin\xE7 kasesi",
+    "Airfryer tatl\u0131 patates ve nohut",
+    "F\u0131r\u0131nda tavuk ve tatl\u0131 patates",
+    "Soya k\u0131ymal\u0131 makarna",
+    "Soya k\u0131ymal\u0131 patates",
+    "Soya k\u0131ymal\u0131 biber dolmas\u0131",
+    "Soya k\u0131ymal\u0131 \u0131spanak",
+    "Soyal\u0131 mercimek \xE7orbas\u0131",
+    "Karabu\u011Fday pilav\u0131"
+  ].map(norm)
+);
+const worldOk = () => {
+  const P = S.prof;
+  return !!P?.fit || (P?.rx || []).some((x) => x == "vegan" || x == "vejet");
+};
+function menuAdaylari(liste, di, si, izin) {
+  return Alan.adaylar(
+    liste,
+    izin,
+    (r) => {
+      const eski = MEMO?.oncelik.get(r);
+      if (eski !== void 0) return eski;
+      const v = !!r.id?.startsWith("k-") || fbOf(r.n) === 1;
+      MEMO?.oncelik.set(r, v);
+      return v;
+    },
+    (S.wk || weekKey()) + "-" + di + "-" + si
+  );
+}
+function cesitlilikPuani(s, r, di, si, plan) {
   const nm = baseN(r.n), mp = mainP(r), mf = si > 0 ? mp.map(pFam) : [];
   for (let d = 0; d < 7; d++)
     for (let t = 0; t < 3; t++) {
@@ -3096,6 +3498,8 @@ function score(r, di, si, plan) {
   return s;
 }
 const cFam = (r) => {
+  const eski = MEMO?.tahil.get(r);
+  if (eski) return eski;
   const F = /* @__PURE__ */ new Set();
   r.i.forEach((x) => {
     const n = canon(x.n);
@@ -3103,10 +3507,18 @@ const cFam = (r) => {
     else if (n == "Pirin\xE7") F.add("pirin\xE7");
     else if (/bulgur/i.test(n)) F.add("bulgur");
   });
-  return [...F];
+  const sonuc = [...F];
+  MEMO?.tahil.set(r, sonuc);
+  return sonuc;
 };
 const pFam = (n) => /tavuk|hindi/i.test(n) ? "kanatl\u0131" : /kıyma|dana|kuzu|kuşbaşı|sucuk|köfte|antrikot|pirzola/i.test(n) ? "k\u0131rm\u0131z\u0131 et" : /somon|levrek|ton bal|hamsi|balık|karides|uskumru|çipura|palamut/i.test(n) ? "bal\u0131k" : n;
-const baseN = (n) => norm(n).replace(/glutensiz /g, "").trim();
+const baseN = (n) => {
+  const once = MEMO?.ad.get(n);
+  if (once !== void 0) return once;
+  const ad = norm(n).replace(/glutensiz /g, "").trim();
+  MEMO?.ad.set(n, ad);
+  return ad;
+};
 const isRed = (r) => !!r && mainP(r).some((x) => pFam(x) == "k\u0131rm\u0131z\u0131 et");
 const famDays = (plan, di, fam) => {
   let n = 0;
@@ -3128,43 +3540,6 @@ const redDays = (plan, di) => {
   }
   return n;
 };
-const PREM = ["Antrikot", "Kuzu pirzola", "Kuzu eti"];
-const WORLD = new Set(
-  [
-    ...Object.keys(DUNYA),
-    "Tofu menemen",
-    "Tofulu sebze sote",
-    "Nohutlu tofu kavurma",
-    "Tofu ve nohutlu kahvalt\u0131 kasesi",
-    "Izgara tavuk ve kinoa",
-    "Tavuklu kinoa salatas\u0131",
-    "Kinoal\u0131 sebze salatas\u0131",
-    "Somonlu kinoa kasesi",
-    "Mercimekli kinoa kasesi",
-    "Chia puding",
-    "Soya s\xFCtl\xFC chia puding",
-    "Kefirli smoothie",
-    "Meyveli yulaf smoothie",
-    "Avokadolu nohut ezmesi",
-    "Ha\u015Flanm\u0131\u015F yumurta ve avokado",
-    "F\u0131st\u0131k ezmeli muzlu tost",
-    "F\u0131st\u0131k ezmeli yulaf kasesi",
-    "Soya s\xFCtl\xFC proteinli yulaf",
-    "Tavuk ve pirin\xE7 kasesi",
-    "Airfryer tatl\u0131 patates ve nohut",
-    "F\u0131r\u0131nda tavuk ve tatl\u0131 patates",
-    "Soya k\u0131ymal\u0131 makarna",
-    "Soya k\u0131ymal\u0131 patates",
-    "Soya k\u0131ymal\u0131 biber dolmas\u0131",
-    "Soya k\u0131ymal\u0131 \u0131spanak",
-    "Soyal\u0131 mercimek \xE7orbas\u0131",
-    "Karabu\u011Fday pilav\u0131"
-  ].map(norm)
-);
-const worldOk = () => {
-  const P = S.prof;
-  return !!P?.fit || (P?.rx || []).some((x) => x == "vegan" || x == "vejet");
-};
 // ---- Tarif siteleri (8ac, sahibinin isteği) ----
 // Türk yemekleri: Nefis Yemek Tarifleri'ndeki sayfa (02.12.2026'da tek tek kontrol edildi). Metin: birebir aynı yemek; [adres, sitedeki ad]: yakın tarif.
 // Sitede karşılığı olmayanlarda ve dünya/fit yemeklerinde bağlantı yok; yapılışı uygulamada (sahibinin kararı: Allrecipes bağlantıları kaldırıldı, 02.12.2026).
@@ -3180,10 +3555,14 @@ function recLink(r){if(!r||r.snack)return'';const n=r.n,x=NYT[n],a=(u,t)=>`<a cl
  if(x)return a(nytU(x[0]),`Benzer tarif: ${esc(x[1])} (Nefis Yemek Tarifleri)`);
  return''}
 const PSRC=['Tofu','Nohut','Haşlanmış nohut','Haşlanmış barbunya','Kırmızı mercimek','Yeşil mercimek','Kuru fasulye'];
-const mainP=r=>r.i.filter(x=>{const N=nutOf(x);return N&&/[EB]/.test(N[4]||'')||PSRC.includes(x.n)}).map(x=>x.n);
+const mainP=r=>{const eski=MEMO?.protein.get(r);if(eski)return eski;
+ const sonuc=r.i.filter(x=>{const N=nutOf(x);return N&&/[EB]/.test(N[4]||'')||PSRC.includes(x.n)}).map(x=>x.n);MEMO?.protein.set(r,sonuc);return sonuc};
 function pick(di,si,skip){return memoRun(()=>pick0(di,si,skip))}
-function pick0(di,si,skip){const plan={...S.plan};delete plan[di+'-'+si];let best=null,bs=-1e9;
-pool().forEach(r=>{if(skip&&skip.has(norm(r.n))||!slotOk(r,di,si))return;const sc=score(r,di,si,plan);if(sc>bs){bs=sc;best=r}});return best}
+function pick0(di,si,skip){
+ const plan={...S.plan};delete plan[di+'-'+si];
+ const aday=menuAdaylari(pool(),di,si,r=>!(skip&&skip.has(norm(r.n)))&&slotOk(r,di,si));
+ return Alan.enIyi(aday,r=>score(r,di,si,plan),-1e9)
+}
 function suggest(di){const r=pick(di,2);return r?ensure(r):null}
 function buildWeek(){if(Object.keys(S.plan).some(k=>!S.done[k]))return ask('Mevcut menü yenisiyle değiştirilsin mi? Pişirdiklerin ve seçtiklerin kalır.',()=>doBuild('',1),'Yeniden oluştur');doBuild()}
 function buildPlan() {
@@ -3266,7 +3645,7 @@ function fishDays() {
 }
 const fishNeed = () => {
   const rem = 7 - (planCur() ? TODAY() : 0);
-  return Math.min(2, Math.ceil(rem * 2 / 7));
+  return Alan.balikHedefi(rem);
 };
 function ensureFish() {
   const rx = S.prof && S.prof.rx || [];
@@ -3285,8 +3664,7 @@ function ensureFish() {
         const plan = { ...S.plan };
         delete plan[k];
         const base = score(cur, d, s, plan);
-        F.forEach((r) => {
-          if (!slotOk(r, d, s) || avoided(k, r)) return;
+        menuAdaylari(F, d, s, (r) => slotOk(r, d, s) && !avoided(k, r)).forEach((r) => {
           const v = score(r, d, s, plan) - base - (near ? 1.5 : 0);
           if (!best || v > best.v) best = { k, r, v };
         });
@@ -3580,16 +3958,16 @@ const tdDone=(di,id)=>!!(S.tdk&&S.tdk.wk===S.wk&&S.tdk.s[di+'|'+id]);
 function tdTick(di,id){if(!S.tdk||S.tdk.wk!==S.wk)S.tdk={wk:S.wk,s:{}};S.tdk.s[di+'|'+id]=1;up()}
 function todoData(di){const L=[],k=di+'-2',r=rOf(S.plan[k]),bu=di==TODAY(),P=(id,ic,t,w,d,a)=>L.push({id,ic,t,w,d,a});
  // Son kullanma (8ai): yalnızca bugünün listesinde
- if(bu){const F=S.pantry.map(p=>[p,freezeOf(p)]).filter(x=>x[1].length);if(F.length)P('frz','snow','Dondurucuya koy',esc(frzTxt(F)),'O güne kadar buzdolabında bozulur. Bir gece önceden buzdolabına alırsın.');
+ if(bu){const F=S.pantry.map(p=>[p,freezeOf(p)]).filter(x=>x[1].length);if(F.length)P('frz','snow','Dondurucuya koy',esc(frzTxt(F)),'Tahmini süre plan gününden kısa. Ambalajdaki saklama talimatlarını kontrol et.');
   const kart=new Set(israfOneri().map(x=>x.n)),risk=spoilList().filter(([p])=>!kart.has(p.n));// israf kartında sorulanlar burada yok (D77)
   if(risk.length>2){
    for(const gun of [0,1]){
     const adlar=risk.filter(([,rd])=>rd===gun).map(([p])=>esc(p.n));
     if(!adlar.length)continue;
-    P('boz|grup|'+gun+'|'+adlar.join(','),'clock',adlar.length+' ürün '+(gun?'yarın':'bugün')+' bozulabilir',
+    P('boz|grup|'+gun+'|'+adlar.join(','),'clock','Tahmini hatırlatma · '+adlar.length+' ürün '+(gun?'yarın':'bugün')+' bozulabilir',
       'Ürünleri kontrol et',adlar.join(', ')+'. Etiketlerdeki saklama talimatlarını ve son tüketim tarihlerini kontrol et.',{l:'Depoyu aç',f:()=>go('pan')});
    }
-  }else risk.forEach(([p,rd])=>{const g=useSug(p.n),nm=p.n.toLocaleLowerCase('tr');P('boz|'+p.n,'clock',`${esc(cap1(nm))} ${rd?'yarın':'bugün'} bozulabilir`,g?`${esc(g.r.n)} yapabilirsin`:'menüde kullanılmıyor',g?`${DAYS[+g.k[0]]} ${MEALN[+g.k[2]]} yerine ${esc(g.r.n)}: ${esc(nm)} kullanılır.`:esc(artanAlternatif(p)),g?{l:g.r.n+' yap',f:()=>useNow(g.k,g.r.n)}:null)})}
+  }else risk.forEach(([p,rd])=>{const g=useSug(p.n),nm=p.n.toLocaleLowerCase('tr');P('boz|'+p.n,'clock',`Tahmini hatırlatma · ${esc(cap1(nm))} ${rd?'yarın':'bugün'} bozulabilir`,g?`${esc(g.r.n)} yapabilirsin`:'menüde kullanılmıyor',g?`${DAYS[+g.k[0]]} ${MEALN[+g.k[2]]} yerine ${esc(g.r.n)}: ${esc(nm)} kullanılır.`:esc(artanAlternatif(p)),g?{l:g.r.n+' yap',f:()=>useNow(g.k,g.r.n)}:null)})}
  // Hafta içi değiştirilen öğün (8ad): hafta sonu alışverişinde olmayanlar o günün yapılacaklarında (bugünün akşamı aşağıdaki "Eve dönerken"de)
  for(let s=0;s<3;s++){const kk=di+'-'+s,ch=(S.chg||{})[(S.wk||'')+'|'+kk];if(!ch||S.done[kk]||S.plan[kk]==null||pastSlot(di,s)||(s==2&&buyShown(di)))continue;const M=missingFor(kk);
   if(M.length)L.push({id:'al'+s,ic:'bag',t:`Markete uğra · ${M.length} ürün`,w:`${bu?'bugün '+["kahvaltı","öğle","akşam"][s]:DAYS[di]+' '+MEALN[s]} için`,L:buyL(M)})}
@@ -3653,16 +4031,9 @@ function alinacakAc(k){const r=rOf(S.plan[k]),M=missingFor(k);if(!r||!M.length)r
 // Pazar akşamı için yalnızca kahvaltı hazırlığı (Pazartesi yeni hafta olabilir). Mobil sürümde aynı bilgiler akşam bildirimi olarak gidecek (brif 8o).
 const THAW=['Tavuk göğsü','Tavuk but','Hindi göğsü','Az yağlı kıyma','Az yağlı kuşbaşı','Somon','Levrek','Karides','Antrikot','Kuzu pirzola','Kuzu eti','Hamsi','Uskumru','Çipura','Palamut','Dana ciğer','Balık fileto'];
 // ---- Son kullanma (8ai, sahibinin kararı: otomatik tahmin + uyar ve öneri) ----
-// "Aldım" (ya da Depo'da Yok → Var) günü kaydedilir (p.bd); buzdolabında tipik dayanma süresi (gün, yaklaşık; açılmış/taze ürün) eklenir. Kullanıcı tarih yazmaz.
-const RAF_TAHMIN={'Tavuk göğsü':2,'Tavuk but':2,'Hindi göğsü':2,'Az yağlı kıyma':2,'Az yağlı kuşbaşı':3,'Antrikot':3,'Kuzu pirzola':3,'Kuzu eti':3,'Somon':2,'Levrek':2,'Hamsi':1,'Uskumru':2,'Çipura':2,'Palamut':2,'Karides':2,
-'Süt':5,'Kefir':7,'Krema':5,'Lor peyniri':5,'Tofu':5,'Yoğurt':10,'Süzme yoğurt':10,'Ispanak':3,'Maydanoz':4,'Dereotu':4,'Taze soğan':4,'Mantar':4,'Çilek':3,'Üzüm':5,'Marul':5,'Roka':3,'Kivi':7,'Brokoli':5,'Taze fasulye':5,'Avokado':4,'Muz':5,'Ekmek':3,'Lavaş':4,'Yufka':4,'Dana ciğer':1,'Balık fileto':2,'Semizotu':3,'Bamya':3,'Enginar':3,'Hamburger ekmeği':4};
+// D89: kaynak aralığı ile hatırlatma günleri src/domain/raf.ts içinde.
+const {RAF_TAHMIN,ACIK_GUN,SHELF_KAYNAK,SHELF}=Alan;
 function DN(){const d=new Date();return Math.round(new Date(d.getFullYear(),d.getMonth(),d.getDate())/864e5)};
-// Kaynak, kullanıcının ambalajdan girdiği tarih ve açıldıktan sonraki gün sayısıdır.
-const SHELF_KAYNAK='Ürün etiketi · tarih yoksa eski uygulama tahmini';
-// Açıldıktan sonra kaç gün (D77, israf önleme): ürünü kullanan yemek "Pişti" olunca ürün açılmış sayılır (cook). Tahmindir;
-// kullanıcı Depo'da açılma tarihini ve gün sayısını değiştirebilir. Doğrulanması IDEAS'ta.
-const ACIK_GUN={'Süt':2,'Kefir':3,'Krema':3,'Lor peyniri':3,'Tofu':3,'Yoğurt':4,'Süzme yoğurt':5};
-const SHELF=Object.fromEntries(Object.entries(RAF_TAHMIN).map(([n,gun])=>[n,{dolap:gun,donuk:null,acik:ACIK_GUN[n]||null,kaynak:SHELF_KAYNAK}]));
 const remD=p=>p?Alan.kalanGun(p,RAF_TAHMIN[canon(p.n)]??Infinity,DN()):null;
 // Ürünün menüde kullanılacağı günler: bugünden kaç gün sonra (bu hafta + hazırsa gelecek hafta; yanlar ve ara öğün dahil)
 function usesOf(n){const c=canon(n),t=TODAY(),o=[],H=r=>!!r&&r.i.some(x=>canon(x.n)==c);
@@ -4028,7 +4399,7 @@ function setFb(v){const r=detR();if(!r)return;S.fb=S.fb||{};const key=norm(r.n),
  if(v==-1){// Menüde varsa (pişirilmemiş) yerine başka yemek koy
   const ks=Object.keys(S.plan).filter(k=>!S.done[k]&&norm(rOf(S.plan[k]).n)==key);ks.forEach(k=>{const[di,si]=k.split('-').map(Number),nr=pick(di,si);if(nr)S.plan[k]=ensure(nr);else delete S.plan[k]});
   if(DET.k&&S.plan[DET.k])DET.n=rOf(S.plan[DET.k]).n;up();alert('Tamam, '+r.n+' bir daha önerilmeyecek.'+(ks.length?' Menüdeki yerine başka bir yemek koydum.':''))}
- else{up();alert('Not ettim: '+r.n+' menüne daha sık gelecek.')}}
+ else{up();alert('Beğendin. Menü önerilerinde beğendiğin yemekler ve ortak malzemeleri öncelik kazanır.')}}
 // Tarif sayfasından elle seçim: o öğüne uyan yemekler (pilav, salata gibi yan yemek öğle/akşamda tek başına seçilemez; kısıta/eşyaya uymayan da çıkmaz)
 const pickable=(r,si)=>!r.snack&&(r.m||'oa').includes(MK[si])&&!(si>0&&SIDE.has(norm(r.n)))&&!why(r);
 function detSwap(){const k=DET.k;if(!k)return;swapPick(k)}
@@ -4495,8 +4866,10 @@ function dayAgg(d,ov,snk){const T=target(),R=(dd,s)=>{const k=dd+'-'+s;return ov
 // Menü kurulduktan sonra: her öğün, günün tamamı bilinerek bir kez daha seçilir (yalnızca belirgin iyileşmede değişir), sonra her güne dengeyi tamamlayan ara öğün
 function balanceWeek(){if(!target())return;const keep=fishDays().size;
  for(let d=0;d<7;d++){if(pastDay(d))continue;for(const s of[2,1,0]){const k=d+'-'+s,cur=rOf(S.plan[k]);if(!cur||held(k)||!['ev','hizli','aksam'].includes(slotMode(d,s)))continue;
-  const plan={...S.plan};delete plan[k];const base=score(cur,d,s,plan);let best=null,bs=base+.4;
-  pool().forEach(r=>{if(norm(r.n)==norm(cur.n)||!slotOk(r,d,s)||avoided(k,r))return;if(isFish(cur)&&!isFish(r)&&fishDays().size<=Math.max(keep,fishNeed()))return;const sc=score(r,d,s,plan);if(sc>bs){bs=sc;best=r}});
+  const plan={...S.plan};delete plan[k];const base=score(cur,d,s,plan);
+  const balik=isFish(cur)&&fishDays().size<=Math.max(keep,fishNeed());
+  const aday=menuAdaylari(pool(),d,s,r=>norm(r.n)!=norm(cur.n)&&slotOk(r,d,s)&&!avoided(k,r)&&(!balik||isFish(r)));
+  const best=Alan.enIyi(aday,r=>score(r,d,s,plan),base+.4);
   if(best)S.plan[k]=ensure(best)}}
  chooseSnacks()}
 function chooseSnacks(){if(!snkOn())return;S.snk=S.snk||{};S.sno=S.sno||{};const R=dayRange(),wk=weekKey();Object.keys(S.snk).forEach(x=>{if(x.slice(0,10)<wk)delete S.snk[x]});const used={};
@@ -4600,13 +4973,26 @@ const slotF=(k,r)=>Alan.porsiyonCarpani(r,slotKisi(k),isTatli(r));
 function setSlotKisi(k,v){if(konukVar(k)&&v>0){v-=S.konuk.adet;if(v<=0)return alert("Misafirler dışında en az bir porsiyon bırak.")}if(!(v>0)||Math.abs(v-slotKisi0(k))<1e-9){if(S.pk&&S.pk.s){delete S.pk.s[k];if(!Object.keys(S.pk.s).length)delete S.pk}}else{if(!S.pk||S.pk.wk!==S.wk)S.pk={wk:S.wk,s:{}};S.pk.s[k]=v}up()}
 const nice=(q,u)=>u=='adet'?Math.ceil(q-1e-9):q>=50?Math.ceil(q/10)*10:Math.ceil(q/5)*5;
 // Menüdeki (pişmemiş, geçmemiş) öğünlerin ham malzeme toplamı
-function needRaw(m){Object.entries(S.plan).forEach(([k,v])=>{const r=rOf(v),[d,s]=k.split('-').map(Number);if(S.done[k]||!r||!active(d,s)||pastSlot(d,s))return;for(const x of ogunToplam(k,[r,...sidesOf(k)])){
-    if(!find(x.n))S.pantry.push({n:canon(x.n),u:x.u,l:0});
-    const n=find(x.n).n;m[n]=(m[n]||0)+x.q;
-  }});
- // Ara öğünler (8x): evdeki herkes için 1'er porsiyon; depoda yoksa "Yok" olarak eklenir (birimi doğru olsun)
- for(let d=0;d<7;d++){if(pastDay(d))continue;const r=snackOf(d);if(!r)continue;const f=PPL()-1+snkF(r);r.i.forEach(x=>{if(!find(x.n))S.pantry.push({n:x.n,u:x.u,l:0});const n=find(x.n).n;m[n]=(m[n]||0)+x.q*f})}
- return m}
+// D87: depoda bulunmayan malzemenin birimi bu hesapta kalır.
+function needRaw(m,birim=Object.create(null)){
+ const ekle=(x,q)=>{
+   const p=find(x.n),n=p?.n||canon(x.n);
+   birim[n]??=p?.u||x.u||CU[n]||'g';
+   m[n]=(m[n]||0)+q;
+ };
+ Object.entries(S.plan).forEach(([k,v])=>{
+   const r=rOf(v),[d,s]=k.split('-').map(Number);
+   if(S.done[k]||!r||!active(d,s)||pastSlot(d,s))return;
+   for(const x of ogunToplam(k,[r,...sidesOf(k)]))ekle(x,x.q);
+ });
+ for(let d=0;d<7;d++){
+   if(pastDay(d))continue;
+   const r=snackOf(d);if(!r)continue;
+   const f=PPL()-1+snkF(r);
+   r.i.forEach(x=>ekle(x,x.q*f));
+ }
+ return m
+}
 // Gelecek hafta hazırsa tek alışveriş: bu haftanın kalanı + gelecek hafta (8s)
 // NX (8af): "Var" görünen ama gelecek hafta için alınmamış et/balık → gelecek haftanın miktarı alınır
 // Kısa dayanan ürün kullanılacağı güne kadar bozulacaksa (8ai): o güne 2 gün kala listeye girer (taze al); "Aldım" deyince yeni tarih
@@ -4648,19 +5034,19 @@ function staleNeed(){
  }
  return m
 }
-function need(){const m=needRaw({}),X=xbNeed(),NX={},ST=staleNeed();
-if(S.next)withNext(()=>{Object.entries(needRaw({})).forEach(([n,q])=>{m[n]=(m[n]||0)+q;if(notForNext(find(n)))NX[n]=(NX[n]||0)+q});Object.entries(xbNeed()).forEach(([n,q])=>X[n]=(X[n]||0)+q)});
+function need(){const birim=Object.create(null),olcu=n=>birim[n]||CU[canon(n)]||U(n),m=needRaw({},birim),X=xbNeed(),NX={},ST=staleNeed();
+if(S.next)withNext(()=>{Object.entries(needRaw({},birim)).forEach(([n,q])=>{m[n]=(m[n]||0)+q;if(notForNext(find(n)))NX[n]=(NX[n]||0)+q});Object.entries(xbNeed()).forEach(([n,q])=>X[n]=(X[n]||0)+q)});
 Object.keys(X).forEach(n=>{if(!(n in m))m[n]=0});
 const ham={...m};
-Object.keys(m).forEach(n=>m[n]=nice(m[n],U(n)));
+Object.keys(m).forEach(n=>m[n]=nice(m[n],olcu(n)));
 return Object.entries(m).map(([n,q])=>{const p=find(n);if(p&&p.a)return null;let miss,low=false;
-if(p&&p.c!=null)miss=nice(Math.max(0,ham[n]-p.c,ST[n]||0),U(n));else{const l=p?p.l:0;miss=l==2?(NX[n]?nice(NX[n],U(n)):0)+(ST[n]?nice(ST[n],U(n)):0):q;low=l==1}
+if(p&&p.c!=null)miss=nice(Math.max(0,ham[n]-p.c,ST[n]||0),olcu(n));else{const l=p?p.l:0;miss=l==2?(NX[n]?nice(NX[n],olcu(n)):0)+(ST[n]?nice(ST[n],olcu(n)):0):q;low=l==1}
 if(p?.c==null)miss+=X[n]||0;let sonra=0;
  if(miss>0&&RAF_TAHMIN[canon(n)]&&!isMF(n)&&!X[n]){
    const ilk=Math.min(...usesOf(n));
    if(Number.isFinite(ilk)&&ilk>1&&ilk+TODAY()>RAF_TAHMIN[canon(n)]&&RAF_TAHMIN[canon(n)]<=4&&LV(p||{l:0})===0)sonra=ilk-1;
  }
- return{n,need:q,miss:sonra?0:miss,ertelenen:sonra?miss:0,sonra,low,u:U(n)}}).filter(Boolean)}
+ return{n,need:q,miss:sonra?0:miss,ertelenen:sonra?miss:0,sonra,low,u:olcu(n)}}).filter(Boolean)}
 // Hafta içi değişiklikten gelen ek alımlar (8ae): hafta sonu başka öğün için alınmış malzemenin yenisi
 function xbNeed(){const X={};if(S.xb&&S.xb.wk===S.wk)Object.entries(S.xb.s).forEach(([k,L])=>{if(!S.plan[k]||!active(...k.split('-').map(Number))||S.done[k]||pastSlot(...k.split('-').map(Number)))return;L.forEach(m=>{const n=(find(m.n)||{n:m.n}).n;X[n]=(X[n]||0)+ +m.a})});return X}
 // ---- Market listesi: paket, reyon, market (01.12.2026) ----
@@ -4715,7 +5101,7 @@ function mSearch(n){const k=S.mkt,u=mktUrl(k),m=(MKT.find(x=>x[0]==k)||[])[1];if
 function listText(){const E=need().filter(x=>x.miss>0);if(!E.length)return'';let t=`${S.next?"Hafta sonu alışverişi":"Market listesi"} · ${dateTxt(stale()?0:TODAY())} – ${S.next?wkDate(S.next.wk,6):dateTxt(6)}`;
  groups(E).forEach(([em,nm,it])=>{t+=`\n\n${em} ${nm}\n`+it.map(x=>`☐ ${x.n} — ${packTxt(x).main}`).join('\n')});return t}
 function shareL(){const t=listText();if(!t)return;if(navigator.share){navigator.share({title:'Market listesi',text:t}).catch(e=>{if(!e||e.name!='AbortError')copyL()});return}copyL()}
-function bought(n,x=need().find(y=>y.n==n)){let p=find(n);if(x?x.miss<=0:p&&LV(p)>0)return;if(!p){p={n,u:CU[canon(n)]||'g',l:2};S.pantry.push(p)}
+function bought(n,x=need().find(y=>y.n==n)){let p=find(n);if(x?x.miss<=0:p&&LV(p)>0)return;if(!p){p={n,u:x?.u||CU[canon(n)]||'g',l:0};S.pantry.push(p)}
 const once=Alan.partiler(p),eski=p.c||0;
 // Sayılan üründe (yumurta) alınan paketin tamamı eklenir: 4 yumurta eksikse 10'lu kutu alınır → +10
 if(p.c!=null&&x){const P=PACK[canon(n)],add=P&&P[1]==p.u?Math.max(1,Math.ceil(x.miss/P[0]-1e-9))*P[0]:x.miss;p.c=r1(p.c+add)}else{p.l=2;delete p.c;if(S.next)p.nx=S.next.wk;else delete p.nx}
@@ -4736,7 +5122,7 @@ function usedPop(n){sheet('used',{n,L:usedIn(n)})}
 // Kısa dayanan sebze, ekmek, süt ürünü o güne kadar bozulacaksa: "sonra taze al" (o günden bir önce "Yarın için al"da çıkar)
 const frzMsg=ns=>{const P=ns.map(n=>find(n)).filter(Boolean),F=P.map(p=>[p,freezeOf(p)]).filter(x=>x[1].length),
  L=P.filter(p=>!isMF(p.n)&&remD(p)!=null).map(p=>[p,usesOf(p.n).filter(o=>staleAt(p,o))]).filter(x=>x[1].length);
- const m=[F.length&&'Dondurucuya koy: '+frzTxt(F),L.length&&'Sonra taze al: '+frzTxt(L)].filter(Boolean);if(m.length)alert(m.join('\n'))};
+ const m=[F.length&&'Dondurucuya koy: '+frzTxt(F),L.length&&'Sonra taze al: '+frzTxt(L)].filter(Boolean);if(m.length)alert('Tahmini hatırlatma · Ambalajı kontrol et.\n'+m.join('\n'))};
 // Çift dokunma (K-3): alınan satır listeden çıkınca alttaki onun yerine kayar; ikinci dokunuş onu da almasın diye
 // bir alımdan sonraki 500 ms içinde AYNI YERE gelen dokunuş yok sayılır (rapor 5.10, D72: eskiden her dokunuş
 // yok sayılıyordu; başka bir satıra hızlı dokunmak artık geçer). x, y verilmezse (klavye) kilit yok.
@@ -4784,7 +5170,7 @@ function veriGeriYukle(k){
   weekTick();
   if(S.prof&&!Object.keys(S.plan).length)buildPlan();
   planKontrol();
-  const sonuc=Alan.yaz(localStorage,'mp1',JSON.stringify(S));
+  const sonuc=Alan.yaz(localStorage,window.kayitAdi?.()??'mp1',JSON.stringify(S));
   if(!sonuc.ok)throw new Error(Alan.hataMetni(sonuc.neden));
  }catch{
   S=eski;DSEL=gun;CK=oncekiCK;
@@ -4793,7 +5179,7 @@ function veriGeriYukle(k){
  }finally{geriYukleniyor=false}
  pisirmeYukle();LB=null;ALINAN=0;DSEL=TODAY();
  KAYIT.bozuk=false;KAYIT.yeni=false;KAYIT.hata='';kayitBildir();
- draw();window.bildirimYenile?.();alert('Yedeğin yüklendi.')
+ window.esitlemeBeklet?.();draw();window.bildirimYenile?.();alert('Yedeğin yüklendi.')
 }
 // ---- Bildirimler (D53; gönderim: src/services/bildirim.ts, ayarlar: SettingsScreen, "Pişirdin mi?" kartı: MenuScreen) ----
 // Motor telefondaki kayıttan önümüzdeki 2 günün bildirim takvimini çıkarır: [{id, kat, z (zaman, ms), b (başlık),
