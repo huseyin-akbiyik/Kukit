@@ -25,7 +25,7 @@
     <link rel="apple-touch-icon" href="./apple-touch-icon-180x180.png" />
     <!-- Açılış ekranı: sayfa yüklenirken hemen görünsün diye stili burada (main.tsx kısa süre sonra kaldırır) -->
     <style>#splash{z-index:100;color:#fff;background:#6c7075;flex-direction:column;justify-content:center;align-items:center;gap:18px;transition:opacity .28s;display:flex;position:fixed;inset:0}#splash svg{width:120px;height:120px}#splash b{letter-spacing:-.02em;font:700 30px/1 Lora Variable,Georgia,serif}#splash.out{opacity:0;pointer-events:none}@media (prefers-reduced-motion:reduce){#splash{transition:none}}</style>
-    <script type="module" crossorigin src="./assets/index-Cn695xy4.js"></script>
+    <script type="module" crossorigin src="./assets/index-CYZ3r8vL.js"></script>
     <link rel="stylesheet" crossorigin href="./assets/index-OM1QdIRt.css">
   <link rel="manifest" href="./manifest.webmanifest"></head>
   <body>
@@ -920,8 +920,11 @@ var Alan = (() => {
 // Bileşenler renkleri CSS değişkeni olarak kullanır (--background, --surface, --primary, --text-muted, --tint,
 // --on-tint, --warning-*, --danger-*, --success-*, --control-border, --focus …); sabit renk kodu kullanılmaz.
 // Tabloda verilmeyen türetilmiş renkler (vurgu rengi yazı olarak, alt bar, gölge) burada hesaplanır.
-// Tercih 'mp1_tema' anahtarında: {mode}. Eski kayıttaki palette alanı yok sayılır (geçerli mode korunur).
-// Kullanım: Theme.get() → {mode, palette:'taze'} · Theme.set({mode}) · Theme.on(fn) ile değişikliği dinle.
+// Tercih 'mp1_tema' anahtarında: {mode}. Kayıt yoksa (ya da 'auto') cihazın sistem temasına uyar ve uygulama açıkken
+// telefonun teması değişince (ör. gece otomatik koyu, sabah açık) kendiliğinden değişir. Saat hesabı yoktur.
+// Eski kayıttaki palette alanı yok sayılır (geçerli mode korunur).
+// Kullanım: Theme.get() → {mode, palette:'taze', pref} · Theme.set({pref:'auto'|'light'|'dark'}) ya da Theme.set({mode})
+// · Theme.on(fn) ile değişikliği dinle.
 function taze(c) { return { background: c.background, surface: c.surface, primary: c.primary, secondary: c.secondary, accent: c.accent, textPrimary: c.textPrimary, textSecondary: c.textMuted, border: c.border, tint: c.tint, fill: c.fill, container: c.container, v1: c } }
 var THEMES = {
   taze: { name: 'Marka', desc: 'Mat Grafit & Sıcak Bal / Gece Kaşmiri (D77)', light: taze(Alan.TAZE.light), dark: taze(Alan.TAZE.dark) },
@@ -978,10 +981,16 @@ var Theme = (function () {
     if (c.v1) for (var k in c.v1) if (k != 'secondary' && k != 'container') t[Alan.cssAdi(k)] = c.v1[k];
     return Object.assign(t, Alan.OLCU);
   }
+  var MQ = null; try { MQ = matchMedia('(prefers-color-scheme: dark)') } catch (e) {}
+  function sysMode() { return MQ && MQ.matches ? 'dark' : 'light' }
   function load() {
     var x = null; try { x = JSON.parse(localStorage.getItem(KEY) || 'null') } catch (e) {}
-    var sys = false; try { sys = matchMedia('(prefers-color-scheme: dark)').matches } catch (e) {}
-    return { mode: x && (x.mode == 'dark' || x.mode == 'light') ? x.mode : sys ? 'dark' : 'light', palette: 'taze' };
+    var pref = x && (x.mode == 'dark' || x.mode == 'light') ? x.mode : 'auto';
+    return { mode: pref == 'auto' ? sysMode() : pref, palette: 'taze', pref: pref };
+  }
+  function notify() {
+    subs.forEach(function (f) { f(cur) });
+    try { window.dispatchEvent(new CustomEvent('themechange', { detail: cur })) } catch (e) {}
   }
   function apply(animate) {
     var t = tokens(cur.mode, cur.palette);
@@ -993,15 +1002,23 @@ var Theme = (function () {
     var m = document.querySelector('meta[name="theme-color"]'); if (m) m.setAttribute('content', t['--background']);
   }
   cur = load(); apply(false);
+  // Otomatik: sistem teması değişince (uygulama açıkken de) izler
+  function follow() {
+    if (cur.pref != 'auto' || cur.mode == sysMode()) return;
+    cur = { mode: sysMode(), palette: 'taze', pref: 'auto' }; apply(true); notify();
+  }
+  if (MQ) { if (MQ.addEventListener) MQ.addEventListener('change', follow); else if (MQ.addListener) MQ.addListener(follow) }
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) follow() });
   return {
-    get: function () { return { mode: cur.mode, palette: cur.palette } },
+    get: function () { return { mode: cur.mode, palette: cur.palette, pref: cur.pref } },
     set: function (p) {
-      var n = { mode: p.mode || cur.mode, palette: 'taze' };
-      if (n.mode == cur.mode) return;
-      cur = n; apply(true);
-      try { localStorage.setItem(KEY, JSON.stringify(cur)) } catch (e) {}
-      subs.forEach(function (f) { f(cur) });
-      try { window.dispatchEvent(new CustomEvent('themechange', { detail: cur })) } catch (e) {}
+      var pref = p.pref || p.mode || cur.pref;
+      if (pref != 'auto' && pref != 'light' && pref != 'dark') return;
+      if (pref == cur.pref) return;
+      var n = { mode: pref == 'auto' ? sysMode() : pref, palette: 'taze', pref: pref }, ch = n.mode != cur.mode;
+      cur = n; if (ch) apply(true);
+      try { if (pref == 'auto') localStorage.removeItem(KEY); else localStorage.setItem(KEY, JSON.stringify({ mode: pref, palette: 'taze' })) } catch (e) {}
+      notify();
     },
     on: function (f) { subs.push(f) },
     tokens: tokens, contrast: contrast,
@@ -2752,11 +2769,11 @@ const obMeal=(m,k,v)=>{const M=OB.d.meals[m];if(k=='m'&&M.m!=v)OB.d.gun={};M[k]=
 const hasMikro=()=>!!(S.prof&&S.prof.eq.includes('mikro'));
 function eqWarnText(eq){if(!eq.length)return'';if(eq.length==1&&eq[0]=='mikro')return`Mikrodalga ısıtmak ve çözmek içindir; yemek pişirmek için ocak ya da fırın varsa onu da seç.`;const n=LIB.map(libR).filter(r=>/[oa]/.test(r.m||'oa')&&!SIDE.has(norm(r.n))&&r.eq.every(e=>eq.includes(e))).length;
  return n<8?`Bu eşyalarla yapılabilen öğle/akşam yemeği çok az (${n} tarif). Ocak ya da fırın varsa onu da seç; yoksa menüde boş öğün kalabilir.`:''}
-// Yaş, boy, kilo (Madde 2): yaş 14-100 (hesap yetişkin formülüyle), boy 120-220 cm, kilo 30-250 kg, vücut kitle indeksi 12-70 ("200 cm / 30 kg" gibi uyumsuz çift).
+// Yaş, boy, kilo (Madde 2): yaş 14-60 (hesap yetişkin formülüyle), boy 120-220 cm, kilo 30-250 kg, vücut kitle indeksi 12-70 ("200 cm / 30 kg" gibi uyumsuz çift).
 // Virgüllü sayı da olur (72,5). Boy ve kilo zorunlu (D30). Dönüş: {f: hatalı alan, m: mesaj} | null
 const numTR=v=>v==null||String(v).trim()===''?NaN:+String(v).trim().replace(',','.');
 const bodyOk=(h,w)=>h>=120&&h<=220&&w>=30&&w<=250&&w/Math.pow(h/100,2)>=12&&w/Math.pow(h/100,2)<=70;
-function bodyErr(d){const a=numTR(d.age);if(!(a>=14&&a<=100))return{f:'age',m:'Yaşını yaz (14-100).'}; const h=numTR(d.h),w=numTR(d.w);if(isNaN(h)&&isNaN(w))return{f:'h',m:'Boy ve kiloyu yaz.'};
+function bodyErr(d){const a=numTR(d.age);if(!(a>=14&&a<=60))return{f:'age',m:'Yaşını yaz (14-60).'}; const h=numTR(d.h),w=numTR(d.w);if(isNaN(h)&&isNaN(w))return{f:'h',m:'Boy ve kiloyu yaz.'};
  if(!(h>=120&&h<=220))return{f:'h',m:'Boyu cm olarak yaz (120-220).'};if(!(w>=30&&w<=250))return{f:'w',m:'Kiloyu kg olarak yaz (30-250).'};
  if(!bodyOk(h,w))return{f:'w',m:'Boy ve kilo birbirine uymuyor, kontrol et.'};return null}
 function obErr(s,d){if(s==0&&!d.ad.trim())return'Adını yaz.';
@@ -2914,7 +2931,7 @@ function obKaydet(profil,ilk){
 // Yeni giriş: soru başına denetim (hata sorunun altında yazar)
 function obErr2(k,d){const a=numTR(d.age),h=numTR(d.h),w=numTR(d.w);
 if(k=='ad'&&!d.ad.trim())return'Adını yaz.';
-if(k=='age'&&!(a>=14&&a<=100))return'Yaşın 14-100 arasında olmalı.';
+if(k=='age'&&!(a>=14&&a<=60))return'Yaşını yaz (14-60).';
 if(k=='h'&&!(h>=120&&h<=220))return'Boyun 120-220 cm arasında olmalı.';
 if(k=='w'){if(!(w>=30&&w<=250))return'Kilon 30-250 kg arasında olmalı.';if(!bodyOk(h,w))return'Boy ve kilo birbirine uymuyor, kontrol et.'}
 if(k=='goal'&&!d.goals.length)return'En az bir hedef seç.';
@@ -3582,8 +3599,10 @@ const held = (k) => !!(S.done[k] || korunur(k) || aktifPisirme(k) || LOCK && LOC
 const avoided = (k, r) => !!(AVOID && AVOID[k] && r && AVOID[k].has(norm(r.n)));
 function buildPlan0() {
   const empty = Alan.haftaKur({
-    kilitli: held,
-    etkin: active,
+    // Hafta ortası başlangıç: bu haftanın geçmiş günlerine menü kurulmaz; bu haftanın menüsündeki geçmiş günlere dokunulmaz
+    // (eski haftanın menüsü yeni haftada geçmiş günlerde kalmaz, silinir). Gelecek hafta kurulurken (INX) geçmiş gün yok.
+    kilitli: (k) => held(k) || planCur() && gecmisGun(+k[0]),
+    etkin: (d, s) => active(d, s) && !gecmisGun(d),
     temizle(k) {
       degisimTemizle(k);
       delete S.plan[k];
@@ -3632,6 +3651,7 @@ function doBuild(msg, re, bildir = alert) {
 }
 const isFish = (r) => !!r && /B/.test(info(r).tg);
 const planCur = () => !S.wk || S.wk == weekKey();
+const gecmisGun = (d) => !INX && d < TODAY();
 const pastDay = (d) => planCur() && d < TODAY();
 const SLOTEND = [11, 15, 24];
 const pastSlot = (d, s) => pastDay(d) || planCur() && d == TODAY() && (/* @__PURE__ */ new Date()).getHours() >= SLOTEND[s];
@@ -4962,12 +4982,14 @@ return[['1 kase süzme yoğurt + 1 muz',300,20,'S'],['2 haşlanmış yumurta',14
 // Kişi sayısına göre ölçek: tarif s porsiyonluk. F: tarif kartında "N kişilik" düz miktar.
 // Liste ve Pişti ise slotF kullanır: evdeki diğer kişiler 1'er porsiyon, kullanıcı o güne özel PMd(gün) porsiyon yer.
 const PPL=()=>(S.prof&&S.prof.ppl)||2,F=r=>Alan.porsiyonCarpani(r,tarifKisi(r),isTatli(r));
-const tarifKisi=r=>PPL()-1+(r.snack?snkF(r):PMd(TODAY()));
+// Kişi sayısı her zaman tam sayı (en az 1): kullanıcının hedefe göre porsiyonu (PMd, ör. ×1,25) toplamı küsuratlı yapıyordu (2,25 kişilik)
+const kisiTam=v=>Math.max(1,Math.round(v));
+const tarifKisi=r=>kisiTam(PPL()-1+(r.snack?snkF(r):PMd(TODAY())));
 const tarifToplam=(r,f)=>Alan.toplamIhtiyac([r],()=>f,nk,U);
 // Öğüne özel ölçek: ertesi gün öğle "akşamdan kalan" ise akşam yemeğine kullanıcı için bir porsiyon daha eklenir
 // Öğünde pişecek toplam porsiyon (rapor 3.7): tarif sayfasında o öğün için kişi değiştirilirse (S.pk, yalnız o hafta)
 // Pişti, eksikler ve alışveriş listesi de aynı miktarı kullanır
-const slotKisi0=k=>{const[d,s]=k.split('-').map(Number);return PPL()-1+PMd(d)+(s==2&&feedsLunch(d)?PMd((d+1)%7):0)};
+const slotKisi0=k=>{const[d,s]=k.split('-').map(Number);return kisiTam(PPL()-1+PMd(d)+(s==2&&feedsLunch(d)?PMd((d+1)%7):0))};
 const slotKisi=k=>{const o=S.pk&&S.pk.wk===S.wk&&S.pk.s[k];return (o||slotKisi0(k))+(konukVar(k)?S.konuk.adet:0)};
 const slotF=(k,r)=>Alan.porsiyonCarpani(r,slotKisi(k),isTatli(r));
 function setSlotKisi(k,v){if(konukVar(k)&&v>0){v-=S.konuk.adet;if(v<=0)return alert("Misafirler dışında en az bir porsiyon bırak.")}if(!(v>0)||Math.abs(v-slotKisi0(k))<1e-9){if(S.pk&&S.pk.s){delete S.pk.s[k];if(!Object.keys(S.pk.s).length)delete S.pk}}else{if(!S.pk||S.pk.wk!==S.wk)S.pk={wk:S.wk,s:{}};S.pk.s[k]=v}up()}
