@@ -25,8 +25,8 @@
     <link rel="apple-touch-icon" href="./apple-touch-icon-180x180.png" />
     <!-- Açılış ekranı: sayfa yüklenirken hemen görünsün diye stili burada (main.tsx kısa süre sonra kaldırır) -->
     <style>#splash{z-index:100;color:#fff;background:#6c7075;flex-direction:column;justify-content:center;align-items:center;gap:18px;transition:opacity .28s;display:flex;position:fixed;inset:0}#splash svg{width:120px;height:120px}#splash b{letter-spacing:-.02em;font:700 30px/1 Lora Variable,Georgia,serif}#splash.out{opacity:0;pointer-events:none}@media (prefers-reduced-motion:reduce){#splash{transition:none}}</style>
-    <script type="module" crossorigin src="./assets/index-BGEsqR4_.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-BNwGgmXF.css">
+    <script type="module" crossorigin src="./assets/index-ZywK9FkC.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CAoOHkW3.css">
   <link rel="manifest" href="./manifest.webmanifest"></head>
   <body>
     <div id="splash" role="img" aria-label="LezzApp"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
@@ -2703,9 +2703,10 @@ const OBN=10;let OB=null;
 // bt: 0 ve kişisel kalori hedefi yok (standart porsiyon). Bütçe ilk açılışta sorulmaz ("Orta"), Ayarlar'da değişir.
 // D77: yaş, boy, kilo tanışmada adın hemen ardından sorulur; "Şimdi değil" üçünü birden geçer (bt 0, D71'deki gibi
 // sonra Rutin'deki karttan ya da Profilim'den girilir).
-const OB2=['hi','ad','age','h','w','ppl','day','meals','gun','eq','rx','stock','ozet'];
+// Hareket sıklığı (act) bedenin ardından her zaman sorulur ("Şimdi değil" bedeni geçer, hareketi geçmez); protein ve kalori buna göre
+const OB2=['hi','ad','age','h','w','act','ppl','day','meals','gun','eq','rx','stock','ozet'];
 const OB2_BEDEN_K=['age','h','w'];
-function obBedenAtla(){if(!OB||!OB.v2||OB.bd)return;const d=OB.d;d.age='';d.h='';d.w='';OB.err=null;OB.s=OB.seq.indexOf('ppl');hpush();ANIM='push';draw();scrollTo(0,0)}
+function obBedenAtla(){if(!OB||!OB.v2||OB.bd)return;const d=OB.d;d.age='';d.h='';d.w='';OB.err=null;OB.s=OB.seq.indexOf('act');hpush();ANIM='push';draw();scrollTo(0,0)}
 const OB2_BEDEN=['sex','age','h','w','goal','act','ozet'];
 // Eski düzen seçimi Ayarlar'dan kalktı (rapor 5.15, geliştirme seçeneği); tanışma hep yeni düzenle açılır
 function obEski(){return false}
@@ -2726,7 +2727,7 @@ function obStock(n){const a=OB.d.stock,i=a.indexOf(n);if(i<0)a.push(n);else a.sp
 function qpAll(){QPN().forEach(n=>stockSet(n,true));QPO=true;up()}
 function qpTog(n){const p=find(n);stockSet(n,!(p&&LV(p)==2));up()}
 // bd: beden ve hedef tamamlama (Rutin'deki kart): yeni düzenin OB2_BEDEN soruları, sonunda kişisel özet; beden girilmemişse (bt 0) hedef ve hareket boş başlar (profildeki "Orta / Kilomu korumak" yalnız varsayılan)
-function obStart(st,dev,bd){const p=S.prof||{},u=S.user||{},v2=!st&&!obEski();OB={s:st||(S.prof&&!dev&&!v2?1:0),ed:!!st,don:tab,dev:!!dev&&!st,v2,seq:bd?OB2_BEDEN:OB2,bd:!!bd,login:LOGIN_ON&&!!dev&&!st&&!bd,d:{ad:u.ad||'',soyad:u.soyad||'',eq:p.eq?[...p.eq]:['ocak'],ppl:p.ppl||2,day:p.day||'',meals:cp(p.meals||RPRE.evden),gun:{...(p.gun||{})},age:p.age||'',sex:p.sex||'',h:p.h||'',w:p.w||'',bt:p.bt,snk:p.snk===0?0:1,goals:p.bt===0?[]:p.goals?[...p.goals]:p.goal?[p.goal]:[],act:p.bt===0?'':p.act||'',bud:p.bud||'',rx:p.rx?[...p.rx]:[],dis:p.dis||'',stock:[]}};if(st||bd){closeSheets();hpush();ANIM='push'}draw();scrollTo(0,0)}
+function obStart(st,dev,bd){const p=S.prof||{},u=S.user||{},v2=!st&&!obEski();OB={s:st||(S.prof&&!dev&&!v2?1:0),ed:!!st,don:tab,dev:!!dev&&!st,v2,seq:bd?OB2_BEDEN:OB2,bd:!!bd,login:LOGIN_ON&&!!dev&&!st&&!bd,d:{ad:u.ad||'',soyad:u.soyad||'',eq:p.eq?[...p.eq]:['ocak'],ppl:p.ppl||0,day:p.day||'',meals:cp(p.meals||RPRE.evden),gun:{...(p.gun||{})},age:p.age||'',sex:p.sex||'',h:p.h||'',w:p.w||'',bt:p.bt,snk:p.snk===0?0:1,goals:p.bt===0?[]:p.goals?[...p.goals]:p.goal?[p.goal]:[],act:p.act||'',bud:p.bud||'',rx:p.rx?[...p.rx]:[],dis:p.dis||'',stock:[]}};if(st||bd){closeSheets();hpush();ANIM='push'}draw();scrollTo(0,0)}
 // Rutin'deki beden kartı (D71): "Şimdi değil" kartı kapatır (Ayarlar'daki satır kalır)
 function bedenSonra(){S.bdk=1;up()}
 // ---- Giriş yap ekranı (D48; çizim: src/screens/LoginScreen.tsx) ----
@@ -2885,7 +2886,7 @@ function obProfil(){
  // Yalnız düzenlenen adımın alanlarını değiştir. Beden ve hedefler ayrı kaydedilebilir.
  const bt=OB.bd||OB.ed&&OB.s==5||numTR(d.age)>=14?1:(d.bt===0||!S.prof?0:1);
  const alanlar={
-  eq:[...d.eq],ppl:+d.ppl,day:d.day,meals:d.meals,gun:Object.keys(d.gun||{}).length?d.gun:undefined,
+  eq:[...d.eq],ppl:+d.ppl||2,day:d.day,meals:d.meals,gun:Object.keys(d.gun||{}).length?d.gun:undefined,
   age:bt?Math.round(+d.age):0,sex:d.sex,h:n(d.h),w:n(d.w),bt:bt?undefined:0,
   goals:d.goals.length?[...d.goals]:['koru'],act:d.act||'orta',bud:d.bud||'orta',
   rx:[...d.rx],dis:d.dis.trim(),snk:d.snk===0?0:undefined
@@ -2923,6 +2924,8 @@ function obKaydet(profil,ilk){
    S.ek.s[k]=1;
   }
  }
+ // Tanışma baştan yapıldıysa (Ayarlar'da tek adım değil): bugünden önceki günlerin pişmemiş öğünleri silinir; o günler boş kalır
+ if(OB&&!OB.ed&&!OB.bd&&planCur())for(const k of Object.keys(S.plan)){if(+k[0]<TODAY()&&!S.done[k]){delete S.plan[k];if(S.man)delete S.man[k]}}
  OB=null;tab='plan';scrollTo(0,0);
  DSEL=TODAY();LASTD=TODAY();
  const nx=!!S.next;
@@ -4491,7 +4494,7 @@ function planPut(k,n,nx){shut();pickSet(k,n,nx?1:0)}
 // Kendi tarifini tarif sayfasından sil (eski "Tariflerim" kartındaki Sil)
 function delOwn(){const i=S.recipes.findIndex(x=>norm(x.n)==norm(DET.n));if(i<0)return;ask(`“${S.recipes[i].n}” silinsin mi?`,()=>{backNav();delR(i)},'Sil')}
 function setOwnT(v){const i=S.recipes.findIndex(x=>norm(x.n)==norm(DET.n));if(i>=0)setT(i,v)}
-const PAL = { az: 1.2, orta: 1.375, cok: 1.55, pro: 1.725 }, PKG = { saglik: 0.8, koru: 0.8, ver: 1.4, al: 1.2, spor: 1.4, kas: 1.6 };
+const PAL = { az: 1.2, orta: 1.375, cok: 1.55, pro: 1.725 }, PKG = { saglik: 0.8, koru: 0.8, ver: 1.4, al: 1.2, spor: 1.4, kas: 1.6 }, PKA = { az: 0.8, orta: 1, cok: 1.4, pro: 1.6 };
 const GCONF = {
   ver: ["koru", "al"],
   koru: ["ver", "al"],
@@ -4527,7 +4530,7 @@ function target(P) {
   let k = bmr * (PAL[P.act] || 1.375) + adj;
   const floor = P.sex == "e" ? 1500 : P.sex == "k" ? 1200 : 1350;
   k = Math.max(k, floor);
-  let pk = pkg(G);
+  let pk = Math.max(pkg(G), PKA[P.act] || 0.8);
   if (P.age >= 65) pk = Math.max(pk, 1);
   return {
     k: Math.round(k / 10) * 10,
