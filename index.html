@@ -25,8 +25,8 @@
     <link rel="apple-touch-icon" href="./apple-touch-icon-180x180.png" />
     <!-- Açılış ekranı: sayfa yüklenirken hemen görünsün diye stili burada (main.tsx kısa süre sonra kaldırır) -->
     <style>#splash{z-index:100;color:#fff;background:#6c7075;flex-direction:column;justify-content:center;align-items:center;gap:18px;transition:opacity .28s;display:flex;position:fixed;inset:0}#splash svg{width:120px;height:120px}#splash b{letter-spacing:-.02em;font:700 30px/1 Lora Variable,Georgia,serif}#splash.out{opacity:0;pointer-events:none}@media (prefers-reduced-motion:reduce){#splash{transition:none}}</style>
-    <script type="module" crossorigin src="./assets/index-CYZ3r8vL.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-OM1QdIRt.css">
+    <script type="module" crossorigin src="./assets/index-DpVXtobx.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BNwGgmXF.css">
   <link rel="manifest" href="./manifest.webmanifest"></head>
   <body>
     <div id="splash" role="img" aria-label="LezzApp"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
@@ -502,7 +502,9 @@ var Alan = (() => {
       controlBorder: "#7C7F84",
       focus: "#1F2123",
       secondary: "#ECEAE4",
-      container: "#6C7075"
+      container: "#6C7075",
+      counterBg: "#F4C46E",
+      counterText: "#3A2408"
     },
     dark: {
       background: "#181715",
@@ -527,7 +529,9 @@ var Alan = (() => {
       controlBorder: "#8F8A82",
       focus: "#ECE3D6",
       secondary: "#2B2925",
-      container: "#2F2A22"
+      container: "#2F2A22",
+      counterBg: "#5C4012",
+      counterText: "#FFD98F"
     }
   };
   var cssAdi = (k) => "--" + k.replace(/[A-Z]/g, (h) => "-" + h.toLowerCase());
@@ -2655,7 +2659,7 @@ const ALT_SAYFA=['set','acc','fav','gec','rap','veri','yrd'];
 const ALT_BASLIK={set:'Ayarlar',acc:'Profilim',fav:'Favorilerim',gec:'Yemek Geçmişim',rap:'Haftalık Raporum',veri:'Veri ve Gizlilik',yrd:'Yardım ve Geri Bildirim'};
 const SUBT=t=>ALT_SAYFA.includes(t);
 function go(t){const tmz=LB==null;// "Geri al" şeridi (LB) kalkacaksa Liste yeniden çizilmeli (D62); QPO yalnız Depo'daki kutunun açıklığı
-closeSheets();if(t!=tab){LB=null;QPO=null}if(SUBT(t)){if(tab!=t){if(tab=='det')tab=DPREV;if(SUBT(tab))tab=t;else{PREV=tab;tab=t;hpush()}ANIM='push'}}
+closeSheets();if(t!=tab){LB=null;QPO=null;ALDI=[]}if(SUBT(t)){if(tab!=t){if(tab=='det')tab=DPREV;if(SUBT(tab))tab=t;else{PREV=tab;tab=t;hpush()}ANIM='push'}}
 else if(t=='plan'){if(tab!='plan'){const fromSub=SUBT(tab)||tab=='det';ANIM=fromSub?'pop':tabDir(tab,'plan');tab='plan';hback(HD)}}
 else{if(tab=='plan')hpush();if(tab!=t)ANIM=tabDir(tab,t);tab=t}GECIS=tmz?1:0;draw();scrollTo(0,0)}
 // Sekmeler arası geçiş yönü (D54): sağdaki sekmeye geçince içerik sağdan, soldakine geçince soldan gelir
@@ -4382,6 +4386,10 @@ function kurtarUygula(tur,ek){const L=kurtarOneri(tur);if(!L.length)return;
  const deg=L.filter(x=>x.yeni&&x.yeni!=x.eski);deg.forEach(x=>{const r=pool().find(y=>y.n==x.yeni);if(r)applyChg(x.k,r)});shut();up();
  alert(deg.length?'Bugünün menüsü güncellendi. Alışveriş listen ve hazırlıkların da buna göre değişti.':'Bugünün yemekleri zaten buna uygun.')}
 function kurtarAc(){if(!kurtarSlotlar().length)return alert('Bugün değiştirilecek öğün kalmadı.');sheet('kurtar')}
+
+// Ara öğün "Yedim" (madde 6): yalnız işaret, depo hesabı değişmez. Haftaya bağlı (S.ydi.wk), yeni haftada kendiliğinden sıfırlanır.
+function snkYedi(d){return!!(S.ydi&&S.ydi.wk==S.wk&&S.ydi.d[d])}
+function snkYe(d){if(!S.ydi||S.ydi.wk!=S.wk)S.ydi={wk:S.wk,d:{}};if(S.ydi.d[d])delete S.ydi.d[d];else{S.ydi.d[d]=1;vib()}save();up()}
 // Depo ekranı React'te: src/screens/PantryScreen.tsx. Buradakiler ekranın kullandığı işlemler.
 function setL(i,l){const p=S.pantry[i];if(l>0&&LV(p)==0&&SHELF[canon(p.n)])p.bd=DN();if(l==0)Alan.partiYaz(p,[]);else if(p.lots)Alan.partiYaz(p,p.lots.map(x=>({...x,qty:undefined})));p.l=l;delete p.c;up()}
 function setC(i,v){const p=S.pantry[i];if(v===''){delete p.c;if(p.lots)Alan.partiYaz(p,p.lots.map(x=>({...x,qty:undefined})))}else{const q=Number(v);if(!Number.isFinite(q)||q<0)return;if(q>0&&LV(p)==0&&SHELF[canon(p.n)])p.bd=DN();const before=p.c;p.c=r1(q);p.l=p.c>0?2:0;
@@ -5149,8 +5157,10 @@ const frzMsg=ns=>{const P=ns.map(n=>find(n)).filter(Boolean),F=P.map(p=>[p,freez
 // bir alımdan sonraki 500 ms içinde AYNI YERE gelen dokunuş yok sayılır (rapor 5.10, D72: eskiden her dokunuş
 // yok sayılıyordu; başka bir satıra hızlı dokunmak artık geçer). x, y verilmezse (klavye) kilit yok.
 // ALINAN: bu açılışta alınan ürün sayısı (listenin ilerleme çubuğu; kayda yazılmaz)
-var LBT=-1e9,LBP=null,ALINAN=0;function buy(n,x,y){let item=need().find(a=>a.n===n);if(item?.ertelenen)item={...item,miss:item.ertelenen};if(item?item.miss<=0:find(n)&&LV(find(n))>0)return;const t=performance.now();if(x!=null&&LBP&&t-LBT<500&&Math.hypot(x-LBP[0],y-LBP[1])<24)return;LBT=t;LBP=x!=null?[x,y]:null;vib();snapB([n]);bought(n,item);ALINAN++;up();frzMsg([n])}function buyAll(){const rows=need().filter(x=>x.miss>0),ns=rows.map(x=>x.n);if(!ns.length)return;snapB(ns);rows.forEach(x=>bought(x.n,x));ALINAN+=ns.length;up();frzMsg(ns)}
-function unbuy(){if(!LB)return;ALINAN=Math.max(0,ALINAN-LB.length);LB.forEach(([n,o])=>{const i=S.pantry.findIndex(p=>norm(p.n)==norm(o?o.n:n));if(i<0)return;if(o)S.pantry[i]=o;else S.pantry.splice(i,1)});LB=null;if(LBX!=null){const x=JSON.parse(LBX);if(x)S.xb=x;else delete S.xb}if(LBN!=null&&S.next){const x=JSON.parse(LBN);if(x)S.next.xb=x;else delete S.next.xb}LBN=null;up()}
+// Bu ziyarette alınanlar (karar 12-A): listede üstü çizili kalır, sekmeden çıkınca kalkar; depo hemen güncellenir
+var ALDI=[];const aldiEkle=R=>R.forEach(x=>{if(x&&!ALDI.some(a=>a.n==x.n))ALDI.push({...x})});
+var LBT=-1e9,LBP=null,ALINAN=0;function buy(n,x,y){let item=need().find(a=>a.n===n);if(item?.ertelenen)item={...item,miss:item.ertelenen};if(item?item.miss<=0:find(n)&&LV(find(n))>0)return;const t=performance.now();if(x!=null&&LBP&&t-LBT<500&&Math.hypot(x-LBP[0],y-LBP[1])<24)return;LBT=t;LBP=x!=null?[x,y]:null;vib();snapB([n]);bought(n,item);aldiEkle([item]);ALINAN++;up();frzMsg([n])}function buyAll(){const rows=need().filter(x=>x.miss>0),ns=rows.map(x=>x.n);if(!ns.length)return;snapB(ns);rows.forEach(x=>bought(x.n,x));aldiEkle(rows);ALINAN+=ns.length;up();frzMsg(ns)}
+function unbuy(){if(!LB)return;ALDI=ALDI.filter(a=>!LB.some(([n])=>n==a.n));ALINAN=Math.max(0,ALINAN-LB.length);LB.forEach(([n,o])=>{const i=S.pantry.findIndex(p=>norm(p.n)==norm(o?o.n:n));if(i<0)return;if(o)S.pantry[i]=o;else S.pantry.splice(i,1)});LB=null;if(LBX!=null){const x=JSON.parse(LBX);if(x)S.xb=x;else delete S.xb}if(LBN!=null&&S.next){const x=JSON.parse(LBN);if(x)S.next.xb=x;else delete S.next.xb}LBN=null;up()}
 // Liste ekranı React'te: src/screens/ShopScreen.tsx
 function setPr(n,k,v){(S.prices[n]=S.prices[n]||{})[k]=+v||0;up()}
 function copyL(){const t=listText();if(!t)return;if(copyNow(t))alert('Liste kopyalandı; WhatsApp’a ya da notlarına yapıştırabilirsin.');else showText(t)}
@@ -5199,7 +5209,7 @@ function veriGeriYukle(k){
   alert('Yedek yüklenemedi. Eski bilgilerin korundu. Dosyayı ve boş alanı kontrol et.');
   return;
  }finally{geriYukleniyor=false}
- pisirmeYukle();LB=null;ALINAN=0;DSEL=TODAY();
+ pisirmeYukle();LB=null;ALINAN=0;ALDI=[];DSEL=TODAY();
  KAYIT.bozuk=false;KAYIT.yeni=false;KAYIT.hata='';kayitBildir();
  window.esitlemeBeklet?.();draw();window.bildirimYenile?.();alert('Yedeğin yüklendi.')
 }
