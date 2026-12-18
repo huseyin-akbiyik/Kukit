@@ -25,8 +25,8 @@
     <link rel="apple-touch-icon" href="./apple-touch-icon-180x180.png" />
     <!-- Açılış ekranı: sayfa yüklenirken hemen görünsün diye stili burada (main.tsx kısa süre sonra kaldırır) -->
     <style>#splash{z-index:100;color:#fff;background:#6c7075;flex-direction:column;justify-content:center;align-items:center;gap:18px;transition:opacity .28s;display:flex;position:fixed;inset:0}#splash svg{width:120px;height:120px}#splash b{letter-spacing:-.02em;font:700 30px/1 Lora Variable,Georgia,serif}#splash.out{opacity:0;pointer-events:none}@media (prefers-reduced-motion:reduce){#splash{transition:none}}</style>
-    <script type="module" crossorigin src="./assets/index-BcTllohe.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-BiogJ8iZ.css">
+    <script type="module" crossorigin src="./assets/index-CnGdJDxL.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-D65hR1P9.css">
   <link rel="manifest" href="./manifest.webmanifest"></head>
   <body>
     <div id="splash" role="img" aria-label="LezzApp"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
@@ -931,7 +931,10 @@ var Alan = (() => {
 // Tercih 'mp1_tema' anahtarında: {mode}. Kayıt yoksa (ya da 'auto') cihazın sistem temasına uyar ve uygulama açıkken
 // telefonun teması değişince (ör. gece otomatik koyu, sabah açık) kendiliğinden değişir. Saat hesabı yoktur.
 // Eski kayıttaki palette alanı yok sayılır (geçerli mode korunur).
-// Kullanım: Theme.get() → {mode, palette:'taze', pref} · Theme.set({pref:'auto'|'light'|'dark'}) ya da Theme.set({mode})
+// Uygulama rengi (kartela): kullanıcının seçtiği tek renk ('mp1_tema' içinde renk: '#rrggbb'). Varsa ana renk, vurgu,
+// seçili zemin, sayaç ve bunların üstündeki yazılar bu renkten hesaplanır (okunurluk korunur); yoksa marka paleti.
+// Kullanım: Theme.get() → {mode, palette:'taze', pref, renk} · Theme.set({pref:'auto'|'light'|'dark'}) ya da Theme.set({mode})
+// · Theme.set({renk:'#rrggbb'|null}) uygulama rengi
 // · Theme.on(fn) ile değişikliği dinle.
 function taze(c) { return { background: c.background, surface: c.surface, primary: c.primary, secondary: c.secondary, accent: c.accent, textPrimary: c.textPrimary, textSecondary: c.textMuted, border: c.border, tint: c.tint, fill: c.fill, container: c.container, v1: c } }
 var THEMES = {
@@ -958,7 +961,7 @@ var Theme = (function () {
   function rgba(h, a) { return 'rgba(' + rgb(h).join(',') + ',' + a + ')' }
 
   // Bir mod + palet için bütün CSS değişkenleri
-  function tokens(mode, palette) {
+  function tokens(mode, palette, renk) {
     var c = THEMES[palette][mode], dark = mode == 'dark';
     // Açık dolgu üstündeki koyu yazı: aydınlıkta temanın yazı rengi, karanlıkta zeminin daha koyusu (saf siyah değil)
     var ink = dark ? mix(c.background, '#000000', 0.25) : c.textPrimary;
@@ -987,21 +990,43 @@ var Theme = (function () {
     };
     // Tasarım sistemi v1 (D72): tablodaki değerler hesaplananların yerine geçer, yeni çiftler eklenir
     if (c.v1) for (var k in c.v1) if (k != 'secondary' && k != 'container') t[Alan.cssAdi(k)] = c.v1[k];
+    if (renk) kartela(t, c, renk, dark, ink);
     return Object.assign(t, Alan.OLCU);
+  }
+  // Kullanıcının rengi: karanlıkta zeminde seçilebilsin diye açılır; üstündeki yazılar en az 4,5:1
+  function kartela(t, c, renk, dark, ink) {
+    var p = renk, k = 0;
+    if (dark) while (contrast(p, c.background) < 4.5 && k < 1) { k += 0.05; p = mix(renk, '#FFFFFF', k) }
+    var tint = mix(c.surface, p, dark ? 0.28 : 0.22);
+    var cont = dark ? mix(c.surface, p, 0.3) : p;
+    var say = dark ? mix(c.surface, p, 0.45) : mix(p, '#000000', 0.15);
+    t['--primary'] = p; t['--on-primary'] = onColor(p, ink);
+    t['--accent'] = p; t['--on-accent'] = t['--on-primary'];
+    t['--tint'] = tint;
+    t['--on-tint'] = readable(mix(p, dark ? '#FFFFFF' : '#000000', dark ? 0.6 : 0.45), [tint], c.textPrimary);
+    t['--primary-text'] = readable(p, [c.surface, c.background, tint], c.textPrimary);
+    t['--accent-text'] = t['--primary-text'];
+    t['--container'] = cont; t['--on-container'] = onColor(cont, ink);
+    t['--counter-bg'] = say; t['--counter-text'] = onColor(say, ink);
   }
   var MQ = null; try { MQ = matchMedia('(prefers-color-scheme: dark)') } catch (e) {}
   function sysMode() { return MQ && MQ.matches ? 'dark' : 'light' }
   function load() {
     var x = null; try { x = JSON.parse(localStorage.getItem(KEY) || 'null') } catch (e) {}
     var pref = x && (x.mode == 'dark' || x.mode == 'light') ? x.mode : 'auto';
-    return { mode: pref == 'auto' ? sysMode() : pref, palette: 'taze', pref: pref };
+    var renk = x && /^#[0-9a-f]{6}$/i.test(x.renk || '') ? x.renk.toUpperCase() : null;
+    return { mode: pref == 'auto' ? sysMode() : pref, palette: 'taze', pref: pref, renk: renk };
+  }
+  function save() {
+    var o = {}; if (cur.pref != 'auto') { o.mode = cur.pref; o.palette = 'taze' } if (cur.renk) o.renk = cur.renk;
+    try { if (o.mode || o.renk) localStorage.setItem(KEY, JSON.stringify(o)); else localStorage.removeItem(KEY) } catch (e) {}
   }
   function notify() {
     subs.forEach(function (f) { f(cur) });
     try { window.dispatchEvent(new CustomEvent('themechange', { detail: cur })) } catch (e) {}
   }
   function apply(animate) {
-    var t = tokens(cur.mode, cur.palette);
+    var t = tokens(cur.mode, cur.palette, cur.renk);
     if (animate && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
       root.classList.add('theme-anim'); clearTimeout(apply._h); apply._h = setTimeout(function () { root.classList.remove('theme-anim') }, Alan.HAREKET.secim);
     }
@@ -1013,19 +1038,25 @@ var Theme = (function () {
   // Otomatik: sistem teması değişince (uygulama açıkken de) izler
   function follow() {
     if (cur.pref != 'auto' || cur.mode == sysMode()) return;
-    cur = { mode: sysMode(), palette: 'taze', pref: 'auto' }; apply(true); notify();
+    cur = { mode: sysMode(), palette: 'taze', pref: 'auto', renk: cur.renk }; apply(true); notify();
   }
   if (MQ) { if (MQ.addEventListener) MQ.addEventListener('change', follow); else if (MQ.addListener) MQ.addListener(follow) }
   document.addEventListener('visibilitychange', function () { if (!document.hidden) follow() });
   return {
-    get: function () { return { mode: cur.mode, palette: cur.palette, pref: cur.pref } },
+    get: function () { return { mode: cur.mode, palette: cur.palette, pref: cur.pref, renk: cur.renk } },
     set: function (p) {
+      // Uygulama rengi: '#rrggbb' ya da null (marka rengine dön)
+      if ('renk' in p) {
+        var r = p.renk && /^#[0-9a-f]{6}$/i.test(p.renk) ? p.renk.toUpperCase() : null;
+        if (r == cur.renk) return;
+        cur = { mode: cur.mode, palette: cur.palette, pref: cur.pref, renk: r }; apply(false); save(); notify(); return;
+      }
       var pref = p.pref || p.mode || cur.pref;
       if (pref != 'auto' && pref != 'light' && pref != 'dark') return;
       if (pref == cur.pref) return;
-      var n = { mode: pref == 'auto' ? sysMode() : pref, palette: 'taze', pref: pref }, ch = n.mode != cur.mode;
+      var n = { mode: pref == 'auto' ? sysMode() : pref, palette: 'taze', pref: pref, renk: cur.renk }, ch = n.mode != cur.mode;
       cur = n; if (ch) apply(true);
-      try { if (pref == 'auto') localStorage.removeItem(KEY); else localStorage.setItem(KEY, JSON.stringify({ mode: pref, palette: 'taze' })) } catch (e) {}
+      save();
       notify();
     },
     on: function (f) { subs.push(f) },
