@@ -25,8 +25,8 @@
     <link rel="apple-touch-icon" href="./apple-touch-icon-180x180.png" />
     <!-- Açılış ekranı: sayfa yüklenirken hemen görünsün diye stili burada (main.tsx kısa süre sonra kaldırır) -->
     <style>#splash{z-index:100;color:#fff;background:#6c7075;flex-direction:column;justify-content:center;align-items:center;gap:18px;transition:opacity .28s;display:flex;position:fixed;inset:0}#splash svg{width:120px;height:120px}#splash b{letter-spacing:-.02em;font:700 30px/1 Lora Variable,Georgia,serif}#splash.out{opacity:0;pointer-events:none}@media (prefers-reduced-motion:reduce){#splash{transition:none}}</style>
-    <script type="module" crossorigin src="./assets/index-B1Gw0n0V.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-DPeife3k.css">
+    <script type="module" crossorigin src="./assets/index-DMWI58hq.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-D2dd0Nf-.css">
   <link rel="manifest" href="./manifest.webmanifest"></head>
   <body>
     <div id="splash" role="img" aria-label="LezzApp"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
@@ -2708,9 +2708,10 @@ const OBN=10;let OB=null;
 // D77: yaş, boy, kilo tanışmada adın hemen ardından sorulur; "Şimdi değil" üçünü birden geçer (bt 0, D71'deki gibi
 // sonra Rutin'deki karttan ya da Profilim'den girilir).
 // Hareket sıklığı (act) bedenin ardından her zaman sorulur ("Şimdi değil" bedeni geçer, hareketi geçmez); protein ve kalori buna göre
-const OB2=['hi','ad','age','h','w','act','ppl','day','meals','gun','eq','rx','stock','ozet'];
+// Cinsiyet ve hedefler de tanışmada sorulur (adın ardından cinsiyet, bedenden sonra hedef); "Şimdi değil" hedefe geçer.
+const OB2=['hi','ad','sex','age','h','w','goal','act','ppl','day','meals','gun','eq','rx','stock','ozet'];
 const OB2_BEDEN_K=['age','h','w'];
-function obBedenAtla(){if(!OB||!OB.v2||OB.bd)return;const d=OB.d;d.age='';d.h='';d.w='';OB.err=null;OB.s=OB.seq.indexOf('act');hpush();ANIM='push';draw();scrollTo(0,0)}
+function obBedenAtla(){if(!OB||!OB.v2||OB.bd)return;const d=OB.d;d.age='';d.h='';d.w='';OB.err=null;OB.s=OB.seq.indexOf('goal');hpush();ANIM='push';draw();scrollTo(0,0)}
 const OB2_BEDEN=['sex','age','h','w','goal','act','ozet'];
 // Eski düzen seçimi Ayarlar'dan kalktı (rapor 5.15, geliştirme seçeneği); tanışma hep yeni düzenle açılır
 function obEski(){return false}
@@ -2734,8 +2735,8 @@ function stockSet(n,on){let p=find(n);if(!p){p={n,u:CU[n]||'g',l:0};S.pantry.pus
 function obStock(n){const a=OB.d.stock,i=a.indexOf(n);if(i<0)a.push(n);else a.splice(i,1);draw()}
 function qpAll(){QPN().forEach(n=>stockSet(n,true));QPO=true;up()}
 function qpTog(n){const p=find(n);stockSet(n,!(p&&LV(p)==2));up()}
-// bd: beden ve hedef tamamlama (Rutin'deki kart): yeni düzenin OB2_BEDEN soruları, sonunda kişisel özet; beden girilmemişse (bt 0) hedef ve hareket boş başlar (profildeki "Orta / Kilomu korumak" yalnız varsayılan)
-function obStart(st,dev,bd){const p=S.prof||{},u=S.user||{},v2=!st&&!obEski();OB={s:st||(S.prof&&!dev&&!v2?1:0),ed:!!st,don:tab,dev:!!dev&&!st,v2,seq:bd?OB2_BEDEN:OB2,bd:!!bd,login:LOGIN_ON&&!!dev&&!st&&!bd,d:{ad:u.ad||'',soyad:u.soyad||'',eq:p.eq?[...p.eq]:['ocak'],ppl:p.ppl||0,day:p.day||'',meals:cp(p.meals||RPRE.evden),gun:{...(p.gun||{})},age:p.age||'',sex:p.sex||'',h:p.h||'',w:p.w||'',bt:p.bt,snk:p.snk===0?0:1,goals:p.bt===0?[]:p.goals?[...p.goals]:p.goal?[p.goal]:[],act:p.act||'',bud:p.bud||'',rx:p.rx?[...p.rx]:[],dis:p.dis||'',stock:[]}};if(st||bd){closeSheets();hpush();ANIM='push'}draw();scrollTo(0,0)}
+// bd: beden ve hedef tamamlama (Rutin'deki kart): yeni düzenin OB2_BEDEN soruları, sonunda kişisel özet; tanışmada seçilen cinsiyet ve hedefler işaretli gelir
+function obStart(st,dev,bd){const p=S.prof||{},u=S.user||{},v2=!st&&!obEski();OB={s:st||(S.prof&&!dev&&!v2?1:0),ed:!!st,don:tab,dev:!!dev&&!st,v2,seq:bd?OB2_BEDEN:OB2,bd:!!bd,login:LOGIN_ON&&!!dev&&!st&&!bd,d:{ad:u.ad||'',soyad:u.soyad||'',eq:p.eq?[...p.eq]:['ocak'],ppl:p.ppl||0,day:p.day||'',meals:cp(p.meals||RPRE.evden),gun:{...(p.gun||{})},age:p.age||'',sex:p.sex||'',h:p.h||'',w:p.w||'',bt:p.bt,snk:p.snk===0?0:1,goals:p.goals?[...p.goals]:p.goal?[p.goal]:[],act:p.act||'',bud:p.bud||'',rx:p.rx?[...p.rx]:[],dis:p.dis||'',stock:[]}};if(st||bd){closeSheets();hpush();ANIM='push'}draw();scrollTo(0,0)}
 // Rutin'deki beden kartı (D71): "Şimdi değil" kartı kapatır (Ayarlar'daki satır kalır)
 function bedenSonra(){S.bdk=1;up()}
 // ---- Giriş yap ekranı (D48; çizim: src/screens/LoginScreen.tsx) ----
