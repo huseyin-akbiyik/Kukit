@@ -25,8 +25,8 @@
     <link rel="apple-touch-icon" href="./apple-touch-icon-180x180.png" />
     <!-- Açılış ekranı: sayfa yüklenirken hemen görünsün diye stili burada (main.tsx kısa süre sonra kaldırır) -->
     <style>#splash{z-index:100;color:#fff;background:#6c7075;flex-direction:column;justify-content:center;align-items:center;gap:18px;transition:opacity .28s;display:flex;position:fixed;inset:0}#splash svg{width:120px;height:120px}#splash b{letter-spacing:-.02em;font:700 30px/1 Lora Variable,Georgia,serif}#splash.out{opacity:0;pointer-events:none}@media (prefers-reduced-motion:reduce){#splash{transition:none}}</style>
-    <script type="module" crossorigin src="./assets/index-SxWnI9UC.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-6B5wB_TJ.css">
+    <script type="module" crossorigin src="./assets/index-aLVqv9oX.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CZrQbJia.css">
   <link rel="manifest" href="./manifest.webmanifest"></head>
   <body>
     <div id="splash" role="img" aria-label="LezzApp"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
@@ -4077,6 +4077,10 @@ function todoData(di){const L=[],k=di+'-2',r=rOf(S.plan[k]),bu=di==TODAY(),P=(id
   if(sn.length){const x=sn[di%sn.length];P('ek','apple',`Ek ara öğün: ${esc(x[0])}`,`~${gap} kcal eksik kalıyor`,`${esc(x[0])} ~${x[1]} kcal.${gap>500&&sn.length>1?' İstersen bir de '+esc(sn[(di+1)%sn.length][0])+'.':''}`)}}
  const g=dayVF(di);if(D.n&&g<400){const n=Math.min(3,Math.ceil((400-g)/150));P('meyve','apple',`${n} porsiyon meyve ye`,bu?'bugün':DAYS[di],'1 porsiyon: 1 elma, muz ya da portakal.')}
  return L.concat(prepData(di)).filter(x=>!tdDone(di,x.id))}
+// Stok bildirimleri (19.12.2026): market, dondurucu ve bozulma hatırlatmaları Rutin'de değil Depo'da; Depo sekmesinde kırmızı sayı
+const stokTd=x=>/^(frz$|boz\||coz$|al[0-2]$|eve$|yarin$)/.test(x.id);
+function stokBugun(){const d=TODAY();return d>=0&&d<7&&!pastDay(d)&&!tatilde(d)?todoData(d).filter(stokTd):[]}
+function stokSay(){return israfOneri().length+stokBugun().length}
 // ---- Adım adım pişirme (8w): büyük yazı, tek adım, ekran kapanmaz ----
 // Panel React'te (src/panels/Panels.tsx, CookPanel): ekran kararmaz (Wake Lock), son adımda "Bitti" öğünü pişti yapar
 // f: malzeme çarpanı (tarif sayfasında seçilen porsiyon; verilmezse kişi sayısı) — adımın malzemeleri bu miktarla yazılır
