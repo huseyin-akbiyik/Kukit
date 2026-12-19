@@ -25,8 +25,8 @@
     <link rel="apple-touch-icon" href="./apple-touch-icon-180x180.png" />
     <!-- Açılış ekranı: sayfa yüklenirken hemen görünsün diye stili burada (main.tsx kısa süre sonra kaldırır) -->
     <style>#splash{z-index:100;color:#fff;background:#6c7075;flex-direction:column;justify-content:center;align-items:center;gap:18px;transition:opacity .28s;display:flex;position:fixed;inset:0}#splash svg{width:120px;height:120px}#splash b{letter-spacing:-.02em;font:700 30px/1 Lora Variable,Georgia,serif}#splash.out{opacity:0;pointer-events:none}@media (prefers-reduced-motion:reduce){#splash{transition:none}}</style>
-    <script type="module" crossorigin src="./assets/index-aLVqv9oX.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-CZrQbJia.css">
+    <script type="module" crossorigin src="./assets/index-D8GeQY8B.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-Czvfp38l.css">
   <link rel="manifest" href="./manifest.webmanifest"></head>
   <body>
     <div id="splash" role="img" aria-label="LezzApp"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
@@ -4198,7 +4198,7 @@ function israfLazim(p,r){const c=canon(p.n),t=TODAY();if(p.c==null)return !usesO
   const R=rOf(S.plan[k]);if(!R)continue;[R,...sidesOf(k)].forEach(x=>x.i.forEach(y=>{if(canon(y.n)==c)top+=y.q*slotF(k,x)}))}
  return top<p.c*0.7}
 function israfKapat(n){const bg=String(DN()),K={};Object.entries(S.israfKapat||{}).forEach(([a,g])=>{if(g==bg)K[a]=g});K[n]=bg;S.israfKapat=K;up()}
-function useNow(k,n){if(!k||held(k))return;const r=pool().find(x=>x.n==n);if(!r)return;const[d,s]=k.split('-').map(Number);applyChg(k,r);up();const M=missingFor(k);alert(`${DAYS[d]} ${MEALN[s]}: ${r.n}`+(M.length?`\nAl: ${resTxt(M)}`:''))}
+function useNow(k,n){if(!k||held(k))return;const r=pool().find(x=>x.n==n);if(!r)return;const[d,s]=k.split('-').map(Number);applyChg(k,r);up();const M=missingFor(k);listeBildir(r,M.length)}
 // Yapılacaklar metnindeki tarif bağlantısı (adla; gelecek haftanın öğün anahtarları bu haftanınkiyle karışmasın)
 const recBtn=n=>`<button class="nlink" style="min-height:0;padding:0" onclick="openRec(decodeURIComponent('${encodeURIComponent(n).replace(/'/g,'%27')}'),null)">${esc(n)} ›</button>`;
 // Pazar günü gelecek hafta hazırsa "yarın" = gelecek haftanın Pazartesi'si (8s)
@@ -4326,7 +4326,7 @@ function swapPick(k,nx,uygun=false){const[di,si]=k.split('-').map(Number),cur=rO
  window.__pk=[...A.F,...A.O];sheet('pick',{k,nx:nx?1:0,title:`${nx?'Gelecek hafta ':''}${DAYS[di]} ${MEALN[si]} için seç`,cur:cur?cur.n:'',note:nx?' Seçince liste güncellenir.':'',H,B,O})}
 // "Bana öner": motorun en iyi farklı önerisi (art arda basınca sıradaki); elle seçim sayılmaz
 function pickAuto(k,nx){EKLE=null;shut();if(nx)return swapNext(k);const before=S.plan[k];swap(k);if(S.plan[k]==before)return;const[di,si]=k.split('-').map(Number),r=rOf(S.plan[k]),M=missingFor(k);
- alert(M.length?`${DAYS[di]} ${MEALN[si]}: ${r.n}. Al: ${resTxt(M)}.`:`✓ ${r.n} evdekilerle yapılabiliyor.`)}
+ listeBildir(r,M.length)}
 // ---- Zar (D49; çizim: src/panels/Panels.tsx › Dice): kararsız kalana sıradaki öğün için tek öneri ----
 // Sıradaki öğün: bugünün evde hazırlanan, henüz pişmemiş ilk öğünü ("Sıradaki öğün" kartıyla aynı);
 // bugünküler bittiyse yarının ilki. Aday: o öğüne uyan (süre, eşya, kısıt, öğün türü) yemeklerin en iyi 20'si; bu haftanın
@@ -4354,10 +4354,9 @@ function diceRoll(k,shop){const[di,si]=k.split('-').map(Number);
  const r=A[i],I=info(r);DICE_LAST=r.n;return{n:r.n,t:r.t||0,kcal:I.unk&&I.unk.length?0:I.k,buy:buy(r),c}}
 function pickSet(k,n,nx){const r=(window.__pk||[]).find(x=>x.n==n)||pool().find(x=>x.n==n);if(!r||isTatli(r))return;{const h=hardWhy(r)||(!nx&&misafirEngel(k,r));if(h)return alert(h+'. Bu yemek seçilemez.')}const[di,si]=k.split('-').map(Number);EKLE=null;shut();
  if(nx&&S.next){let m;const F=withNext(()=>{const o=rOf(S.plan[k]);return sideIng([o,...sidesOf(k),r,...sideAuto(r,di,si,SIDEP())].filter(Boolean))});
-  RES0=needRaw({});try{m=listDiff(()=>withNext(()=>applyChg(k,r)),F,1)}finally{RES0=null}up();return alert(`${DAYS[di]} ${MEALN[si]}: ${r.n}
-${m}`)}
+  RES0=needRaw({});try{m=listDiff(()=>withNext(()=>applyChg(k,r)),F,1)}finally{RES0=null}up();return alert(`${r.n} eklendi · liste güncellendi`,m?{l:'Listeyi aç',f:()=>go('shop')}:null)}
  applyChg(k,r);if(tab=='det'&&DET.k==k)DET.n=r.n;up();const M=missingFor(k);
- alert(M.length?`${DAYS[di]} ${MEALN[si]} için al: ${resTxt(M)}.\nListene ve o günün yapılacaklarına eklendi.`:`✓ ${r.n} evdekilerle yapılabiliyor.`)}
+ listeBildir(r,M.length)}
 // Öğünü değiştir: eski yemeğin malzemesi serbest kalır; başka öğün için alınmış malzeme ek alım olarak kaydedilir
 function applyChg(k,r){if(!r||pisirmeEngel(r)||misafirEngel(k,r))return;const[di,si]=k.split('-').map(Number),res=reservedFor(k),orig=origOf(k),old=rOf(S.plan[k]);
  if(S.done[k])cook(k,1);S.plan[k]=ensure(r);(S.man=S.man||{})[k]=1;markChg(k,(orig||old||{}).n);setXb(k,resMiss(k,r,sideAuto(r,di,si,SIDEP()),res,orig))}
@@ -4510,7 +4509,7 @@ function setFb(v){const r=detR();if(!r)return;S.fb=S.fb||{};const key=norm(r.n),
 const pickable=(r,si)=>!r.snack&&(r.m||'oa').includes(MK[si])&&!(si>0&&SIDE.has(norm(r.n)))&&!why(r);
 function detSwap(){const k=DET.k;if(!k)return;swapPick(k)}
 function detCook(){if(DET.k){cook(DET.k)}}
-function detPick(v){const k=DET.k;if(!k||v==='')return;setPlan(k,v);const r=rOf(S.plan[k]);if(r){DET.n=r.n;draw();const M=missingFor(k);alert(r.n+' seçildi.'+(M.length?'\nBunun için alman gerekenler: '+missTxt(M)+'.':'\n✓ Evdekilerle yapılabiliyor.'))}}
+function detPick(v){const k=DET.k;if(!k||v==='')return;setPlan(k,v);const r=rOf(S.plan[k]);if(r){DET.n=r.n;draw();const M=missingFor(k);listeBildir(r,M.length)}}
 // Satır başındaki "1." / "2)" numaraları atılır; boş satırlar sayılmaz
 // Tuz uyarısı: adımlarda tuz geçen ya da tuzlu malzemesi olan tariflerde (tatlı kaseler, smoothie'lerde gösterilmez)
 const SALTY=['Tuz','Beyaz peynir','Kaşar peyniri','Zeytin','Sucuk','Ton balığı','Ekmek','Lavaş','Glütensiz ekmek','Domates salçası','Haşlanmış nohut','Asma yaprağı','Yufka','Tarhana'];
@@ -5243,9 +5242,12 @@ function unbuy(){if(!LB)return;ALDI=ALDI.filter(a=>!LB.some(([n])=>n==a.n));ALIN
 function setPr(n,k,v){(S.prices[n]=S.prices[n]||{})[k]=+v||0;up()}
 function copyL(){const t=listText();if(!t)return;if(copyNow(t))alert('Liste kopyalandı; WhatsApp’a ya da notlarına yapıştırabilirsin.');else showText(t)}
 // ---- Uygulama içi bildirim ve onay pencereleri (tarayıcının alert/confirm/prompt pencereleri yerine) ----
-function alert(m){if(KAYIT.hata && /kaydedildi|güncellendi|yüklendi|menün hazır|listen hazır|menüsü hazır|eklendi/i.test(m))m=KAYIT.hata;let t=document.getElementById('toast');if(!t){t=document.createElement('div');t.id='toast';t.className='toast';t.setAttribute('role','status');document.body.appendChild(t)}
+// a: isteğe bağlı düğme {l, f} (ör. "Listeyi aç"); düğmeli bildirim kısa kalır
+function alert(m,a){if(KAYIT.hata && /kaydedildi|güncellendi|yüklendi|menün hazır|listen hazır|menüsü hazır|eklendi/i.test(m))m=KAYIT.hata;let t=document.getElementById('toast');if(!t){t=document.createElement('div');t.id='toast';t.className='toast';t.setAttribute('role','status');document.body.appendChild(t)}
 // Uzun mesaj daha uzun kalır (okumaya yetsin); dokununca hemen kapanır
-t.textContent=m;t.style.display='block';t.onclick=()=>{t.style.display='none'};clearTimeout(t._h);t._h=setTimeout(()=>t.style.display='none',Math.min(10000,Math.max(3500,String(m).length*60)))}
+t.textContent=m;if(a){const b=document.createElement('button');b.className='toast-b';b.textContent=a.l;b.onclick=e=>{e.stopPropagation();t.style.display='none';a.f()};t.appendChild(b)}t.classList.toggle('dugmeli',!!a);t.style.display=a?'flex':'block';t.onclick=()=>{t.style.display='none'};clearTimeout(t._h);t._h=setTimeout(()=>t.style.display='none',a?4000:Math.min(10000,Math.max(3500,String(m).length*60)))}
+// Öğün eklenince kısa bildirim (19.12.2026): ürünleri tek tek saymaz; eksik varsa "Listeyi aç"
+function listeBildir(r,n){alert(n?`${r.n} eklendi · ${n} ürün listede`:`✓ ${r.n} evdekilerle yapılabiliyor`,n?{l:'Listeyi aç',f:()=>go('shop')}:null)}
 // ---- Alttan açılan paneller: durum burada, çizim React'te (src/panels/Panels.tsx) ----
 // PANEL = {kind, p, h}: kind 'ask' onay · 'program' ayar sonrası menü seçimi · 'text' listeyi seçip kopyala · 'pick' öğün değiştir · 'cook' pişirme modu · 'drawer' yan menü.
 // Panel açılınca geçmişe bir kayıt eklenir (h); düğmeyle/arka plana dokunarak kapanınca o kayıt geri alınır.
