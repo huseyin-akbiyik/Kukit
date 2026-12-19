@@ -25,8 +25,8 @@
     <link rel="apple-touch-icon" href="./apple-touch-icon-180x180.png" />
     <!-- Açılış ekranı: sayfa yüklenirken hemen görünsün diye stili burada (main.tsx kısa süre sonra kaldırır) -->
     <style>#splash{z-index:100;color:#fff;background:#6c7075;flex-direction:column;justify-content:center;align-items:center;gap:18px;transition:opacity .28s;display:flex;position:fixed;inset:0}#splash svg{width:120px;height:120px}#splash b{letter-spacing:-.02em;font:700 30px/1 Lora Variable,Georgia,serif}#splash.out{opacity:0;pointer-events:none}@media (prefers-reduced-motion:reduce){#splash{transition:none}}</style>
-    <script type="module" crossorigin src="./assets/index-D8GeQY8B.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-Czvfp38l.css">
+    <script type="module" crossorigin src="./assets/index-CzJY_Z67.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-B65WsFbT.css">
   <link rel="manifest" href="./manifest.webmanifest"></head>
   <body>
     <div id="splash" role="img" aria-label="LezzApp"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
@@ -2719,7 +2719,12 @@ function hback(n){n=Math.min(n,HD);if(n>0&&HOK){IGN++;HD-=n;try{history.go(-n)}c
 const ALT_SAYFA=['set','renk','acc','fav','gec','rap','veri','yrd'];
 const ALT_BASLIK={set:'Ayarlar',renk:'Renkler',acc:'Profilim',fav:'Favorilerim',gec:'Yemek Geçmişim',rap:'Haftalık Raporum',veri:'Veri ve Gizlilik',yrd:'Yardım ve Geri Bildirim'};
 const SUBT=t=>ALT_SAYFA.includes(t);
-function go(t){const tmz=LB==null;// "Geri al" şeridi (LB) kalkacaksa Liste yeniden çizilmeli (D62); QPO yalnız Depo'daki kutunun açıklığı
+// Listeye yeni girenler (20.12.2026): Liste'den çıkarken o an listede olanlar kaydedilir (S.lgr); sonradan girenler
+// Liste'de farklı renkte görünür ve Liste sekmesinde sayıları çıkar. İlk açılışta mevcut liste "görülmüş" sayılır.
+const listeAdlar=()=>need().filter(x=>x.miss>0).map(x=>x.n);
+function listeGorundu(){const v=listeYeni().size>0;S.lgr=listeAdlar();save();return v}
+function listeYeni(){if(!S.lgr){S.lgr=listeAdlar();return new Set()}const g=new Set(S.lgr);return new Set(listeAdlar().filter(n=>!g.has(n)))}
+function go(t){const lg=tab=='shop'&&t!='shop'&&listeGorundu(),tmz=LB==null&&!lg;// yeni vurgusu kalkacaksa Liste yeniden çizilir// "Geri al" şeridi (LB) kalkacaksa Liste yeniden çizilmeli (D62); QPO yalnız Depo'daki kutunun açıklığı
 closeSheets();if(t!=tab){LB=null;QPO=null;ALDI=[]}if(SUBT(t)){if(tab!=t){if(tab=='det')tab=DPREV;if(SUBT(tab))tab=t;else{PREV=tab;tab=t;hpush()}ANIM='push'}}
 else if(t=='plan'){if(tab!='plan'){const fromSub=SUBT(tab)||tab=='det';ANIM=fromSub?'pop':tabDir(tab,'plan');tab='plan';hback(HD)}}
 else{if(tab=='plan')hpush();if(tab!=t)ANIM=tabDir(tab,t);tab=t}GECIS=tmz?1:0;draw();scrollTo(0,0)}
