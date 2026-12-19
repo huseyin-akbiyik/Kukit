@@ -25,8 +25,8 @@
     <link rel="apple-touch-icon" href="./apple-touch-icon-180x180.png" />
     <!-- Açılış ekranı: sayfa yüklenirken hemen görünsün diye stili burada (main.tsx kısa süre sonra kaldırır) -->
     <style>#splash{z-index:100;color:#fff;background:#6c7075;flex-direction:column;justify-content:center;align-items:center;gap:18px;transition:opacity .28s;display:flex;position:fixed;inset:0}#splash svg{width:120px;height:120px}#splash b{letter-spacing:-.02em;font:700 30px/1 Lora Variable,Georgia,serif}#splash.out{opacity:0;pointer-events:none}@media (prefers-reduced-motion:reduce){#splash{transition:none}}</style>
-    <script type="module" crossorigin src="./assets/index-BTUULd8W.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-CucuAXUj.css">
+    <script type="module" crossorigin src="./assets/index-SxWnI9UC.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-6B5wB_TJ.css">
   <link rel="manifest" href="./manifest.webmanifest"></head>
   <body>
     <div id="splash" role="img" aria-label="LezzApp"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
@@ -480,18 +480,18 @@ var Alan = (() => {
   // src/design-system/tokens.ts
   var TAZE = {
     light: {
-      background: "#F2F0EF",
+      background: "#F7F5EE",
       surface: "#FFFFFF",
-      fill: "#E6E5DA",
-      textPrimary: "#2A2E14",
-      textMuted: "#5C604A",
-      primary: "#767600",
+      fill: "#ECE9DF",
+      textPrimary: "#1C2A20",
+      textMuted: "#535E52",
+      primary: "#2E5E3E",
       onPrimary: "#FFFFFF",
-      primaryText: "#4E5520",
-      tint: "#C3DFC3",
-      onTint: "#1F4A1F",
-      accent: "#228B22",
-      onAccent: "#FFFFFF",
+      primaryText: "#2E5E3E",
+      tint: "#F9DEC6",
+      onTint: "#6B3410",
+      accent: "#E58A3A",
+      onAccent: "#1C2A20",
       warningBg: "#F6EDDA",
       warningText: "#7A4A12",
       dangerBg: "#F8E6E1",
@@ -500,27 +500,27 @@ var Alan = (() => {
       successText: "#2E5A2E",
       successStrong: "#2E7D4F",
       onSuccess: "#FFFFFF",
-      border: "#DEDDD3",
-      controlBorder: "#7A7D66",
-      focus: "#2A2E14",
-      secondary: "#E6E5DA",
-      container: "#767600",
-      counterBg: "#1E7B1E",
+      border: "#E2DFD4",
+      controlBorder: "#78806F",
+      focus: "#1C2A20",
+      secondary: "#ECE9DF",
+      container: "#2E5E3E",
+      counterBg: "#B35716",
       counterText: "#FFFFFF"
     },
     dark: {
-      background: "#161711",
-      surface: "#20221A",
-      fill: "#2A2C22",
-      textPrimary: "#F2F0EF",
-      textMuted: "#B5B6A2",
-      primary: "#C9C77A",
-      onPrimary: "#161711",
-      primaryText: "#D4D290",
-      tint: "#24391F",
-      onTint: "#CFE8C8",
-      accent: "#5FBF5F",
-      onAccent: "#10200F",
+      background: "#141A16",
+      surface: "#1D2520",
+      fill: "#27302A",
+      textPrimary: "#F2EFE6",
+      textMuted: "#AEB6A9",
+      primary: "#8CC79C",
+      onPrimary: "#0F1F14",
+      primaryText: "#A3D4AF",
+      tint: "#3D2A1A",
+      onTint: "#F6CFA8",
+      accent: "#F0A35E",
+      onAccent: "#1C1208",
       warningBg: "#3A2E1C",
       warningText: "#F2C98F",
       dangerBg: "#3E2522",
@@ -529,13 +529,13 @@ var Alan = (() => {
       successText: "#A9D8B4",
       successStrong: "#5BBF7F",
       onSuccess: "#0F2417",
-      border: "#36382C",
-      controlBorder: "#8E907A",
-      focus: "#F2F0EF",
-      secondary: "#2A2C22",
-      container: "#2E301F",
-      counterBg: "#1F4A1F",
-      counterText: "#CFE8C8"
+      border: "#333D36",
+      controlBorder: "#8A9488",
+      focus: "#F2EFE6",
+      secondary: "#27302A",
+      container: "#22392A",
+      counterBg: "#5A3416",
+      counterText: "#F6CFA8"
     }
   };
   var cssAdi = (k) => "--" + k.replace(/[A-Z]/g, (h) => "-" + h.toLowerCase());
@@ -941,7 +941,7 @@ var Alan = (() => {
 // · Theme.on(fn) ile değişikliği dinle.
 function taze(c) { return { background: c.background, surface: c.surface, primary: c.primary, secondary: c.secondary, accent: c.accent, textPrimary: c.textPrimary, textSecondary: c.textMuted, border: c.border, tint: c.tint, fill: c.fill, container: c.container, v1: c } }
 var THEMES = {
-  taze: { name: 'Marka', desc: 'Olive Grove (Figma 86)', light: taze(Alan.TAZE.light), dark: taze(Alan.TAZE.dark) },
+  taze: { name: 'Marka', desc: 'Bostan', light: taze(Alan.TAZE.light), dark: taze(Alan.TAZE.dark) },
 };
 var Theme = (function () {
   var KEY = 'mp1_tema', root = document.documentElement, subs = [], cur;
