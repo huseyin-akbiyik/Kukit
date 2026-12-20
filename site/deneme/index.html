@@ -25,8 +25,8 @@
     <link rel="apple-touch-icon" href="./apple-touch-icon-180x180.png" />
     <!-- Açılış ekranı: sayfa yüklenirken hemen görünsün diye stili burada (main.tsx kısa süre sonra kaldırır) -->
     <style>#splash{z-index:100;color:#fff;background:#6c7075;flex-direction:column;justify-content:center;align-items:center;gap:18px;transition:opacity .28s;display:flex;position:fixed;inset:0}#splash svg{width:120px;height:120px}#splash b{letter-spacing:-.02em;font:700 30px/1 Lora Variable,Georgia,serif}#splash.out{opacity:0;pointer-events:none}@media (prefers-reduced-motion:reduce){#splash{transition:none}}</style>
-    <script type="module" crossorigin src="./assets/index-jmtoFKv8.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-CQnREfsQ.css">
+    <script type="module" crossorigin src="./assets/index-DljfZHDu.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-dBhLi519.css">
   <link rel="manifest" href="./manifest.webmanifest"></head>
   <body>
     <div id="splash" role="img" aria-label="LezzApp"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
@@ -5368,8 +5368,19 @@ function copyL(){const t=listText();if(!t)return;if(copyNow(t))alert('Liste kopy
 // ---- Uygulama içi bildirim ve onay pencereleri (tarayıcının alert/confirm/prompt pencereleri yerine) ----
 // a: isteğe bağlı düğme {l, f} (ör. "Listeyi aç"); düğmeli bildirim kısa kalır
 function alert(m,a){if(KAYIT.hata && /kaydedildi|güncellendi|yüklendi|menün hazır|listen hazır|menüsü hazır|eklendi/i.test(m))m=KAYIT.hata;let t=document.getElementById('toast');if(!t){t=document.createElement('div');t.id='toast';t.className='toast';t.setAttribute('role','status');document.body.appendChild(t)}
-// Uzun mesaj daha uzun kalır (okumaya yetsin); dokununca hemen kapanır
-t.textContent=m;if(a){const b=document.createElement('button');b.className='toast-b';b.textContent=a.l;b.onclick=e=>{e.stopPropagation();t.style.display='none';a.f()};t.appendChild(b)}t.classList.toggle('dugmeli',!!a);t.style.display=a?'flex':'block';t.onclick=()=>{t.style.display='none'};clearTimeout(t._h);t._h=setTimeout(()=>t.style.display='none',a?4000:Math.min(10000,Math.max(3500,String(m).length*60)))}
+// Alt kapsül (deneme, 20.12.2026): sekme çubuğunun üstünde açık renkli tek satır; ekranı kaplamaz, 3 sn'de gider.
+// Satıra sığmayan mesajda sağda ok çıkar: dokununca kapsül açılır, tamamı okunur (açıkken kendiliğinden kapanmaz).
+// Düğmeli bildirim (Geri al, Listeyi aç) düğmeye basılana ya da 4,5 sn geçene kadar kalır.
+clearTimeout(t._h);clearTimeout(t._g);t.classList.remove('gidiyor','acik');t.innerHTML='';
+const s=document.createElement('span');s.className='toast-m';s.textContent=m;t.appendChild(s);
+const kapat=()=>{clearTimeout(t._h);if(t.style.display==='none')return;if(matchMedia('(prefers-reduced-motion: reduce)').matches){t.style.display='none';return}t.classList.add('gidiyor');t._g=setTimeout(()=>{t.style.display='none';t.classList.remove('gidiyor')},180)};
+let ok=null;if(!a){ok=document.createElement('button');ok.className='toast-ok';ok.setAttribute('aria-label','Tamamını göster');ok.setAttribute('aria-expanded','false');ok.innerHTML='<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M7 14l5-5 5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';ok.hidden=true;t.appendChild(ok)}
+if(a){const b=document.createElement('button');b.className='toast-b';b.textContent=a.l;b.onclick=e=>{e.stopPropagation();clearTimeout(t._h);t.style.display='none';a.f()};t.appendChild(b)}
+t.classList.toggle('dugmeli',!!a);t.style.display='flex';
+// Sığmıyorsa ok görünür; kapsüle dokununca açılır, açıkken dokununca kapanır
+const sigmaz=s.scrollWidth>s.clientWidth+1;if(ok)ok.hidden=!sigmaz;
+t.onclick=()=>{if(ok&&!ok.hidden&&!t.classList.contains('acik')){t.classList.add('acik');ok.setAttribute('aria-expanded','true');clearTimeout(t._h);return}kapat()};
+t._h=setTimeout(kapat,a?4500:3000)}
 // Öğün eklenince kısa bildirim (19.12.2026): ürünleri tek tek saymaz; eksik varsa "Listeyi aç"
 function listeBildir(r,n){alert(n?`${r.n} eklendi · ${n} ürün listede`:`✓ ${r.n} evdekilerle yapılabiliyor`,n?{l:'Listeyi aç',f:()=>go('shop')}:null)}
 // ---- Alttan açılan paneller: durum burada, çizim React'te (src/panels/Panels.tsx) ----
