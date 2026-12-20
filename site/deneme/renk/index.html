@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Renk denemeleri · LezzApp</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: light-dark(#fff, #141414);
+        --ink: light-dark(#151515, #f0f0f0);
+        --mut: light-dark(#5e5e5e, #a8a8a8);
+        --line: light-dark(#e4e4e4, #2c2c2c);
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font:
+          16px/1.5 system-ui,
+          sans-serif;
+      }
+      main {
+        max-width: 720px;
+        margin: auto;
+        padding: 32px 16px;
+      }
+      h1 {
+        font:
+          700 clamp(30px, 6vw, 44px)/1.05 Georgia,
+          serif;
+        margin: 0 0 8px;
+      }
+      p {
+        color: var(--mut);
+        margin: 0 0 20px;
+      }
+      a.k {
+        display: block;
+        padding: 16px 18px;
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        margin-bottom: 12px;
+        color: inherit;
+        text-decoration: none;
+      }
+      a.k b {
+        display: block;
+        font-size: 18px;
+      }
+      a.k span {
+        color: var(--mut);
+        font-size: 14px;
+      }
+      a.k:focus-visible {
+        outline: 3px solid #2f6fdf;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Renk denemeleri</h1>
+      <p>
+        Uygulamanın renkleri için hazırlanan örnekler. Beğendiklerini kalple işaretle, numaraları
+        kopyalayıp gönder.
+      </p>
+      <a class="k" href="figma-5.html"
+        ><b>Figma, 100 kombinasyon · 5 ekran</b><span>Giriş, Rutin, Depo, Tarifler, Liste</span></a
+      >
+      <a class="k" href="coolors-5.html"
+        ><b>Coolors, 26 profesyonel palet · 5 ekran</b
+        ><span>Giriş, Rutin, Depo, Tarifler, Liste</span></a
+      >
+      <a class="k" href="figma-tek.html"
+        ><b>Figma, 100 kombinasyon · yalnız Rutin</b><span>10 grupta onar ekran</span></a
+      >
+    </main>
+  </body>
+</html>

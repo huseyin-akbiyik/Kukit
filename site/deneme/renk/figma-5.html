@@ -1,0 +1,1047 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>LezzApp 100 renk, 5 ekran</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: light-dark(#fff, #141414);
+        --ink: light-dark(#151515, #f0f0f0);
+        --mut: light-dark(#5e5e5e, #a8a8a8);
+        --line: light-dark(#e4e4e4, #2c2c2c);
+        --chip: light-dark(#f3f3f3, #222);
+      }
+      :root[data-theme='light'] {
+        color-scheme: light;
+      }
+      :root[data-theme='dark'] {
+        color-scheme: dark;
+      }
+      * {
+        box-sizing: border-box;
+        min-width: 0;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font:
+          16px/1.5 'Plus Jakarta Sans',
+          system-ui,
+          sans-serif;
+        overflow-x: clip;
+      }
+      header {
+        max-width: 1400px;
+        margin: auto;
+        padding: 24px 16px 6px;
+      }
+      h1 {
+        font:
+          700 clamp(28px, 4.5vw, 42px)/1.05 Lora,
+          Georgia,
+          serif;
+        margin: 0 0 6px;
+      }
+      header p {
+        margin: 0;
+        color: var(--mut);
+        max-width: 72ch;
+      }
+      nav {
+        position: sticky;
+        top: 0;
+        z-index: 5;
+        background: var(--bg);
+        border-bottom: 1px solid var(--line);
+      }
+      .bar {
+        max-width: 1400px;
+        margin: auto;
+        padding: 10px 16px;
+        display: flex;
+        gap: 10px;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+      .bar h2 {
+        font:
+          700 20px/1.2 Lora,
+          Georgia,
+          serif;
+        margin: 0;
+        flex: 1 1 220px;
+      }
+      .bar h2 small {
+        display: block;
+        font:
+          500 13px 'Plus Jakarta Sans',
+          sans-serif;
+        color: var(--mut);
+      }
+      .b {
+        font:
+          600 15px 'Plus Jakarta Sans',
+          sans-serif;
+        min-width: 44px;
+        height: 44px;
+        border-radius: 22px;
+        border: 1px solid var(--line);
+        background: var(--chip);
+        color: var(--ink);
+        cursor: pointer;
+        padding: 0 14px;
+        display: inline-grid;
+        place-items: center;
+      }
+      .b svg {
+        width: 22px;
+        height: 22px;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.8;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      .lk[aria-pressed='true'] {
+        background: #d62f4b;
+        border-color: #d62f4b;
+        color: #fff;
+      }
+      .lk[aria-pressed='true'] svg {
+        fill: currentColor;
+      }
+      .fv {
+        font-size: 14px;
+        color: var(--mut);
+      }
+      .fv b {
+        color: var(--ink);
+      }
+      button:focus-visible {
+        outline: 3px solid #2f6fdf;
+        outline-offset: 2px;
+      }
+      .strip {
+        max-width: 1400px;
+        margin: auto;
+        padding: 0 16px 10px;
+        display: flex;
+        gap: 6px;
+        overflow-x: auto;
+        scroll-snap-type: x proximity;
+      }
+      .strip button {
+        flex: none;
+        scroll-snap-align: start;
+        width: 46px;
+        height: 46px;
+        border-radius: 12px;
+        border: 2px solid transparent;
+        padding: 3px;
+        background: none;
+        cursor: pointer;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 2px;
+        position: relative;
+      }
+      .strip button i {
+        border-radius: 4px;
+      }
+      .strip button[aria-current='true'] {
+        border-color: var(--ink);
+      }
+      .strip button.f::after {
+        content: '';
+        position: absolute;
+        top: -3px;
+        right: -3px;
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: #d62f4b;
+        border: 2px solid var(--bg);
+      }
+      main {
+        max-width: 1400px;
+        margin: auto;
+        padding: 18px 16px 50px;
+      }
+      .row {
+        display: grid;
+        grid-template-columns: repeat(5, minmax(230px, 1fr));
+        gap: 16px;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        padding-bottom: 8px;
+      }
+      figure {
+        margin: 0;
+        scroll-snap-align: start;
+      }
+      figcaption {
+        text-align: center;
+        font-weight: 600;
+        font-size: 14px;
+        margin-top: 8px;
+        color: var(--mut);
+      }
+      .pal {
+        display: flex;
+        gap: 6px;
+        margin: 18px 0 4px;
+        flex-wrap: wrap;
+      }
+      .pal span {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 13px;
+        padding: 4px 10px 4px 4px;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+      }
+      .pal i {
+        width: 22px;
+        height: 22px;
+        border-radius: 50%;
+        border: 1px solid var(--line);
+      }
+      .note {
+        color: var(--mut);
+        font-size: 13px;
+        max-width: 80ch;
+      }
+      /* telefon */
+      .ph {
+        border-radius: 30px;
+        padding: 7px;
+        background: #1b1b1b;
+        box-shadow: 0 10px 26px rgb(0 0 0/0.18);
+      }
+      .sc {
+        border-radius: 24px;
+        overflow: hidden;
+        background: var(--a-bg);
+        color: var(--a-ink);
+        font:
+          12px/1.35 'Plus Jakarta Sans',
+          sans-serif;
+        display: flex;
+        flex-direction: column;
+        aspect-ratio: 9/18.5;
+      }
+      .sc svg {
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.8;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      .sb {
+        display: flex;
+        justify-content: space-between;
+        padding: 8px 16px 0;
+        font-size: 10px;
+        font-weight: 600;
+      }
+      .hd {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 6px 12px 8px;
+      }
+      .hd h3 {
+        font:
+          700 19px/1 Lora,
+          Georgia,
+          serif;
+        margin: 0;
+      }
+      .hd svg {
+        width: 19px;
+        height: 19px;
+      }
+      .bd {
+        flex: 1;
+        padding: 0 10px;
+        display: flex;
+        flex-direction: column;
+        gap: 7px;
+        overflow: hidden;
+      }
+      .cd {
+        background: var(--a-card);
+        border: 1px solid var(--a-line);
+        border-radius: 14px;
+        padding: 9px;
+      }
+      .ey {
+        font-size: 8.5px;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        color: var(--a-mut);
+      }
+      .mn {
+        font:
+          700 14px/1.15 Lora,
+          Georgia,
+          serif;
+        margin-top: 2px;
+      }
+      .sm {
+        font-size: 10.5px;
+        color: var(--a-mut);
+      }
+      .hero {
+        display: flex;
+        gap: 9px;
+        align-items: center;
+      }
+      .pl {
+        width: 48px;
+        height: 48px;
+        border-radius: 50%;
+        flex: none;
+        background: var(--a-card);
+        box-shadow:
+          0 0 0 3px var(--a-card),
+          0 0 0 4px var(--a-line);
+        display: grid;
+        place-items: center;
+      }
+      .acts {
+        display: flex;
+        justify-content: space-evenly;
+        margin-top: 9px;
+      }
+      .rb {
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        border: 1.4px solid var(--a-ctl);
+        display: grid;
+        place-items: center;
+        position: relative;
+      }
+      .rb svg {
+        width: 16px;
+        height: 16px;
+      }
+      .on-p {
+        background: var(--a-pri) !important;
+        border-color: var(--a-pri) !important;
+        color: var(--a-onpri) !important;
+      }
+      .rz {
+        position: absolute;
+        top: -5px;
+        right: -6px;
+        min-width: 16px;
+        height: 16px;
+        border-radius: 8px;
+        background: var(--a-acc);
+        color: var(--a-onacc);
+        font-size: 9.5px;
+        font-weight: 700;
+        display: grid;
+        place-items: center;
+        padding: 0 4px;
+      }
+      .fx {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .fx .x {
+        flex: 1;
+      }
+      .btn {
+        background: var(--a-pri);
+        color: var(--a-onpri);
+        border-radius: 999px;
+        padding: 6px 11px;
+        font-weight: 700;
+        font-size: 11px;
+        white-space: nowrap;
+      }
+      .gh {
+        border: 1.3px solid var(--a-ctl);
+        border-radius: 999px;
+        padding: 5px 10px;
+        font-weight: 700;
+        font-size: 11px;
+        white-space: nowrap;
+      }
+      .tt {
+        font:
+          700 12.5px Lora,
+          Georgia,
+          serif;
+        margin-bottom: 4px;
+      }
+      .li {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 5px 0;
+        border-top: 1px solid var(--a-line);
+      }
+      .cd .li:first-of-type,
+      .tt + .li {
+        border-top: 0;
+      }
+      .ck {
+        width: 17px;
+        height: 17px;
+        border-radius: 50%;
+        border: 1.5px solid var(--a-mut);
+        display: grid;
+        place-items: center;
+        flex: none;
+      }
+      .ck svg {
+        width: 11px;
+        height: 11px;
+        stroke-width: 2.6;
+      }
+      .lt {
+        font-size: 11.5px;
+        font-weight: 600;
+        line-height: 1.2;
+      }
+      .dn .lt {
+        text-decoration: line-through;
+        color: var(--a-mut);
+      }
+      .tabs {
+        display: flex;
+        justify-content: space-around;
+        margin: 7px 8px 9px;
+        background: var(--a-card);
+        border: 1px solid var(--a-line);
+        border-radius: 17px;
+        padding: 4px;
+      }
+      .tb {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 1px;
+        font-size: 8.5px;
+        font-weight: 600;
+        color: var(--a-mut);
+        padding: 4px 7px;
+        border-radius: 11px;
+      }
+      .tb svg {
+        width: 15px;
+        height: 15px;
+      }
+      .tb.on {
+        background: var(--a-tint);
+        color: var(--a-ink);
+      }
+      .chips {
+        display: flex;
+        gap: 5px;
+        flex-wrap: wrap;
+      }
+      .ch {
+        border: 1px solid var(--a-line);
+        background: var(--a-card);
+        border-radius: 999px;
+        padding: 4px 9px;
+        font-size: 10.5px;
+        font-weight: 600;
+      }
+      .ch.on {
+        background: var(--a-tint);
+        border-color: transparent;
+      }
+      .srch {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        background: var(--a-card);
+        border: 1px solid var(--a-line);
+        border-radius: 12px;
+        padding: 7px 9px;
+        color: var(--a-mut);
+        font-size: 11px;
+      }
+      .srch svg {
+        width: 14px;
+        height: 14px;
+      }
+      .rc {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+      }
+      .th {
+        width: 40px;
+        height: 40px;
+        border-radius: 10px;
+        flex: none;
+        display: grid;
+        place-items: center;
+        background: var(--a-tint);
+      }
+      .bdg {
+        font-size: 9px;
+        font-weight: 700;
+        border-radius: 6px;
+        padding: 2px 6px;
+        background: var(--a-acc);
+        color: var(--a-onacc);
+      }
+      .qty {
+        font-size: 10.5px;
+        color: var(--a-mut);
+        white-space: nowrap;
+      }
+      .dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        flex: none;
+        background: var(--a-pri);
+      }
+      .prg {
+        height: 5px;
+        border-radius: 3px;
+        background: var(--a-line);
+        margin: 2px 12px 0;
+      }
+      .prg i {
+        display: block;
+        height: 100%;
+        width: 42%;
+        border-radius: 3px;
+        background: var(--a-pri);
+      }
+      .q {
+        padding: 6px 14px;
+        display: flex;
+        flex-direction: column;
+        gap: 7px;
+        flex: 1;
+      }
+      .q h4 {
+        font:
+          700 19px/1.15 Lora,
+          Georgia,
+          serif;
+        margin: 6px 0 4px;
+        text-align: center;
+      }
+      .op {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        background: var(--a-card);
+        border: 1.3px solid var(--a-line);
+        border-radius: 13px;
+        padding: 10px 12px;
+        font-weight: 600;
+        font-size: 12px;
+      }
+      .op.on {
+        background: var(--a-tint);
+        border-color: var(--a-pri);
+      }
+      .op svg {
+        width: 15px;
+        height: 15px;
+        stroke-width: 2.4;
+      }
+      .cta {
+        margin: auto 0 12px;
+        text-align: center;
+        padding: 11px;
+        border-radius: 999px;
+        background: var(--a-pri);
+        color: var(--a-onpri);
+        font-weight: 700;
+        font-size: 13px;
+      }
+      .num {
+        font:
+          700 16px/1 Lora,
+          Georgia,
+          serif;
+        background: var(--a-acc);
+        color: var(--a-onacc);
+        border-radius: 999px;
+        padding: 4px 9px;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <p style="margin: 0 0 10px"><a href="./" style="color: inherit">‹ Renk denemeleri</a></p>
+      <h1>LezzApp, 100 renk kombinasyonunda</h1>
+      <p>
+        Figma'nın 100 renk kombinasyonu, uygulamanın beş ekranında. Şeritten bir kombinasyon seç,
+        beğendiklerini kalple işaretle, numaraları kopyalayıp bana gönder.
+      </p>
+    </header>
+    <nav aria-label="Kombinasyonlar">
+      <div class="bar">
+        <button class="b" id="pv" aria-label="Önceki kombinasyon">
+          <svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" /></svg>
+        </button>
+        <h2 id="ttl"></h2>
+        <button class="b lk" id="lk" aria-pressed="false" aria-label="Bu kombinasyonu beğen">
+          <svg viewBox="0 0 24 24">
+            <path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" />
+          </svg>
+        </button>
+        <button class="b" id="nx" aria-label="Sonraki kombinasyon">
+          <svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" /></svg>
+        </button>
+        <span class="fv">Seçtiklerin: <b id="fv">yok</b></span>
+        <button class="b" id="cp" disabled>Kopyala</button>
+      </div>
+      <div class="strip" id="strip" role="group" aria-label="100 kombinasyon"></div>
+    </nav>
+    <main>
+      <div class="row" id="row"></div>
+      <div class="pal" id="pal"></div>
+      <p class="note">
+        Renkler figma.com/resource-library/color-combinations sayfasındaki 100 kombinasyondan
+        alındı; 66-100 arasındaki kodlar sayfanın özetinden okundu, 22'deki eksik kod #CC5500 olarak
+        alındı. Her kombinasyonda en açık renk zemin, en koyu renk yazı, en canlı renk ana düğme,
+        bir sonraki vurgu oldu. Okunabilirlik için zemin biraz açıldı, yazı ve gerekirse ana renk
+        koyulaştırıldı.
+      </p>
+    </main>
+    <script>
+      {
+        const P = `Stormy morning|6A89A7 BDDDFC 88BDF2 384959
+Mossy hollow|636B2F BAC095 D4DE95 3D4127
+Blue eclipse|272757 8686AC 505081 0F0E47
+Lush forest|2E6F40 CFFFDC 68BA7F 253D2C
+Green juice|4CBB17 48872B 39542C 293325
+Chili spice|CD1C18 FFA896 9B1313 38000A
+Chocolate truffle|713600 C05800 FDFBD4 38240D
+Ink wash|4A4A4A CBCBCB FFFFE3 6D8196
+Golden taupe|D4AF37 BDB76B FDFBD4 CE8946
+Wisteria bloom|D3D3FF 9400D3 D8BFD8 ED80E9
+Burnt sienna|E35336 F5F5DC F4A460 A0522D
+Blooming romance|660033 E673AC 469110 00520A
+Desert dusk|A2574F E68057 BF7587 993A8B
+Lavender fields|FDFBD4 BDB96A C1BFFF CF6DFC
+Hydrangea|FF8DA1 FFC2BA FF9CE9 AD56C4
+Cactus flower|E491A6 845763 92E4BA 90C67F
+Wildflowers|A8DCAB 519755 DBAAA7 BE91BE
+Country garden|FFFFE3 DBD4FF 808034 723480
+Lotus garden|ADEBB3 FF857A EBAEE6 6B403C
+Iris garden|A47DAB 692475 82AB7D 6A6B4E
+Fresh peach|FFD3AC FFB5AB E39A7B DBB06B
+Golden hour|FFBF00 CFB53B E0B0FF CC5500
+Spiced chai|FDFBD4 D47E30 8D5A2B 825E34
+Cherry blossom|F2C7C7 FFFFFF D5F3D8 FFB7C5
+Evening rose|DCA1A1 996666 8E4585 4A4A4A
+Pastel garden|C75F71 F0B8B8 A2AE9D 54463A
+Tuscan sunset|E35336 FFD3AC 9988A1 8A2B0E
+Zesty lemon|FFFF66 FFE566 D6D58B B3B347
+California beaches|FFC067 66F4FF 66C4FF 7D99AA
+Freshly squeezed|FFBF00 F2CF7E FFE642 FF7900
+Pistachio dream|80EF80 E3F0A3 BADBA2 42D674
+Mango popsicle|F2B949 EDD377 F2E829 F27430
+Guava|FF8559 FFB578 E65447 CF5376
+Glowing horizon|FFB343 42EAFF 4272FF FF7E42
+Sunny day|FFBF00 807040 007EFF 2400FF
+Retro sunset|BE5103 FFCE1B 069494 B7410E
+Bubblegum pop|FF69B4 069494 FFFFFF 00F0FF
+Cotton candy skies|B298E7 B8E3E9 F5B8D5 F9BEDD
+Electric kiwi|CCFF00 FFFF00 DFFF00 000000
+Watermelon splash|FC6C85 89F336 4A4A4A ADEBB3
+Alchemical reaction|9D00FF DE811D 6BFF00 5B8040
+Electropop|CCFF00 FF6B00 F900FF 5200FF
+Cool revival|00FFFF 00AEFF 00DE94 00FF52
+Neon jungle|89F336 38A711 F23598 A835F2
+Sharp edge|898989 D9D9D9 FF4D4D 4DFFBC
+Electric fusion|00F0FF 00FF81 FFA900 FF6800
+Fireworks|ED2100 E88A38 960016 BF00AC
+Space berries|FD3DB5 FFB8DC FB6A2C 8C1946
+Pop art|00F0FF FF46A2 FFFF00 EE4B2B
+Urban graffiti|FF2400 2CFF05 00F0FF 5A5A5A
+Neon noir|000000 2CFF05 BF00FF 2D2D2D
+Tropical punch|FF8243 FFC0CB FCE883 069494
+Cobalt sky|0047AB 000080 82C8E5 6D8196
+Technicolor dream|FF00FF 00FFFF CCFF00 191970
+Jewel box|50C878 0F52BA 9966CC CFB53B
+Salt and pepper|FFFFFF D4D4D4 B3B3B3 2B2B2B
+Quite clear|CBCBCB F2F2F2 174D38 4D1717
+Gothic noir|000000 D1D0D0 988686 5C4E4E
+Yacht club|F2F0EF BBBDBC 245F73 733E24
+Quiet luxury|F7E6CA E8D59E D9BBB0 AD9C8E
+Night sands|CBBD93 FAE8B4 80775C 574A24
+Harbor haze|909EAE 5C8DC5 AD9E90 736F60
+Old photograph|FDFBD4 D9D7B6 878672 545333
+Cappuccino|D6B588 C6C0B9 705E46 422701
+Breakfast tea|FFD3AC CCBEB1 664C36 331C08
+Cozy campfire|895129 AD7A32 8A6E29 660F09
+Stone path|A49A87 A5A58D 968F83 E8E5DF
+Desert mirage|C2B280 E35336 98A869 272757
+Honeycomb|FFC107 F9E076 FFFDD0 895129
+Urban loft|9C9A9A A35E47 000000 464646
+Spiced mocha|6F4E37 D47E30 F5F5DC 6D3B07
+Charming seaside|B3EBF2 85D1DB B6F2D1 C9FDF2
+Calm blue|90D5FF 57B9FF 77B1D4 517891
+Beachfront views|EDE8D0 6E632E DBD1ED ABBEED
+Under the moonlight|CCCCFF A3A3CC 5C5C99 292966
+Lavender lullaby|B5C7EB 9EF0FF A4A5F5 8E70CF
+Minty fresh|98FBCB BFFFED 7FCFA8 558B71
+Retro calm|81D8D0 D99E82 D7D982 AE82D9
+Siltstone|CBBD93 FFF5B8 FFB16E CCA25A
+Emerald odyssey|00674F 73E6CB 3EBB9E 0A3C30
+Ocean tide|00D1D1 4052D6 00ADAD 005C5C
+Peach skyline|FFDBBB BADDFF BAFFF5 496580
+Mountain mist|6D8196 B0C4DE 01796F 5A5A5A
+Morning dew|AFEEEE ADEBB3 C4C4C4 D3D3D3
+Frozen lake|6D8196 ADD8E6 FFFAFA 000080
+Olive grove|808000 228B22 636B2F F2F0EF
+Coastal morning|93C572 89CFF0 F5F5DC 82C8E5
+Eucalyptus grove|B2AC88 898989 F2F0EF 4B6E48
+Soft spring|6395EE 90B8D6 88CFA8 85DECB
+Autumn leaves|FFB343 DB9A39 B37E2E 614419
+Winter chill|B8E3E9 93B1B5 4F7C82 0B2E33
+Spring energy|89F336 FFFC30 4FE0CB 00BF33
+Pumpkin spice season|BE5103 8C4C1F 544823 332216
+Island oasis|CCFF00 FFF37E 9DE05A FFAE25
+Autumn orchard|8E4585 DAA520 2E6F40 660033
+Tropical rainforest|50C878 7E8C54 4F7942 71AA34
+Wildflower meadow|FBF9E7 FDB813 82C8E5 7CFC00
+Harvest moon|800020 FFCE1B A52A2A BE5103
+Winter berry|8E0A1E 2E6F40 ADD8E6 FFFFFF
+Summer breeze|FFEB3B F88379 82C8E5 E6D8C4`
+          .split('\n')
+          .map((l) => {
+            const [n, c] = l.split('|');
+            return { n, c: c.split(' ').map((h) => '#' + h) };
+          });
+
+        const rgb = (h) => [1, 3, 5].map((k) => parseInt(h.slice(k, k + 2), 16));
+        const hex = (a) =>
+          '#' +
+          a
+            .map((v) =>
+              Math.round(Math.max(0, Math.min(255, v)))
+                .toString(16)
+                .padStart(2, '0'),
+            )
+            .join('');
+        const mix = (a, b, t) => {
+          const x = rgb(a),
+            y = rgb(b);
+          return hex(x.map((v, k) => v + (y[k] - v) * t));
+        };
+        const lum = (h) => {
+          const c = rgb(h).map((v) => {
+            v /= 255;
+            return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4;
+          });
+          return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
+        };
+        const con = (a, b) => {
+          const x = lum(a),
+            y = lum(b);
+          return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05);
+        };
+        const sat = (h) => {
+          const c = rgb(h).map((v) => v / 255),
+            mx = Math.max(...c),
+            mn = Math.min(...c);
+          return mx == 0 ? 0 : (mx - mn) / mx;
+        };
+        const sc = (c) => sat(c) * (1 - Math.abs(lum(c) - 0.3)) + 0.001 * lum(c);
+
+        // Her paletten: zemin en açık, yazı en koyu; ana renk ve vurgu sırayla değişir
+        function variants(p) {
+          const s = [...p.c].sort((a, b) => lum(b) - lum(a)),
+            light = s[0],
+            dark = s[s.length - 1];
+          const cand = [...new Set(p.c.filter((c) => c != light))].sort((a, b) => sc(b) - sc(a));
+          const v = [];
+          for (let i = 0; i < cand.length; i++)
+            for (let j = 0; j < cand.length; j++) {
+              if (i == j) continue;
+              v.push({ p, pri: cand[i], acc: cand[j], light, dark });
+            }
+          v.sort(
+            (a, b) =>
+              cand.indexOf(a.pri) +
+              cand.indexOf(a.acc) -
+              (cand.indexOf(b.pri) + cand.indexOf(b.acc)),
+          );
+          return v;
+        }
+        const C = P.map((p, i) => ({ ...variants(p)[0], i: i + 1 }));
+
+        function roles(o) {
+          const lb = lum(o.light);
+          const bg = mix(
+            o.light,
+            '#ffffff',
+            lb > 0.85 ? (sat(o.light) > 0.25 ? 0.55 : 0.25) : lb > 0.5 ? 0.72 : 0.88,
+          );
+          let ink = o.dark,
+            t = 0;
+          while (con(ink, bg) < 9 && t < 1) {
+            t += 0.1;
+            ink = mix(o.dark, '#000000', t);
+          }
+          const fix = (c) => {
+            if (con(c, '#ffffff') >= 4.5) return [c, '#ffffff'];
+            if (con(c, ink) >= 4.5) return [c, ink];
+            let k = 0,
+              x = c;
+            while (con(x, '#ffffff') < 4.5 && k < 1) {
+              k += 0.08;
+              x = mix(c, '#000000', k);
+            }
+            return [x, '#ffffff'];
+          };
+          const [pri, onpri] = fix(o.pri);
+          const acc = o.acc,
+            onacc = con(acc, '#ffffff') >= con(acc, ink) ? '#ffffff' : ink;
+          const card = mix(bg, '#ffffff', 0.7);
+          return {
+            bg,
+            ink,
+            pri,
+            onpri,
+            acc,
+            onacc,
+            card,
+            mut: mix(ink, bg, 0.42),
+            line: mix(ink, bg, 0.86),
+            ctl: mix(ink, bg, 0.55),
+            tint: mix(acc, card, 0.72),
+          };
+        }
+
+        const I = {
+          cart: '<path d="M3 4h2l2.2 10.5h10.6L20 7H6.3"/><circle cx="9" cy="19" r="1.3"/><circle cx="17" cy="19" r="1.3"/>',
+          swap: '<path d="M4 9h14l-3.5-3.5M20 15H6l3.5 3.5"/>',
+          dice: '<rect x="4" y="4" width="16" height="16" rx="4"/><circle cx="9" cy="9" r=".9"/><circle cx="15" cy="15" r=".9"/><circle cx="15" cy="9" r=".9"/><circle cx="9" cy="15" r=".9"/>',
+          tick: '<path d="M6 12.5l4 4 8-9"/>',
+          cal: '<rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4M9.5 15l2 2 3.5-4"/>',
+          box: '<path d="M12 3l8 4.5v9L12 21l-8-4.5v-9zM4 7.5l8 4.5 8-4.5M12 12v9"/>',
+          book: '<path d="M6 4h11a1 1 0 0 1 1 1v15H7a2 2 0 0 1-2-2V5a1 1 0 0 1 1-1zM5 18a2 2 0 0 1 2-2h11M9 8h5"/>',
+          menu: '<path d="M4 7h16M4 12h16M4 17h16"/>',
+          plus: '<path d="M12 5v14M5 12h14"/>',
+          srch: '<circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/>',
+          back: '<path d="M15 5l-7 7 7 7"/>',
+          share: '<path d="M12 4v11M7.5 8.5L12 4l4.5 4.5M5 14v5h14v-5"/>',
+          leaf: '<path d="M5 19c0-8 5-13 14-14-1 9-6 14-14 14zM5 19l7-7"/>',
+          fish: '<path d="M3 12c3-4 8-5 12-3l4-3v12l-4-3c-4 2-9 1-12-3z"/>',
+          egg: '<path d="M12 3c3.5 0 6 6 6 10a6 6 0 0 1-12 0c0-4 2.5-10 6-10z"/>',
+          pot: '<path d="M4 10h16v5.5a4.5 4.5 0 0 1-4.5 4.5h-7A4.5 4.5 0 0 1 4 15.5V10zM2 10h2M20 10h2M9.5 7c0-1 1-1.5 1-3M13.5 7c0-1 1-1.5 1-3"/>',
+        };
+        const ic = (n, w) =>
+          `<svg viewBox="0 0 24 24" aria-hidden="true"${w ? ` width="${w}" height="${w}"` : ''}>${I[n]}</svg>`;
+        const plate = (c) =>
+          `<svg viewBox="0 0 40 40" width="38" height="38" aria-hidden="true" style="stroke:none">${[
+            [13, 14, c[0]],
+            [25, 12, c[1]],
+            [28, 25, c[2]],
+            [15, 27, c[3]],
+            [20, 20, c[4] || c[0]],
+          ]
+            .map(
+              ([x, y, f]) =>
+                `<circle cx="${x}" cy="${y}" r="5.5" fill="${f}" stroke="rgb(0 0 0/.15)" stroke-width=".6"/>`,
+            )
+            .join('')}</svg>`;
+        const sb = '<div class="sb"><span>19:05</span><span>LezzApp</span></div>';
+        const tabs = (a) =>
+          `<div class="tabs">${[
+            ['cal', 'Rutin'],
+            ['box', 'Depo'],
+            ['book', 'Tarifler'],
+            ['cart', 'Liste'],
+          ]
+            .map(([n, t], k) => `<span class="tb${k == a ? ' on' : ''}">${ic(n)}${t}</span>`)
+            .join('')}</div>`;
+        const hd = (t) => `<div class="hd">${ic('menu')}<h3>${t}</h3>${ic('cal')}</div>`;
+        const li = (t, s, on, r) =>
+          `<div class="li${on ? ' dn' : ''}"><span class="ck${on ? ' on-p' : ''}">${on ? ic('tick') : ''}</span><div class="x" style="flex:1"><div class="lt">${t}</div>${s ? `<div class="sm">${s}</div>` : ''}</div>${r || ''}</div>`;
+
+        const S = {
+          giris: (
+            c,
+          ) => `${sb}<div class="hd">${ic('back')}<span></span><span></span></div><div class="prg"><i></i></div>
+ <div class="q"><h4>Hedeflerin neler?</h4>
+ ${['Kilo vermek', 'Kilomu korumak', 'Kilo almak', 'Kas kazanmak', 'Sporcu performansı'].map((t, k) => `<div class="op${k == 1 || k == 3 ? ' on' : ''}">${t}${k == 1 || k == 3 ? ic('tick') : ''}</div>`).join('')}
+ <div class="cta">Devam</div></div>`,
+          rutin: (c) => `${sb}${hd('Rutinim')}<div class="bd">
+ <div class="cd"><div class="hero"><div class="pl">${plate(c)}</div><div><div class="ey">SIRADAKİ ÖĞÜN · 19:30</div><div class="sm">Akşam · 30 dk</div><div class="mn">Fırında tavuk, pilav</div></div></div>
+ <div class="acts"><span class="rb">${ic('cart')}<b class="rz">4</b></span><span class="rb">${ic('swap')}</span><span class="rb">${ic('dice')}</span><span class="rb on-p">${ic('tick')}</span></div></div>
+ <div class="cd fx"><div class="x"><div class="sm">Ara öğün · ~200 kcal</div><div class="mn" style="font-size:12.5px">Mandalina ve badem</div></div><span class="btn">Yedim</span></div>
+ <div class="cd"><div class="tt">Bugün yapılacaklar</div>${li('Nohudu ıslat', '', 1)}${li('Markete uğra · 7 ürün', 'eve dönerken')}${li('Tavuğu dolaptan çıkar', '')}</div>
+ <div class="cd fx"><span class="num">16</span><span style="font-weight:600">öğün evde bu hafta</span></div></div>${tabs(0)}`,
+          depo: (c) => `${sb}${hd('Depo')}<div class="bd">
+ <div class="srch">${ic('srch')}Evde ne var?</div>
+ <div class="chips">${['Tümü', 'Buzdolabı', 'Dondurucu', 'Kiler'].map((t, k) => `<span class="ch${k == 0 ? ' on' : ''}">${t}</span>`).join('')}</div>
+ <div class="cd"><div class="tt">Yakında bitiyor</div>
+ ${[
+   ['Ispanak', '1 bağ', '2 gün'],
+   ['Yoğurt', '500 g', '3 gün'],
+ ]
+   .map(
+     ([a, b, d]) =>
+       `<div class="li"><span class="dot" style="background:var(--a-acc)"></span><div style="flex:1"><div class="lt">${a}</div><div class="sm">${b}</div></div><span class="bdg">${d}</span></div>`,
+   )
+   .join('')}</div>
+ <div class="cd"><div class="tt">Buzdolabı</div>
+ ${[
+   ['Tavuk but', '1 kg'],
+   ['Domates', '6 adet'],
+   ['Kaşar peyniri', '250 g'],
+   ['Yumurta', '8 adet'],
+ ]
+   .map(
+     ([a, b]) =>
+       `<div class="li"><span class="dot"></span><div class="lt" style="flex:1">${a}</div><span class="qty">${b}</span></div>`,
+   )
+   .join('')}</div>
+ <div class="fx" style="justify-content:flex-end"><span class="btn" style="display:flex;align-items:center;gap:4px">${ic('plus', 13)}Ekle</span></div></div>${tabs(1)}`,
+          tarif: (c) => `${sb}${hd('Tarifler')}<div class="bd">
+ <div class="srch">${ic('srch')}Tarif ya da malzeme ara</div>
+ <div class="chips">${['Kahvaltı', 'Öğle', 'Akşam', 'Ara öğün'].map((t, k) => `<span class="ch${k == 2 ? ' on' : ''}">${t}</span>`).join('')}</div>
+ ${[
+   ['pot', 'Mercimek çorbası', '25 dk · 4 kişilik', 'Evde var'],
+   ['fish', 'Fırında levrek', '35 dk · 2 kişilik', ''],
+   ['leaf', 'Zeytinyağlı fasulye', '40 dk · 4 kişilik', 'Evde var'],
+   ['egg', 'Menemen', '15 dk · 2 kişilik', ''],
+ ]
+   .map(
+     ([n, a, b, d]) =>
+       `<div class="cd rc"><span class="th">${ic(n, 20)}</span><div style="flex:1"><div class="mn" style="font-size:12.5px">${a}</div><div class="sm">${b}</div></div>${d ? `<span class="bdg">${d}</span>` : ''}</div>`,
+   )
+   .join('')}
+ </div>${tabs(2)}`,
+          liste: (
+            c,
+          ) => `${sb}<div class="hd">${ic('menu')}<h3>Liste</h3>${ic('share')}</div><div class="bd">
+ <div class="cd fx"><div class="x"><div class="lt">Bu hafta · 12 ürün</div><div class="sm">Yaklaşık 640 TL</div></div><span class="num">5</span></div>
+ <div class="cd"><div class="tt">Manav</div>${li('Domates', '1 kg', 0, '<span class="gh">Aldım</span>')}${li('Yeşil biber', '250 g', 0, '<span class="gh">Aldım</span>')}${li('Limon', '3 adet', 1)}</div>
+ <div class="cd"><div class="tt">Kasap</div>${li('Tavuk but', '1 paket', 0, '<span class="btn">Aldım</span>')}${li('Kıyma', '500 g', 1)}</div>
+ </div>${tabs(3)}`,
+        };
+        const NAMES = [
+          ['giris', 'Giriş'],
+          ['rutin', 'Rutin'],
+          ['depo', 'Depo'],
+          ['tarif', 'Tarifler'],
+          ['liste', 'Liste'],
+        ];
+
+        let fav = [];
+        try {
+          fav = JSON.parse(localStorage.getItem('lz-figma5-fav') || '[]');
+        } catch (e) {}
+        const save = () => {
+          try {
+            localStorage.setItem('lz-figma5-fav', JSON.stringify(fav));
+          } catch (e) {}
+        };
+        const $ = (id) => document.getElementById(id);
+        const cur = () => {
+          const m = /^#k-(\d+)$/.exec(location.hash);
+          const n = m ? +m[1] : 1;
+          return n >= 1 && n <= C.length ? n : 1;
+        };
+
+        $('strip').innerHTML = C.map((o) => {
+          const r = roles(o);
+          return `<button data-i="${o.i}" aria-label="${o.i}. ${o.p.n}"><i style="background:${r.bg};outline:1px solid ${r.line}"></i><i style="background:${r.pri}"></i><i style="background:${r.acc}"></i><i style="background:${r.ink}"></i></button>`;
+        }).join('');
+
+        function draw() {
+          const n = cur(),
+            o = C[n - 1],
+            r = roles(o),
+            v = Object.entries(r)
+              .map(([k, x]) => `--a-${k}:${x}`)
+              .join(';');
+          $('ttl').innerHTML = `${o.i}. ${o.p.n}<small>${C.length} kombinasyondan biri</small>`;
+          $('row').innerHTML = NAMES.map(
+            ([k, t]) =>
+              `<figure><div class="ph"><div class="sc" style="${v}">${S[k](o.p.c)}</div></div><figcaption>${t}</figcaption></figure>`,
+          ).join('');
+          const lab = { bg: 'Zemin', pri: 'Ana renk', acc: 'Vurgu', ink: 'Yazı' };
+          $('pal').innerHTML =
+            Object.entries(lab)
+              .map(
+                ([k, t]) =>
+                  `<span><i style="background:${r[k]}"></i>${t} ${r[k].toUpperCase()}</span>`,
+              )
+              .join('') +
+            `<span style="padding-left:10px">Palet: ${o.p.c.map((c) => `<i style="background:${c};width:16px;height:16px"></i>`).join('')}</span>`;
+          document.querySelectorAll('#strip button').forEach((b) => {
+            const i = +b.dataset.i;
+            b.setAttribute('aria-current', i == n);
+            b.classList.toggle('f', fav.includes(i));
+          });
+          document
+            .querySelector(`#strip button[data-i="${n}"]`)
+            ?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+          $('lk').setAttribute('aria-pressed', fav.includes(n));
+          const s = fav.slice().sort((a, b) => a - b);
+          $('fv').textContent = s.length ? s.join(', ') : 'yok';
+          $('cp').disabled = !s.length;
+          $('cp').textContent = 'Kopyala';
+        }
+        const go = (n) => {
+          location.hash = 'k-' + Math.max(1, Math.min(C.length, n));
+        };
+        $('strip').addEventListener('click', (e) => {
+          const b = e.target.closest('button');
+          if (b) go(+b.dataset.i);
+        });
+        $('pv').addEventListener('click', () => go(cur() - 1));
+        $('nx').addEventListener('click', () => go(cur() + 1));
+        $('lk').addEventListener('click', () => {
+          const n = cur();
+          fav = fav.includes(n) ? fav.filter((x) => x != n) : fav.concat(n);
+          save();
+          draw();
+        });
+        $('cp').addEventListener('click', () => {
+          const b = $('cp');
+          navigator.clipboard
+            ?.writeText(
+              'Seçtiğim renkler: ' +
+                fav
+                  .slice()
+                  .sort((a, b) => a - b)
+                  .join(', '),
+            )
+            .then(
+              () => {
+                b.textContent = 'Kopyalandı';
+              },
+              () => {
+                b.textContent = 'Kopyalanamadı';
+              },
+            );
+        });
+        addEventListener('hashchange', draw);
+        addEventListener('keydown', (e) => {
+          if (e.key == 'ArrowRight') go(cur() + 1);
+          if (e.key == 'ArrowLeft') go(cur() - 1);
+        });
+        draw();
+      }
+    </script>
+  </body>
+</html>
