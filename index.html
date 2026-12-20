@@ -10,7 +10,7 @@
     />
     <meta name="color-scheme" content="light dark" />
     <!-- Durum çubuğu / tarayıcı çubuğu rengi: Theme provider seçilen temanın zeminine ayarlar -->
-    <meta name="theme-color" content="#F2F0EF" />
+    <meta name="theme-color" content="#F2F2F7" />
     <meta name="format-detection" content="telephone=no" />
     <meta name="description" content="Haftalık yemek planı, ev stoğu ve market listesi" />
     <title>LezzApp</title>
@@ -25,7 +25,7 @@
     <link rel="apple-touch-icon" href="./apple-touch-icon-180x180.png" />
     <!-- Açılış ekranı: sayfa yüklenirken hemen görünsün diye stili burada (main.tsx kısa süre sonra kaldırır) -->
     <style>#splash{z-index:100;color:#fff;background:#6c7075;flex-direction:column;justify-content:center;align-items:center;gap:18px;transition:opacity .28s;display:flex;position:fixed;inset:0}#splash svg{width:120px;height:120px}#splash b{letter-spacing:-.02em;font:700 30px/1 Lora Variable,Georgia,serif}#splash.out{opacity:0;pointer-events:none}@media (prefers-reduced-motion:reduce){#splash{transition:none}}</style>
-    <script type="module" crossorigin src="./assets/index-D_h2wpVA.js"></script>
+    <script type="module" crossorigin src="./assets/index-DfYpqx7k.js"></script>
     <link rel="stylesheet" crossorigin href="./assets/index-CUVx-MHF.css">
   <link rel="manifest" href="./manifest.webmanifest"></head>
   <body>
@@ -1008,8 +1008,8 @@ var Alan = (() => {
   return __toCommonJS(index_exports);
 })();
 // ---- Tema ve renk yönetimi (Theme provider) ----
-// Tek marka paleti Taze, yalnız aydınlık / karanlık (rapor 4.3, D72). Sıcak ve Modern deneme paletleriydi, kalktı.
-// Renklerin tek kaynağı src/design-system/tokens.ts (TAZE); buraya Alan.TAZE olarak gelir (D70 köprüsü).
+// Ana tasarım iOS (20.12.2026; tokens.ts IOS, ios.css); eski Bostan (TAZE) yalnız geliştirmede ?tasarim=klasik ile.
+// Renklerin tek kaynağı src/design-system/tokens.ts (IOS, TAZE); buraya Alan.IOS / Alan.TAZE olarak gelir (D70 köprüsü).
 // Bileşenler renkleri CSS değişkeni olarak kullanır (--background, --surface, --primary, --text-muted, --tint,
 // --on-tint, --warning-*, --danger-*, --success-*, --control-border, --focus …); sabit renk kodu kullanılmaz.
 // Tabloda verilmeyen türetilmiş renkler (vurgu rengi yazı olarak, alt bar, gölge) burada hesaplanır.
@@ -1021,13 +1021,13 @@ var Alan = (() => {
 // çizgiler, soluk yazı ve dolguların üstündeki yazı bunlardan hesaplanır. Seçilmeyen renk marka paletinden gelir.
 // Eski tek renk kaydı (renk) ana renk olarak okunur. renkler.ozel: tek tek değiştirilen renkler ({'--surface':'#rrggbb'}),
 // dört rengin üstüne en son uygulanır.
-// Kullanım: Theme.get() → {mode, palette:'taze', pref, renkler} · Theme.set({pref:'auto'|'light'|'dark'}) ya da Theme.set({mode})
+// Kullanım: Theme.get() → {mode, palette:'ios'|'taze', pref, renkler} · Theme.set({pref:'auto'|'light'|'dark'}) ya da Theme.set({mode})
 // · Theme.set({renkler:{bg?, pri?, acc?, ink?}}) renkleri değiştirir (boş nesne: hepsi varsayılan)
 // · Theme.on(fn) ile değişikliği dinle.
 function taze(c) { return { background: c.background, surface: c.surface, primary: c.primary, secondary: c.secondary, accent: c.accent, textPrimary: c.textPrimary, textSecondary: c.textMuted, border: c.border, tint: c.tint, fill: c.fill, container: c.container, v1: c } }
 var THEMES = {
   taze: { name: 'Marka', desc: 'Bostan', light: taze(Alan.TAZE.light), dark: taze(Alan.TAZE.dark) },
-  // iOS tasarımı (deneme, 20.12.2026): yalnız localStorage 'lezz_tasarim' = 'ios' iken; html[data-palette='ios'] ios.css'i açar
+  // iOS tasarımı (ana tasarım, 20.12.2026): html[data-palette='ios'] ios.css'i açar
   ios: { name: 'iOS', desc: 'iOS', light: taze(Alan.IOS.light), dark: taze(Alan.IOS.dark) },
 };
 var Theme = (function () {
@@ -1111,14 +1111,24 @@ var Theme = (function () {
   }
   var MQ = null; try { MQ = matchMedia('(prefers-color-scheme: dark)') } catch (e) {}
   function sysMode() { return MQ && MQ.matches ? 'dark' : 'light' }
+  // Ana tasarım iOS (20.12.2026). Eski tasarım (Bostan) yalnız geliştirme derlemesinde ?tasarim=klasik ile açılır,
+  // ?tasarim=ios ile ana tasarıma dönülür; seçim 'lezz_tasarim' anahtarında. Kartela renkleri her tasarımda ayrı saklanır
+  // (iOS: renklerIos, Bostan: renkler), biri ötekini bozmaz.
+  function klasik() {
+    try {
+      var q = true && /[?&]tasarim=(ios|klasik)(&|$)/.exec(location.search);
+      if (q) { if (q[1] == 'klasik') localStorage.setItem('lezz_tasarim', 'klasik'); else localStorage.removeItem('lezz_tasarim') }
+      return true && localStorage.getItem('lezz_tasarim') == 'klasik';
+    } catch (e) { return false }
+  }
+  function alan(p) { return p == 'ios' ? 'renklerIos' : 'renkler' }
   function load() {
     var x = null; try { x = JSON.parse(localStorage.getItem(KEY) || 'null') } catch (e) {}
     var pref = x && (x.mode == 'dark' || x.mode == 'light') ? x.mode : 'auto';
-    var R = temiz(x && x.renkler) || {};
-    if (x && !x.renkler && temiz({ pri: x.renk })) R = temiz({ pri: x.renk }); // eski tek renk kaydı
-    // iOS tasarımı denemesi (yalnız geliştirme derlemesi): ?tasarim=ios açar, ?tasarim=klasik mevcut tasarıma döner; seçim saklanır
-    var ios = false; try { var q = true && /[?&]tasarim=(ios|klasik)(&|$)/.exec(location.search); if (q) { if (q[1] == 'ios') localStorage.setItem('lezz_tasarim', 'ios'); else localStorage.removeItem('lezz_tasarim') } ios = true && localStorage.getItem('lezz_tasarim') == 'ios' } catch (e) {}
-    return { mode: pref == 'auto' ? sysMode() : pref, palette: ios ? 'ios' : 'taze', pref: pref, renkler: ios ? {} : R };
+    var palette = klasik() ? 'taze' : 'ios';
+    var R = temiz(x && x[alan(palette)]) || {};
+    if (palette == 'taze' && x && !x.renkler && temiz({ pri: x.renk })) R = temiz({ pri: x.renk }); // eski tek renk kaydı
+    return { mode: pref == 'auto' ? sysMode() : pref, palette: palette, pref: pref, renkler: R };
   }
   // Yalnız geçerli renk kodları kalır; hiç yoksa null
   function temiz(r) {
@@ -1133,10 +1143,12 @@ var Theme = (function () {
     return n ? o : null;
   }
   function save() {
-    var o = {}; if (cur.pref != 'auto') { o.mode = cur.pref; o.palette = 'taze' } var R = temiz(cur.renkler); if (R) o.renkler = R;
-    // iOS denemesinde mevcut tasarımın kayıtlı renkleri silinmez (renkler yalnız Bostan'da geçerli)
-    if (cur.palette == 'ios') { var e0 = null; try { e0 = JSON.parse(localStorage.getItem(KEY) || 'null') } catch (e) {} R = temiz(e0 && e0.renkler); if (R) o.renkler = R }
-    try { if (o.mode || o.renkler) localStorage.setItem(KEY, JSON.stringify(o)); else localStorage.removeItem(KEY) } catch (e) {}
+    var e0 = null; try { e0 = JSON.parse(localStorage.getItem(KEY) || 'null') } catch (e) {}
+    var o = {}; if (cur.pref != 'auto') o.mode = cur.pref;
+    // Öteki tasarımın kayıtlı renkleri korunur
+    var oteki = alan(cur.palette == 'ios' ? 'taze' : 'ios'), R0 = temiz(e0 && e0[oteki]); if (R0) o[oteki] = R0;
+    var R = temiz(cur.renkler); if (R) o[alan(cur.palette)] = R;
+    try { if (o.mode || o.renkler || o.renklerIos) localStorage.setItem(KEY, JSON.stringify(o)); else localStorage.removeItem(KEY) } catch (e) {}
   }
   function notify() {
     subs.forEach(function (f) { f(cur) });
