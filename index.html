@@ -25,8 +25,8 @@
     <link rel="apple-touch-icon" href="./apple-touch-icon-180x180.png" />
     <!-- Açılış ekranı: sayfa yüklenirken hemen görünsün diye stili burada (main.tsx kısa süre sonra kaldırır) -->
     <style>#splash{z-index:100;color:#fff;background:#6c7075;flex-direction:column;justify-content:center;align-items:center;gap:18px;transition:opacity .28s;display:flex;position:fixed;inset:0}#splash svg{width:120px;height:120px}#splash b{letter-spacing:-.02em;font:700 30px/1 Lora Variable,Georgia,serif}#splash.out{opacity:0;pointer-events:none}@media (prefers-reduced-motion:reduce){#splash{transition:none}}</style>
-    <script type="module" crossorigin src="./assets/index-ZYj0aOVN.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-CUVx-MHF.css">
+    <script type="module" crossorigin src="./assets/index-BSphcDBx.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CzHUytN4.css">
   <link rel="manifest" href="./manifest.webmanifest"></head>
   <body>
     <div id="splash" role="img" aria-label="LezzApp"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
@@ -2812,15 +2812,15 @@ const yeter = (x, f) => {
 };
 // ---- Sayfa geçişleri (telefon uygulaması gibi) ----
 // Başlangıç sayfası: Menü ("Bu hafta"). Yan menüden açılan alt sayfalar (D77: Profilim 'acc', Favorilerim 'fav', Yemek
-// Geçmişim 'gec', Haftalık Raporum 'rap', Ayarlar 'set', Renkler 'renk' (geçici), Veri ve Gizlilik 'veri', Yardım 'yrd') ile
+// Geçmişim 'gec', Haftalık Raporum 'rap', Ayarlar 'set', Veri ve Gizlilik 'veri', Yardım 'yrd') ile
 // ayar adımları üstüne kayarak açılır, "‹ Geri" ile kapanır.
 // Telefonun/tarayıcının geri tuşu: alt sayfadan bir öncekine, diğer sekmelerden Menü'ye döner; Menü'deyken uygulamadan çıkar.
 let PREV='plan',HD=0,IGN=0,HOK=true,ANIM='';
 let REUSE=0;// sayfa değişirken kapanan panelin geçmiş kaydı, açılan yeni sayfaya devredilir (fazladan kayıt birikmez)
 function hpush(){if(!HOK)return;if(REUSE>0){REUSE--;return}try{history.pushState({d:HD+1},'');HD++}catch(e){HOK=false}}
 function hback(n){n=Math.min(n,HD);if(n>0&&HOK){IGN++;HD-=n;try{history.go(-n)}catch(e){IGN--}}}
-const ALT_SAYFA=['set','renk','acc','fav','gec','rap','veri','yrd'];
-const ALT_BASLIK={set:'Ayarlar',renk:'Renkler',acc:'Profilim',fav:'Favorilerim',gec:'Yemek Geçmişim',rap:'Haftalık Raporum',veri:'Veri ve Gizlilik',yrd:'Yardım ve Geri Bildirim'};
+const ALT_SAYFA=['set','acc','fav','gec','rap','veri','yrd'];
+const ALT_BASLIK={set:'Ayarlar',acc:'Profilim',fav:'Favorilerim',gec:'Yemek Geçmişim',rap:'Haftalık Raporum',veri:'Veri ve Gizlilik',yrd:'Yardım ve Geri Bildirim'};
 const SUBT=t=>ALT_SAYFA.includes(t);
 // Listeye yeni girenler (20.12.2026): Liste'den çıkarken o an listede olanlar kaydedilir (S.lgr); sonradan girenler
 // Liste'de farklı renkte görünür ve Liste sekmesinde sayıları çıkar. İlk açılışta mevcut liste "görülmüş" sayılır.
