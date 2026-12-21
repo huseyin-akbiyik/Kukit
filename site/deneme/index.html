@@ -25,8 +25,8 @@
     <link rel="apple-touch-icon" href="./apple-touch-icon-180x180.png" />
     <!-- Açılış ekranı: sayfa yüklenirken hemen görünsün diye stili burada (main.tsx kısa süre sonra kaldırır) -->
     <style>#splash{z-index:100;color:#fff;background:#6c7075;flex-direction:column;justify-content:center;align-items:center;gap:18px;transition:opacity .28s;display:flex;position:fixed;inset:0}#splash svg{width:120px;height:120px}#splash b{letter-spacing:-.02em;font:700 30px/1 Lora Variable,Georgia,serif}#splash.out{opacity:0;pointer-events:none}@media (prefers-reduced-motion:reduce){#splash{transition:none}}</style>
-    <script type="module" crossorigin src="./assets/index-G9TDxm2E.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-B4RBiH4T.css">
+    <script type="module" crossorigin src="./assets/index-C-EcT9zs.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CR-VQI17.css">
   <link rel="manifest" href="./manifest.webmanifest"></head>
   <body>
     <div id="splash" role="img" aria-label="LezzApp"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
@@ -1136,8 +1136,8 @@ var Theme = (function () {
     var x = null; try { x = JSON.parse(localStorage.getItem(KEY) || 'null') } catch (e) {}
     var pref = x && (x.mode == 'dark' || x.mode == 'light') ? x.mode : 'auto';
     var palette = klasik() ? 'taze' : 'ios';
-    var R = temiz(x && x[alan(palette)]) || {};
-    if (palette == 'taze' && x && !x.renkler && temiz({ pri: x.renk })) R = temiz({ pri: x.renk }); // eski tek renk kaydı
+    // Renk seçimi kaldırıldı (21.12.2026): eskiden kaydedilmiş özel renkler okunmaz, uygulama hep kendi renkleriyle açılır
+    var R = {};
     return { mode: pref == 'auto' ? sysMode() : pref, palette: palette, pref: pref, renkler: R };
   }
   // Yalnız geçerli renk kodları kalır; hiç yoksa null
@@ -1153,12 +1153,8 @@ var Theme = (function () {
     return n ? o : null;
   }
   function save() {
-    var e0 = null; try { e0 = JSON.parse(localStorage.getItem(KEY) || 'null') } catch (e) {}
     var o = {}; if (cur.pref != 'auto') o.mode = cur.pref;
-    // Öteki tasarımın kayıtlı renkleri korunur
-    var oteki = alan(cur.palette == 'ios' ? 'taze' : 'ios'), R0 = temiz(e0 && e0[oteki]); if (R0) o[oteki] = R0;
-    var R = temiz(cur.renkler); if (R) o[alan(cur.palette)] = R;
-    try { if (o.mode || o.renkler || o.renklerIos) localStorage.setItem(KEY, JSON.stringify(o)); else localStorage.removeItem(KEY) } catch (e) {}
+    try { if (o.mode) localStorage.setItem(KEY, JSON.stringify(o)); else localStorage.removeItem(KEY) } catch (e) {}
   }
   function notify() {
     subs.forEach(function (f) { f(cur) });
@@ -1185,11 +1181,7 @@ var Theme = (function () {
     get: function () { return { mode: cur.mode, palette: cur.palette, pref: cur.pref, renkler: Object.assign({}, cur.renkler) } },
     set: function (p) {
       // Renk kartelaları: {bg, pri, acc, ink}; verilmeyen ya da geçersiz renk varsayılana döner
-      if ('renkler' in p) {
-        var r = temiz(p.renkler) || {};
-        if (JSON.stringify(r) == JSON.stringify(cur.renkler)) return;
-        cur = { mode: cur.mode, palette: cur.palette, pref: cur.pref, renkler: r }; apply(false); save(); notify(); return;
-      }
+      if ('renkler' in p) return; // renk seçimi kaldırıldı
       var pref = p.pref || p.mode || cur.pref;
       if (pref != 'auto' && pref != 'light' && pref != 'dark') return;
       if (pref == cur.pref) return;
@@ -3139,6 +3131,7 @@ if(k=='w'){if(!(w>=30&&w<=250))return'Kilon 30-250 kg arasında olmalı.';if(!bo
 if(k=='goal'&&!d.goals.length)return'En az bir hedef seç.';
 if(k=='act'&&!d.act)return'Birini seç.';
 if(k=='day'&&!d.day)return'Birini seç.';
+if(k=='ppl'&&!d.ppl)return'Birini seç.';
 if(k=='meals')return obErr(4,d);
 if(k=='gun'&&!gunSay(d.meals,d.gun))return'En az bir öğün seç.';
 if(k=='eq'&&!d.eq.length)return'En az bir mutfak eşyası seç.';
@@ -3146,7 +3139,11 @@ if(k=='bud'&&!d.bud)return'Birini seç.';return''}
 function obNext2(){const k=obK(),e=obErr2(k,OB.d);if(e){OB.err={f:k,m:e};vib([20,40,20]);draw();return}OB.err=null;
 if(k=='ozet')return obSave();OB.s++;vib();hpush();ANIM='push';draw();scrollTo(0,0)}
 // Tek seçimlik soru: seçimi göster, kısa bir an sonra kendiliğinden sonraki soruya geç
-let OBT=0;function obPick(k,v){if(k=='day')obDay(v);else obSet(k,v,1);vib();const s=OB.s;clearTimeout(OBT);OBT=setTimeout(()=>{if(OB&&OB.v2&&OB.s==s)obNext2()},320)}
+// Seçim yalnız işaretlenir; geçiş her adımda aynı yerde duran Devam ile (deneme, 21.12.2026). OB.sec: bu girişte
+// seçilenler ("Belirtmek istemiyorum" boş değer olduğu için seçildiği buradan anlaşılır)
+function obPick(k,v){OB.sec={...(OB.sec||{}),[k]:1};if(k=='day')obDay(v);else obSet(k,v);vib();draw()}
+// Devam soluk mu: seçmeli sorularda seçim yapılmadıysa
+function obSecimYok(k){const d=OB.d;if(k=='sex')return!d.sex&&!(OB.sec&&OB.sec.sex);if(k=='ppl')return!d.ppl;if(k=='act')return!d.act;if(k=='day')return!d.day;if(k=='goal')return!d.goals.length;return false}
 // Özet ekranı için: girilen bilgilerle günlük hedef (Ayarlar'daki hesapla aynı)
 function obTarget(){const d=OB.d;return target({age:numTR(d.age),sex:d.sex,h:numTR(d.h),w:numTR(d.w),act:d.act,goals:d.goals})}
 function obNext(){if(OB.v2)return obNext2();const e=obErr(OB.s,OB.d);if(e){if(OB.s==5||(OB.s==0&&OB.d.ad.trim())){OB.err=bodyErr(OB.d);draw();const el=document.getElementById('ob-'+OB.err.f);if(el)el.focus();return}return alert(e)}OB.err=null;if(OB.ed||OB.s==OBN-1)return obSave();OB.s++;if(OB.s==5)OB.s=6;hpush();ANIM='push';draw();scrollTo(0,0)}
