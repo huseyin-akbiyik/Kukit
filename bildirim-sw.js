@@ -1,7 +1,7 @@
-// LezzApp bildirimleri (D53): service worker'a eklenir (vite.config.ts › workbox.importScripts).
+// Kukit bildirimleri (D53): service worker'a eklenir (vite.config.ts › workbox.importScripts).
 // Uygulama takvimi önbelleğe yazar (src/services/bildirim.ts); burada zamanı gelenler gösterilir. Uygulama ekranda
 // açıksa sistem bildirimi gösterilmez (uygulama içinde zaten görünüyor), yalnız "gösterildi" sayılır.
-const ONB = 'lezzapp-bildirim',
+const ONB = 'bildirim-takvimi',
   K = './__bildirim/';
 const oku = async (k) => {
   const r = await (await caches.open(ONB)).match(K + k);
@@ -25,7 +25,7 @@ async function gonder() {
         body: x.m,
         tag: x.kat,
         icon: 'pwa-192x192.png',
-        badge: 'pwa-64x64.png',
+        badge: 'bildirim-96x96.png',
         lang: 'tr',
         // Öğün hatırlatma (D61): kaydırılana kadar panelde durur (Android); aynı etiketle yenisi eskisinin yerine geçer
         requireInteraction: x.kat == 'ogun',

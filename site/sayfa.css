@@ -11,10 +11,8 @@ main {
   margin: auto;
   padding: clamp(1.4rem, 6vw, 5rem);
 }
-header {
-  font-weight: 750;
-  border-left: 4px solid #c88a4b;
-  padding-left: 0.8rem;
+header img {
+  display: block;
 }
 h1 {
   line-height: 1.14;
