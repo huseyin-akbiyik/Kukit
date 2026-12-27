@@ -26,7 +26,7 @@
     <link rel="apple-touch-icon" href="./apple-touch-icon-180x180.png" />
     <!-- Açılış ekranı: sayfa yüklenirken hemen görünsün diye stili burada (main.tsx kısa süre sonra kaldırır) -->
     <style>#splash{z-index:100;color:#fff;background:#1a7f45;flex-direction:column;justify-content:center;align-items:center;gap:18px;transition:opacity .28s;display:flex;position:fixed;inset:0}#splash svg{width:min(220px,62vw);height:auto}#splash.out{opacity:0;pointer-events:none}@media (prefers-reduced-motion:reduce){#splash{transition:none}}</style>
-    <script type="module" crossorigin src="./assets/index-Dir7J0jG.js"></script>
+    <script type="module" crossorigin src="./assets/index-mwOx17P1.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/paylasim-ortak-BwWloHF1.js">
     <link rel="stylesheet" crossorigin href="./assets/index-zYgn8oQc.css">
   <link rel="manifest" href="./manifest.webmanifest"></head>
@@ -4223,8 +4223,9 @@ function obKaydet(profil,ilk){
    S.ek.s[k]=1;
   }
  }
- // Tanışma baştan yapıldıysa (Ayarlar'da tek adım değil): bugünden önceki günlerin pişmemiş öğünleri silinir; o günler boş kalır
- if(OB&&!OB.ed&&!OB.bd&&planCur())for(const k of Object.keys(S.plan)){if(+k[0]<TODAY()&&!S.done[k]){delete S.plan[k];if(S.man)delete S.man[k]}}
+ // Tanışma baştan yapıldıysa (Ayarlar'da tek adım değil): bugünden önceki günlerin pişmemiş ve cevapsız kaldığı için
+ // yenmiş sayılmış (D152) öğünleri silinir; o günler boş kalır
+ if(OB&&!OB.ed&&!OB.bd&&planCur())for(const k of Object.keys(S.plan)){if(+k[0]<TODAY()&&(!S.done[k]||S.done[k].oto)){delete S.plan[k];delete S.done[k];if(S.man)delete S.man[k];if(S.hazir)delete S.hazir[k]}}
  OB=null;tab='plan';scrollTo(0,0);
  DSEL=TODAY();LASTD=TODAY();
  const nx=!!S.next;
@@ -5323,6 +5324,14 @@ function keepWeek() {
   S.wk = weekKey();
   S.done = {};
   delete S.hazir;
+  for (const k of Object.keys(S.plan))
+    if (gecmisGun(+k[0])) {
+      degisimTemizle(k);
+      delete S.plan[k];
+      if (S.man) delete S.man[k];
+    }
+  DSEL = TODAY();
+  if (!Object.keys(S.plan).length) return doBuild("Yeni haftan\u0131n men\xFCs\xFC haz\u0131r.");
   up();
   alert("Men\xFCn bu haftaya ta\u015F\u0131nd\u0131.");
 }
@@ -6934,7 +6943,7 @@ function ogunBekle(){if(!S.prof||!S.wk)return;const dun=DN()-1;
   for(const[k,r,si]of bldOgun(d)){const[h,dk]=ogunSaat(si);if(S.done[k]||gecilen.includes(k)||gece+h*36e5+dk*6e4<O.z)continue;
    O.L.push({k,wk:S.wk,g:gece,n:r.n,kayit:pisirmeKaydi(k,r,ogunToplam(k,[r,...sidesOf(k)]),0)})}}
  O.g=Math.max(O.g,Math.min(dun,planGunu(6)))}
-function otoIsle(){const L=S?.oto?.L;if(!L?.length||KAYIT.yeni||veriSiliniyor)return;S.oto.L=[];L.forEach(c=>ogunCevap(c,true));save();
+function otoIsle(){const L=S?.oto?.L;if(!L?.length||KAYIT.yeni||veriSiliniyor)return;S.oto.L=[];L.forEach(c=>{const eski=S.done[c.k];ogunCevap(c,true);if(c.wk===S.wk&&!eski&&S.done[c.k])S.done[c.k].oto=1});save();
  alert(`Cevaplamadığın ${L.length} öğün yenmiş sayıldı, depon güncellendi.`)}
 </script>
   </body>
