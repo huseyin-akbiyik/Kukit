@@ -16,6 +16,10 @@ async function gonder() {
   const acik = (await clients.matchAll({ type: 'window' })).some(
     (c) => c.visibilityState == 'visible',
   );
+  // Dünden kalan öğün bildirimleri kalkar (D150)
+  const gece = new Date().setHours(0, 0, 0, 0);
+  for (const n of await self.registration.getNotifications())
+    if (n.data && n.data.kat == 'ogun' && n.data.g < gece) n.close();
   for (const x of L) {
     // Zamanı gelmiş, 6 saatten eski olmayan, daha önce gösterilmemiş
     if (x.z > simdi || x.z < simdi - 6 * 36e5 || G.has(x.id)) continue;
@@ -23,14 +27,22 @@ async function gonder() {
     if (!acik)
       await self.registration.showNotification(x.b, {
         body: x.m,
-        tag: x.kat,
+        // Her öğün ayrı durur: kahvaltı cevapsızken akşam da gelir (D150)
+        tag: x.kat == 'ogun' ? x.id : x.kat,
         icon: 'pwa-192x192.png',
         badge: 'bildirim-96x96.png',
         lang: 'tr',
-        // Öğün hatırlatma (D61): kaydırılana kadar panelde durur (Android); aynı etiketle yenisi eskisinin yerine geçer
+        // Öğün: kaydırılana kadar panelde durur (Android)
         requireInteraction: x.kat == 'ogun',
         renotify: x.kat == 'ogun',
-        data: { h: x.h, k: x.k, id: x.id },
+        // iPhone web bildiriminde düğme göstermez; dokununca uygulama açılır
+        actions: x.kayit
+          ? [
+              { action: 'yedim', title: 'Yedim' },
+              { action: 'yemedim', title: 'Yemedim' },
+            ]
+          : [],
+        data: { h: x.h, k: x.k, id: x.id, kat: x.kat, wk: x.wk, g: x.g, n: x.n, kayit: x.kayit },
       });
   }
   await yaz('gosterilen', [...G].slice(-100));
@@ -44,7 +56,19 @@ self.addEventListener('message', (e) => {
 });
 self.addEventListener('notificationclick', (e) => {
   e.notification.close();
-  const h = (e.notification.data || {}).h || 'plan';
+  const c = e.notification.data || {},
+    h = c.h || 'plan';
+  // Yedim / Yemedim: uygulama açılmaz; cevap saklanır, uygulama açıkken hemen, değilse açılınca işlenir
+  if (e.action == 'yedim' || e.action == 'yemedim') {
+    e.waitUntil(
+      (async () => {
+        await yaz('cevap/' + c.id, { c, evet: e.action == 'yedim' });
+        const L = await clients.matchAll({ type: 'window', includeUncontrolled: true });
+        if (L.length) L[0].postMessage({ tur: 'bildirim-cevap' });
+      })(),
+    );
+    return;
+  }
   e.waitUntil(
     (async () => {
       const L = await clients.matchAll({ type: 'window', includeUncontrolled: true });
