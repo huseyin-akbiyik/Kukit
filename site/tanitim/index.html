@@ -1,0 +1,3254 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Kukit: evdekilere göre haftalık yemek planı · Test</title>
+    <meta name="robots" content="noindex, nofollow" />
+    <meta
+      name="description"
+      content="Kukit, evindeki malzemelere, zamanına ve beslenme tercihlerine göre haftalık menünü hazırlar, eksikleri market listesine yazar."
+    />
+    <meta property="og:title" content="Kukit: evdekilere göre haftalık yemek planı" />
+    <meta
+      property="og:description"
+      content="Haftalık menün, evdeki ürünlerin ve market listen tek yerde."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="https://kukitapp.com/gorsel/kapak.jpg" />
+    <meta property="og:locale" content="tr_TR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="canonical" href="https://kukitapp.com/" />
+    <meta property="og:url" content="https://kukitapp.com/" />
+    <meta name="theme-color" content="#1a7f45" />
+    <link rel="icon" href="gorsel/favicon.svg" />
+    <script>
+      document.documentElement.classList.add('js');
+    </script>
+    <style>
+      @font-face {
+        font-family: 'Jakarta';
+        src: url(gorsel/plus-jakarta-sans-latin-ext-wght-normal.woff2) format('woff2');
+        font-weight: 200 800;
+        font-display: swap;
+        unicode-range: U+0100-02BA, U+02BD-02C5, U+1E00-1E9F, U+20A0-20AB;
+      }
+      @font-face {
+        font-family: 'Jakarta';
+        src: url(gorsel/plus-jakarta-sans-latin-wght-normal.woff2) format('woff2');
+        font-weight: 200 800;
+        font-display: swap;
+        unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+2000-206F, U+20AC, U+2212;
+      }
+
+      :root {
+        --yesil: #1a7f45;
+        --yesil-parlak: #259e58;
+        --koyu: #0b361e;
+        --koyu-derin: #072615;
+        --turuncu: #ff9f0a;
+        --turuncu-koyu: #e88900;
+        --murekkep: #121d17;
+        --soluk: #526158;
+        --acik: #edf4ef;
+        --yuzey: #f7faf8;
+        --cizgi: #d6e2da;
+        --kose: 24px;
+        --zar-simge: url('data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2048%2048%22%3E%3Cdefs%3E%3CclipPath%20id%3D%22k%22%3E%3Cpath%20clip-rule%3D%22evenodd%22%20d%3D%22M0%200H48V48H0ZM37.24%2019.00L46.88%2028.31L43.64%2041.31L30.76%2045.00L21.12%2035.69L24.36%2022.69Z%22%2F%3E%3C%2FclipPath%3E%3C%2Fdefs%3E%3Cg%20clip-path%3D%22url%28%23k%29%22%3E%3Cpath%20d%3D%22M15.50%205.50L26.33%2011.75L26.33%2024.25L15.50%2030.50L4.67%2024.25L4.67%2011.75Z%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%222%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M15.50%2018.00L4.67%2011.75M15.50%2018.00L26.33%2011.75M15.50%2018.00L15.50%2030.50%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%2F%3E%3Cellipse%20fill%3D%22%23000%22%20cx%3D%220%22%20cy%3D%220%22%20rx%3D%220.120%22%20ry%3D%220.120%22%20transform%3D%22matrix%2810.8253%20-6.2500%2010.8253%206.2500%2010.52%2011.75%29%22%2F%3E%3Cellipse%20fill%3D%22%23000%22%20cx%3D%220%22%20cy%3D%220%22%20rx%3D%220.120%22%20ry%3D%220.120%22%20transform%3D%22matrix%2810.8253%20-6.2500%2010.8253%206.2500%2015.50%2011.75%29%22%2F%3E%3Cellipse%20fill%3D%22%23000%22%20cx%3D%220%22%20cy%3D%220%22%20rx%3D%220.120%22%20ry%3D%220.120%22%20transform%3D%22matrix%2810.8253%20-6.2500%2010.8253%206.2500%2020.48%2011.75%29%22%2F%3E%3Cellipse%20fill%3D%22%23000%22%20cx%3D%220%22%20cy%3D%220%22%20rx%3D%220.120%22%20ry%3D%220.120%22%20transform%3D%22matrix%2810.8253%206.2500%200.0000%2012.5000%207.60%2016.81%29%22%2F%3E%3Cellipse%20fill%3D%22%23000%22%20cx%3D%220%22%20cy%3D%220%22%20rx%3D%220.120%22%20ry%3D%220.120%22%20transform%3D%22matrix%2810.8253%206.2500%200.0000%2012.5000%2012.58%2019.69%29%22%2F%3E%3Cellipse%20fill%3D%22%23000%22%20cx%3D%220%22%20cy%3D%220%22%20rx%3D%220.120%22%20ry%3D%220.120%22%20transform%3D%22matrix%2810.8253%206.2500%200.0000%2012.5000%2010.09%2021.12%29%22%2F%3E%3Cellipse%20fill%3D%22%23000%22%20cx%3D%220%22%20cy%3D%220%22%20rx%3D%220.120%22%20ry%3D%220.120%22%20transform%3D%22matrix%2810.8253%206.2500%200.0000%2012.5000%207.60%2022.56%29%22%2F%3E%3Cellipse%20fill%3D%22%23000%22%20cx%3D%220%22%20cy%3D%220%22%20rx%3D%220.120%22%20ry%3D%220.120%22%20transform%3D%22matrix%2810.8253%206.2500%200.0000%2012.5000%2012.58%2025.44%29%22%2F%3E%3Cellipse%20fill%3D%22%23000%22%20cx%3D%220%22%20cy%3D%220%22%20rx%3D%220.120%22%20ry%3D%220.120%22%20transform%3D%22matrix%2810.8253%20-6.2500%200.0000%2012.5000%2020.91%2021.12%29%22%2F%3E%3C%2Fg%3E%3Cpath%20d%3D%22M36.56%2021.71L44.19%2029.08L41.63%2039.36L31.44%2042.29L23.81%2034.92L26.37%2024.64Z%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%222%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M34.00%2032.00L26.37%2024.64M34.00%2032.00L44.19%2029.08M34.00%2032.00L31.44%2042.29%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%2F%3E%3Cellipse%20fill%3D%22%23000%22%20cx%3D%220%22%20cy%3D%220%22%20rx%3D%220.135%22%20ry%3D%220.135%22%20transform%3D%22matrix%2810.1894%20-2.9218%207.6250%207.3634%2031.36%2025.88%29%22%2F%3E%3Cellipse%20fill%3D%22%23000%22%20cx%3D%220%22%20cy%3D%220%22%20rx%3D%220.135%22%20ry%3D%220.135%22%20transform%3D%22matrix%2810.1894%20-2.9218%207.6250%207.3634%2039.20%2027.83%29%22%2F%3E%3Cellipse%20fill%3D%22%23000%22%20cx%3D%220%22%20cy%3D%220%22%20rx%3D%220.135%22%20ry%3D%220.135%22%20transform%3D%22matrix%287.6250%207.3634%20-2.5644%2010.2851%2027.79%2029.58%29%22%2F%3E%3Cellipse%20fill%3D%22%23000%22%20cx%3D%220%22%20cy%3D%220%22%20rx%3D%220.135%22%20ry%3D%220.135%22%20transform%3D%22matrix%287.6250%207.3634%20-2.5644%2010.2851%2031.15%2032.82%29%22%2F%3E%3Cellipse%20fill%3D%22%23000%22%20cx%3D%220%22%20cy%3D%220%22%20rx%3D%220.135%22%20ry%3D%220.135%22%20transform%3D%22matrix%287.6250%207.3634%20-2.5644%2010.2851%2026.66%2034.10%29%22%2F%3E%3Cellipse%20fill%3D%22%23000%22%20cx%3D%220%22%20cy%3D%220%22%20rx%3D%220.135%22%20ry%3D%220.135%22%20transform%3D%22matrix%287.6250%207.3634%20-2.5644%2010.2851%2030.02%2037.34%29%22%2F%3E%3Cellipse%20fill%3D%22%23000%22%20cx%3D%220%22%20cy%3D%220%22%20rx%3D%220.135%22%20ry%3D%220.135%22%20transform%3D%22matrix%2810.1894%20-2.9218%20-2.5644%2010.2851%2037.81%2035.68%29%22%2F%3E%3C%2Fsvg%3E');
+        --yay: cubic-bezier(0.22, 1, 0.36, 1);
+        --yay-esnek: cubic-bezier(0.22, 1.25, 0.36, 1);
+        --golge-telefon:
+          0 0 0 1px rgba(255, 255, 255, 0.16), 0 36px 76px -18px rgba(7, 30, 17, 0.48),
+          0 14px 28px -12px rgba(7, 30, 17, 0.3);
+        --golge-tabak: drop-shadow(0 24px 32px rgba(8, 30, 17, 0.34))
+          drop-shadow(0 8px 14px rgba(8, 30, 17, 0.18));
+        --doku: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+      }
+      html {
+        scroll-behavior: smooth;
+        scroll-padding-top: 84px;
+        -webkit-text-size-adjust: 100%;
+      }
+      body {
+        font:
+          400 18px/1.6 'Jakarta',
+          system-ui,
+          -apple-system,
+          sans-serif;
+        color: var(--murekkep);
+        background: #fff;
+        overflow-x: clip;
+        -webkit-font-smoothing: antialiased;
+        text-rendering: optimizeLegibility;
+        font-variant-numeric: tabular-nums;
+      }
+      img,
+      svg {
+        display: block;
+        max-width: 100%;
+        height: auto;
+      }
+      a {
+        color: inherit;
+      }
+      h1,
+      h2 {
+        font-weight: 760;
+        letter-spacing: -0.028em;
+        line-height: 1.06;
+        text-wrap: balance;
+      }
+      h1 {
+        font-size: clamp(40px, 5.2vw, 74px);
+      }
+      h2 {
+        font-size: clamp(32px, 3.9vw, 54px);
+      }
+      h3 {
+        font-size: 21px;
+        font-weight: 720;
+        line-height: 1.28;
+        letter-spacing: -0.016em;
+      }
+      p {
+        text-wrap: pretty;
+      }
+      .en {
+        width: min(1240px, 100% - 48px);
+        margin-inline: auto;
+      }
+      .bolum {
+        position: relative;
+        padding: clamp(88px, 10.5vw, 144px) 0;
+      }
+      .giris {
+        max-width: 34em;
+        margin-top: 18px;
+        color: var(--soluk);
+        font-size: 19px;
+        line-height: 1.58;
+      }
+      .dokulu::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background-image: var(--doku);
+        background-size: 180px 180px;
+        opacity: 0.04;
+        mix-blend-mode: overlay;
+        pointer-events: none;
+        z-index: 0;
+      }
+      .dokulu > .en {
+        position: relative;
+        z-index: 1;
+      }
+
+      :focus-visible {
+        outline: 3px solid var(--turuncu);
+        outline-offset: 3px;
+        border-radius: 8px;
+      }
+      .atla {
+        position: absolute;
+        left: -999px;
+      }
+      .atla:focus {
+        left: 16px;
+        top: 12px;
+        z-index: 30;
+        padding: 12px 16px;
+        border-radius: 10px;
+        background: #fff;
+        color: var(--koyu);
+        font-weight: 700;
+      }
+
+      /* Kaydırma animasyonları (yalnızca JS aktifken gizlenir) */
+      .js [data-reveal] {
+        opacity: 0;
+        transform: translateY(26px);
+        transition:
+          opacity 0.75s var(--yay) var(--d, 0s),
+          transform 0.75s var(--yay) var(--d, 0s);
+        will-change: opacity, transform;
+      }
+      .js [data-reveal].gorundu {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      /* Üst çubuk — Liquid Glass geçişli */
+      .ust {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        background: var(--yesil);
+        color: #fff;
+        border-bottom: 1px solid rgba(255, 255, 255, 0);
+        transition:
+          background 0.35s var(--yay),
+          border-color 0.35s var(--yay),
+          box-shadow 0.35s var(--yay);
+      }
+      .ust.kaydi {
+        background: rgba(14, 78, 42, 0.78);
+        backdrop-filter: blur(20px) saturate(165%);
+        -webkit-backdrop-filter: blur(20px) saturate(165%);
+        border-bottom-color: rgba(255, 255, 255, 0.14);
+        box-shadow: 0 12px 32px -12px rgba(6, 28, 15, 0.38);
+      }
+      .ilerleme {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: -1px;
+        height: 2.5px;
+        background: linear-gradient(90deg, #ffbe4d 0%, var(--turuncu) 100%);
+        transform-origin: 0 50%;
+        transform: scaleX(0);
+        opacity: 0;
+        transition: opacity 0.25s;
+        pointer-events: none;
+      }
+      .ust.kaydi .ilerleme {
+        opacity: 1;
+      }
+      .ust .en {
+        display: flex;
+        align-items: center;
+        gap: 28px;
+        height: 76px;
+      }
+      .ust .logo-bag {
+        display: inline-flex;
+        align-items: center;
+        transition:
+          opacity 0.2s,
+          transform 0.2s var(--yay);
+      }
+      .ust .logo-bag:hover {
+        opacity: 0.92;
+        transform: translateY(-1px);
+      }
+      .ust img {
+        width: 102px;
+        height: auto;
+      }
+      .ust nav {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        margin-left: auto;
+      }
+      .ust nav a {
+        padding: 9px 15px;
+        border-radius: 999px;
+        font-size: 15.5px;
+        font-weight: 560;
+        text-decoration: none;
+        color: rgba(255, 255, 255, 0.88);
+        transition:
+          background 0.22s var(--yay),
+          color 0.22s var(--yay);
+      }
+      .ust nav a:hover,
+      .ust nav a.aktif {
+        background: rgba(255, 255, 255, 0.14);
+        color: #fff;
+      }
+
+      /* Düğmeler */
+      .dugme {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        min-height: 54px;
+        padding: 0 28px;
+        border: 0;
+        border-radius: 15px;
+        background: #fff;
+        color: var(--koyu);
+        font: inherit;
+        font-size: 16.5px;
+        font-weight: 720;
+        text-decoration: none;
+        cursor: pointer;
+        box-shadow:
+          0 1px 0 rgba(255, 255, 255, 0.6) inset,
+          0 10px 24px -10px rgba(7, 32, 18, 0.35);
+        transition:
+          transform 0.22s var(--yay),
+          background 0.22s var(--yay),
+          box-shadow 0.22s var(--yay);
+      }
+      .dugme:hover {
+        background: #fff4e0;
+        transform: translateY(-2px);
+        box-shadow:
+          0 1px 0 rgba(255, 255, 255, 0.8) inset,
+          0 16px 32px -10px rgba(7, 32, 18, 0.42);
+      }
+      .dugme:active {
+        transform: translateY(0) scale(0.98);
+      }
+      .dugme .ok {
+        width: 18px;
+        height: 18px;
+        transition: transform 0.25s var(--yay);
+      }
+      .dugme:hover .ok {
+        transform: translateX(3px);
+      }
+      .ust .dugme {
+        min-height: 44px;
+        padding: 0 20px;
+        border-radius: 12px;
+        font-size: 15px;
+        box-shadow: 0 6px 16px -8px rgba(7, 32, 18, 0.35);
+      }
+      .dugme-ikincil {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        min-height: 54px;
+        padding: 0 20px;
+        border-radius: 15px;
+        border: 1px solid rgba(255, 255, 255, 0.22);
+        background: rgba(255, 255, 255, 0.08);
+        color: #fff;
+        font-size: 16px;
+        font-weight: 600;
+        text-decoration: none;
+        backdrop-filter: blur(8px);
+        transition:
+          background 0.22s var(--yay),
+          border-color 0.22s var(--yay),
+          transform 0.22s var(--yay);
+      }
+      .dugme-ikincil:hover {
+        background: rgba(255, 255, 255, 0.16);
+        border-color: rgba(255, 255, 255, 0.36);
+        transform: translateY(-2px);
+      }
+
+      /* Açılış (Hero) */
+      .acilis {
+        position: relative;
+        background:
+          radial-gradient(circle at 74% 48%, rgba(58, 198, 114, 0.36) 0%, rgba(26, 127, 69, 0) 56%),
+          radial-gradient(circle at 12% 90%, rgba(11, 54, 30, 0.52) 0%, transparent 52%),
+          linear-gradient(165deg, #1d8a4b 0%, var(--yesil) 48%, #136938 100%);
+        color: #fff;
+        overflow: clip;
+      }
+      .acilis .en {
+        display: grid;
+        grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+        gap: 44px;
+        min-height: clamp(620px, calc(100svh - 76px), 860px);
+        align-items: center;
+      }
+      .yazi {
+        padding: 40px 0 48px;
+      }
+      .rozet {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 24px;
+        padding: 7px 15px 7px 12px;
+        border-radius: 999px;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        background: rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        font-size: 14px;
+        font-weight: 600;
+        color: #eef9f1;
+      }
+      .nabiz {
+        position: relative;
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--turuncu);
+      }
+      .nabiz::after {
+        content: '';
+        position: absolute;
+        inset: -4px;
+        border-radius: 50%;
+        border: 2px solid var(--turuncu);
+        opacity: 0;
+        animation: nabizAt 2.4s var(--yay) infinite;
+      }
+      @keyframes nabizAt {
+        0% {
+          transform: scale(0.7);
+          opacity: 0.75;
+        }
+        100% {
+          transform: scale(2);
+          opacity: 0;
+        }
+      }
+      .acilis p {
+        max-width: 29em;
+        margin: 22px 0 34px;
+        font-size: 20px;
+        line-height: 1.55;
+        color: #e4f3e9;
+      }
+      .eylemler {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 14px;
+      }
+      .kanitlar {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px 24px;
+        margin-top: 34px;
+        padding-top: 24px;
+        border-top: 1px solid rgba(255, 255, 255, 0.16);
+        list-style: none;
+        padding-left: 0;
+        font-size: 14.5px;
+        font-weight: 550;
+        color: rgba(235, 248, 239, 0.88);
+      }
+      .kanitlar li {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .kanitlar svg {
+        width: 16px;
+        height: 16px;
+        color: #ffd07a;
+        flex-shrink: 0;
+      }
+
+      /* Sahne & Telefon & Tabak */
+      .sahne {
+        position: relative;
+        align-self: stretch;
+        min-height: 580px;
+      }
+      .telefon {
+        position: relative;
+        overflow: hidden;
+        border: 9px solid #101713;
+        border-radius: 48px;
+        background: #f2f2f7;
+        box-shadow: var(--golge-telefon);
+      }
+      .telefon::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        border-radius: 39px;
+        box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.22);
+        background: linear-gradient(
+          130deg,
+          rgba(255, 255, 255, 0.14) 0%,
+          rgba(255, 255, 255, 0) 34%
+        );
+        pointer-events: none;
+      }
+      .telefon img {
+        width: 100%;
+        height: auto;
+      }
+      .sahne .telefon {
+        position: absolute;
+        z-index: 2;
+        top: 8%;
+        left: 50%;
+        width: min(368px, 74%);
+        translate: -50% var(--par-tel, 0px);
+        will-change: transform, translate;
+      }
+      .tabak {
+        border-radius: 50%;
+        object-fit: cover;
+        aspect-ratio: 1;
+      }
+      .tabak-sarmal {
+        position: absolute;
+        z-index: 1;
+        width: 46%;
+        translate: var(--mx, 0px) calc(var(--my, 0px) + var(--par-y, 0px));
+        rotate: var(--par-r, 0deg);
+        will-change: transform, translate, rotate;
+      }
+      .tabak-sarmal .tabak {
+        width: 100%;
+        filter: var(--golge-tabak);
+      }
+      .t1-sarmal {
+        top: 5%;
+        right: -13%;
+      }
+      .t2-sarmal {
+        bottom: 5%;
+        left: -12%;
+        width: 42%;
+      }
+
+      @media (prefers-reduced-motion: no-preference) {
+        .acilis .yazi > * {
+          animation: gir 0.72s var(--yay) backwards;
+        }
+        .acilis .yazi > :nth-child(2) {
+          animation-delay: 0.08s;
+        }
+        .acilis .yazi > :nth-child(3) {
+          animation-delay: 0.16s;
+        }
+        .acilis .yazi > :nth-child(4) {
+          animation-delay: 0.24s;
+        }
+        .acilis .yazi > :nth-child(5) {
+          animation-delay: 0.32s;
+        }
+        .sahne .telefon {
+          animation: yuksel 0.95s 0.08s var(--yay) backwards;
+        }
+        .t1-sarmal .tabak {
+          animation:
+            donGir 1.05s 0.16s var(--yay) backwards,
+            suzA 8.5s 1.2s ease-in-out infinite;
+        }
+        .t2-sarmal .tabak {
+          animation:
+            donGir 1.05s 0.28s var(--yay) backwards,
+            suzB 9.5s 1.35s ease-in-out infinite;
+        }
+      }
+      @keyframes gir {
+        from {
+          opacity: 0;
+          transform: translateY(22px);
+          filter: blur(4px);
+        }
+      }
+      @keyframes yuksel {
+        from {
+          opacity: 0;
+          transform: translateY(88px) scale(0.96);
+        }
+      }
+      @keyframes donGir {
+        from {
+          opacity: 0;
+          transform: rotate(-38deg) scale(0.84);
+        }
+      }
+      @keyframes suzA {
+        0%,
+        100% {
+          transform: translateY(0) rotate(0deg);
+        }
+        50% {
+          transform: translateY(-9px) rotate(3deg);
+        }
+      }
+      @keyframes suzB {
+        0%,
+        100% {
+          transform: translateY(0) rotate(0deg);
+        }
+        50% {
+          transform: translateY(9px) rotate(-3deg);
+        }
+      }
+
+      /* Hafta */
+      .bolum-baslik {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 20px;
+      }
+      .hafta {
+        display: grid;
+        grid-template-columns: repeat(7, minmax(0, 1fr));
+        gap: 16px;
+        margin-top: 52px;
+        padding: 0;
+        list-style: none;
+      }
+      .hafta li {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        padding: 16px 14px 20px;
+        border-radius: 22px;
+        background: var(--yuzey);
+        border: 1px solid #e3ece6;
+        transition:
+          transform 0.35s var(--yay),
+          background 0.3s var(--yay),
+          border-color 0.3s var(--yay),
+          box-shadow 0.35s var(--yay);
+      }
+      .hafta li:hover {
+        background: #fff;
+        border-color: rgba(26, 127, 69, 0.34);
+        transform: translateY(-7px);
+        box-shadow:
+          0 20px 36px -18px rgba(18, 44, 28, 0.2),
+          0 4px 12px -4px rgba(18, 44, 28, 0.08);
+      }
+      .hafta .tabak {
+        width: 100%;
+        filter: drop-shadow(0 12px 18px rgba(15, 36, 23, 0.16));
+        transition:
+          transform 0.55s var(--yay),
+          filter 0.4s var(--yay);
+      }
+      .hafta li:hover .tabak {
+        transform: scale(1.06) rotate(5deg);
+        filter: drop-shadow(0 18px 24px rgba(15, 36, 23, 0.24));
+      }
+      .hafta b {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin: 18px 0 10px;
+        padding-bottom: 8px;
+        border-bottom: 1.5px solid #dbe7df;
+        color: var(--yesil);
+        font-size: 14.5px;
+        font-weight: 720;
+        transition: border-color 0.3s;
+      }
+      .hafta li:hover b {
+        border-bottom-color: var(--yesil);
+      }
+      .hafta strong {
+        display: block;
+        font-size: 16.5px;
+        font-weight: 720;
+        line-height: 1.3;
+        letter-spacing: -0.01em;
+      }
+      .hafta span {
+        display: block;
+        margin-top: auto;
+        padding-top: 10px;
+        font-size: 14px;
+        line-height: 1.42;
+        color: var(--soluk);
+      }
+
+      /* Zar: düğme uygulamadakiyle aynı (src/styles/taze.css .dice-b) */
+      .zar {
+        position: relative;
+        background: radial-gradient(
+          circle at 78% 40%,
+          #ffb63f 0%,
+          var(--turuncu) 46%,
+          #f79200 100%
+        );
+        overflow: clip;
+      }
+      .zar .en {
+        display: grid;
+        grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+        gap: 48px;
+        align-items: center;
+      }
+      .zar .giris {
+        color: #38260a;
+      }
+      .zar-at {
+        display: inline-flex;
+        align-items: center;
+        gap: 18px;
+        margin-top: 32px;
+        padding: 0;
+        border: 0;
+        background: none;
+        color: var(--murekkep);
+        font: inherit;
+        font-size: 21px;
+        font-weight: 720;
+        cursor: pointer;
+      }
+      .zar-at span {
+        display: grid;
+        place-items: center;
+        width: 84px;
+        height: 84px;
+        border-radius: 24px;
+        background: var(--yesil);
+        color: #fff;
+        box-shadow: 0 8px 22px rgba(26, 127, 69, 0.45);
+        transition: transform 0.2s var(--yay);
+      }
+      .zar-at:hover span {
+        transform: translateY(-3px);
+      }
+      .zar-at:active span {
+        transform: scale(0.94);
+      }
+      .zar-at i {
+        width: 46px;
+        height: 46px;
+        background: currentColor;
+        -webkit-mask: var(--zar-simge) center / contain no-repeat;
+        mask: var(--zar-simge) center / contain no-repeat;
+      }
+      .makara {
+        --t: min(360px, 62vw);
+        --a: 36px;
+        overflow: hidden;
+        padding: 28px 0 44px;
+        -webkit-mask: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent);
+        mask: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent);
+      }
+      .serit {
+        display: flex;
+        gap: var(--a);
+        width: max-content;
+        will-change: transform;
+        margin-left: calc(50% - var(--t) * 1.5 - var(--a));
+      }
+      .serit .tabak {
+        flex: none;
+        width: var(--t);
+        max-width: none;
+        box-shadow: 0 18px 30px -8px rgba(90, 50, 0, 0.45);
+      }
+      .serit .tabak:not(.orta) {
+        transform: scale(0.82);
+      }
+      .zar-sonuc {
+        text-align: center;
+        transition: opacity 0.25s;
+      }
+      .donuyor .zar-sonuc {
+        opacity: 0;
+      }
+      .zar-sonuc strong {
+        display: block;
+        font-size: 32px;
+        font-weight: 760;
+        line-height: 1.2;
+        letter-spacing: -0.02em;
+      }
+
+      /* Pişirme ve özellikler */
+      .iki {
+        display: grid;
+        grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+        gap: clamp(44px, 7vw, 104px);
+        align-items: center;
+      }
+      .kolaj {
+        position: relative;
+        padding-bottom: 46px;
+      }
+      .kolaj-cerceve {
+        overflow: hidden;
+        border-radius: 28px;
+        box-shadow: 0 28px 60px -24px rgba(14, 34, 22, 0.28);
+      }
+      .kolaj-cerceve img {
+        width: 100%;
+        aspect-ratio: 4/5;
+        object-fit: cover;
+        transition: transform 0.8s var(--yay);
+      }
+      .kolaj:hover .kolaj-cerceve img {
+        transform: scale(1.035);
+      }
+      .kolaj .telefon {
+        position: absolute;
+        right: -28px;
+        bottom: 0;
+        width: 49%;
+        border-width: 7px;
+        border-radius: 34px;
+        translate: 0 var(--par-kolaj, 0px);
+        will-change: translate;
+      }
+      dl {
+        margin-top: 34px;
+      }
+      dl > div {
+        display: grid;
+        grid-template-columns: 44px 10.5em 1fr;
+        gap: 18px;
+        align-items: start;
+        padding: 20px 18px;
+        margin-inline: -18px;
+        border-top: 1px solid var(--cizgi);
+        border-radius: 16px;
+        transition:
+          background 0.25s var(--yay),
+          border-color 0.25s var(--yay);
+      }
+      dl > div:hover {
+        background: var(--yuzey);
+      }
+      .ozellik-ikon {
+        display: grid;
+        place-items: center;
+        width: 40px;
+        height: 40px;
+        border-radius: 12px;
+        background: var(--acik);
+        color: var(--yesil);
+        transition:
+          background 0.25s var(--yay),
+          color 0.25s var(--yay),
+          transform 0.3s var(--yay);
+      }
+      dl > div:hover .ozellik-ikon {
+        background: var(--yesil);
+        color: #fff;
+        transform: scale(1.06);
+      }
+      .ozellik-ikon svg {
+        width: 20px;
+        height: 20px;
+      }
+      dt {
+        font-weight: 720;
+        padding-top: 7px;
+        font-size: 17px;
+      }
+      dd {
+        margin: 0;
+        padding-top: 7px;
+        color: var(--soluk);
+        font-size: 16.5px;
+      }
+
+      /* Tercihler ve gizlilik */
+      .koyu {
+        position: relative;
+        background:
+          radial-gradient(circle at 14% 12%, rgba(37, 158, 88, 0.22) 0%, transparent 48%),
+          radial-gradient(circle at 86% 88%, rgba(255, 159, 10, 0.08) 0%, transparent 42%),
+          linear-gradient(170deg, #0e4426 0%, var(--koyu) 58%, var(--koyu-derin) 100%);
+        color: #fff;
+        overflow: clip;
+      }
+      .koyu .en {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 56px clamp(40px, 8vw, 112px);
+      }
+      .koyu .giris {
+        color: #c7dfd0;
+      }
+      .tercihler {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 32px;
+      }
+      .tercihler button {
+        min-height: 46px;
+        padding: 0 18px;
+        border: 1.5px solid rgba(255, 255, 255, 0.28);
+        border-radius: 999px;
+        background: none;
+        color: #fff;
+        font: inherit;
+        font-size: 16px;
+        font-weight: 600;
+        cursor: pointer;
+        transition:
+          background 0.2s,
+          color 0.2s,
+          transform 0.2s var(--yay);
+      }
+      .tercihler button:hover {
+        border-color: #fff;
+        transform: translateY(-2px);
+      }
+      .tercihler button[aria-pressed='true'] {
+        border-color: #fff;
+        background: #fff;
+        color: var(--koyu);
+      }
+      .uyan p {
+        font-size: 20px;
+        color: #c7dfd0;
+      }
+      .uyan b {
+        color: #fff;
+        font-size: 44px;
+        font-weight: 760;
+        letter-spacing: -0.02em;
+      }
+      .uyan ul {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 24px;
+        min-height: 244px;
+        margin-top: 20px;
+        padding: 0;
+        list-style: none;
+      }
+      .uyan li {
+        display: grid;
+        grid-template-columns: 110px 1fr;
+        column-gap: 16px;
+        align-content: start;
+        animation: gir 0.4s var(--yay);
+      }
+      .uyan .tabak {
+        grid-row: 1 / 3;
+        width: 110px;
+      }
+      .uyan strong {
+        align-self: end;
+        line-height: 1.3;
+      }
+      .uyan li span {
+        font-size: 15px;
+        color: #c7dfd0;
+      }
+      .gizlilik {
+        grid-column: 1 / -1;
+        display: grid;
+        grid-template-columns: subgrid;
+        padding-top: 72px;
+        border-top: 1px solid rgba(255, 255, 255, 0.14);
+      }
+      .gizlilik h2,
+      .gizlilik .giris {
+        grid-column: 1;
+      }
+      .gizlilik .gizlilik-listesi {
+        grid-column: 2;
+        grid-row: 1 / 4;
+        margin-top: 0;
+      }
+      .gizlilik-listesi {
+        display: grid;
+        gap: 14px;
+        margin-top: 32px;
+        padding: 0;
+        list-style: none;
+      }
+      .gizlilik-listesi li {
+        display: grid;
+        grid-template-columns: 40px 1fr;
+        gap: 16px;
+        align-items: center;
+        padding: 18px 20px;
+        border-radius: 18px;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        background: rgba(255, 255, 255, 0.045);
+        font-size: 16.5px;
+        font-weight: 580;
+        color: #f0f8f3;
+        transition:
+          background 0.25s var(--yay),
+          border-color 0.25s var(--yay),
+          transform 0.25s var(--yay);
+      }
+      .gizlilik-listesi li:hover {
+        background: rgba(255, 255, 255, 0.08);
+        border-color: rgba(255, 255, 255, 0.2);
+        transform: translateX(4px);
+      }
+      .gizlilik-ikon {
+        display: grid;
+        place-items: center;
+        width: 40px;
+        height: 40px;
+        border-radius: 12px;
+        background: rgba(140, 226, 172, 0.12);
+        color: #8ce2ac;
+      }
+      .gizlilik-ikon svg {
+        width: 20px;
+        height: 20px;
+      }
+
+      /* Sorular — Yumuşak akordeon */
+      .sorular .en {
+        display: grid;
+        grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+        gap: 40px clamp(40px, 7vw, 104px);
+        align-items: start;
+      }
+      .sorular-baslik {
+        position: sticky;
+        top: 108px;
+      }
+      .akordeon {
+        display: grid;
+        gap: 12px;
+      }
+      details {
+        border: 1px solid #e1ebe4;
+        border-radius: 20px;
+        background: var(--yuzey);
+        overflow: hidden;
+        transition:
+          background 0.28s var(--yay),
+          border-color 0.28s var(--yay),
+          box-shadow 0.28s var(--yay);
+      }
+      details:hover {
+        border-color: #c5dacb;
+      }
+      details[open] {
+        background: #fff;
+        border-color: rgba(26, 127, 69, 0.34);
+        box-shadow: 0 18px 36px -22px rgba(15, 44, 27, 0.18);
+      }
+      summary {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+        padding: 22px 24px;
+        font-size: 19px;
+        font-weight: 660;
+        list-style: none;
+        cursor: pointer;
+        user-select: none;
+      }
+      summary::-webkit-details-marker {
+        display: none;
+      }
+      summary::after {
+        content: '+';
+        display: grid;
+        place-items: center;
+        flex-shrink: 0;
+        width: 34px;
+        height: 34px;
+        border-radius: 50%;
+        background: var(--acik);
+        color: var(--yesil);
+        font-size: 24px;
+        font-weight: 500;
+        line-height: 1;
+        transition:
+          transform 0.32s var(--yay),
+          background 0.25s var(--yay),
+          color 0.25s var(--yay);
+      }
+      details[open] summary::after {
+        transform: rotate(45deg);
+        background: var(--yesil);
+        color: #fff;
+      }
+      .cevap {
+        overflow: hidden;
+      }
+      details p {
+        max-width: 38em;
+        padding: 0 60px 24px 24px;
+        color: var(--soluk);
+        font-size: 16.5px;
+      }
+
+      /* İndir */
+      .indir {
+        position: relative;
+        background:
+          radial-gradient(circle at 78% 50%, rgba(71, 212, 128, 0.32) 0%, transparent 50%),
+          linear-gradient(155deg, #1d8a4b 0%, var(--yesil) 56%, #136837 100%);
+        color: #fff;
+        overflow: clip;
+      }
+      .indir .en {
+        display: grid;
+        grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+        gap: 56px;
+        align-items: center;
+      }
+      .indir .giris {
+        color: #e4f3e9;
+      }
+      .magazalar {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 14px;
+        margin-top: 36px;
+      }
+      .magaza {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        min-width: 224px;
+        padding: 14px 24px 14px 18px;
+        border-radius: 16px;
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        background: rgba(10, 22, 15, 0.88);
+        backdrop-filter: blur(10px);
+        color: #fff;
+        text-decoration: none;
+        line-height: 1.25;
+        box-shadow:
+          0 1px 0 rgba(255, 255, 255, 0.16) inset,
+          0 16px 32px -14px rgba(6, 26, 14, 0.5);
+        transition:
+          transform 0.25s var(--yay),
+          background 0.25s var(--yay),
+          border-color 0.25s var(--yay);
+      }
+      .magaza:hover {
+        transform: translateY(-3px);
+        background: rgba(10, 22, 15, 0.96);
+        border-color: rgba(255, 255, 255, 0.3);
+      }
+      .magaza img {
+        width: 34px;
+        height: 34px;
+      }
+      .magaza small {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 13px;
+        font-weight: 600;
+        color: #c9ddd0;
+      }
+      .magaza small::before {
+        content: '';
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: var(--turuncu);
+      }
+      .magaza b {
+        display: block;
+        font-size: 19px;
+      }
+      .indir .tabak {
+        width: 112%;
+        max-width: none;
+        filter: var(--golge-tabak);
+        rotate: var(--cta-rot, 0deg);
+        will-change: rotate;
+      }
+
+      /* Alt */
+      .alt {
+        padding: 64px 0 44px;
+        background: var(--koyu-derin);
+        color: #bdd6c6;
+        font-size: 15.5px;
+        border-top: 1px solid rgba(255, 255, 255, 0.08);
+      }
+      .alt .en {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 32px 64px;
+        align-items: flex-start;
+      }
+      .alt img {
+        width: 118px;
+      }
+      .alt .en > :first-child {
+        margin-right: auto;
+      }
+      .alt a {
+        display: block;
+        padding: 8px 0;
+        color: #fff;
+        text-underline-offset: 4px;
+        text-decoration-color: rgba(139, 198, 162, 0.45);
+        transition:
+          text-decoration-color 0.2s,
+          opacity 0.2s;
+      }
+      .alt a:hover {
+        text-decoration-color: #fff;
+      }
+      .alt h2 {
+        margin-bottom: 8px;
+        font-size: 14px;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: #88b59a;
+      }
+      .alt-dip {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        width: 100%;
+        padding-top: 26px;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+      }
+      .alt small {
+        font-size: 14px;
+        color: #93b39f;
+      }
+      .yukari {
+        display: inline-flex !important;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 14px !important;
+        border-radius: 999px;
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        background: rgba(255, 255, 255, 0.05);
+        font-size: 14px;
+        font-weight: 600;
+        text-decoration: none;
+        transition:
+          background 0.22s var(--yay),
+          transform 0.22s var(--yay);
+      }
+      .yukari:hover {
+        background: rgba(255, 255, 255, 0.12);
+        transform: translateY(-2px);
+      }
+      .yukari svg {
+        width: 15px;
+        height: 15px;
+      }
+
+      /* Responsive */
+      @media (max-width: 1120px) {
+        .hafta {
+          grid-template-columns: repeat(4, minmax(0, 1fr));
+        }
+      }
+      @media (max-width: 960px) {
+        .ust nav {
+          display: none;
+        }
+        .ust .dugme {
+          margin-left: auto;
+        }
+        .acilis .en {
+          grid-template-columns: 1fr;
+          gap: 0;
+          min-height: auto;
+          padding-top: 24px;
+        }
+        .yazi {
+          padding: 20px 0 12px;
+        }
+        .sahne {
+          min-height: 500px;
+          height: 500px;
+          margin-top: 12px;
+        }
+        .sahne .telefon {
+          width: 316px;
+        }
+        .tabak-sarmal {
+          width: 224px;
+        }
+        .t1-sarmal {
+          right: 0;
+        }
+        .t2-sarmal {
+          left: 0;
+          width: 210px;
+        }
+        .hafta {
+          grid-template-columns: 1fr;
+          gap: 12px;
+          margin-top: 32px;
+        }
+        .hafta li {
+          display: grid;
+          grid-template-columns: 88px 1fr;
+          column-gap: 18px;
+          align-content: center;
+          padding: 14px 16px;
+        }
+        .hafta li:hover {
+          transform: translateY(-2px);
+        }
+        .hafta .tabak {
+          grid-row: 1 / 4;
+        }
+        .hafta b {
+          margin: 0 0 4px;
+          padding: 0;
+          border: 0;
+        }
+        .hafta span {
+          padding-top: 4px;
+        }
+        .zar .en,
+        .iki,
+        .koyu .en,
+        .sorular .en,
+        .indir .en {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .sorular-baslik {
+          position: static;
+        }
+        .gizlilik .gizlilik-listesi {
+          grid-column: 1;
+          grid-row: auto;
+          margin-top: 28px;
+        }
+        .gizlilik {
+          padding-top: 48px;
+        }
+        .kolaj {
+          width: min(480px, 100%);
+          order: 2;
+        }
+        .kolaj .telefon {
+          right: 12px;
+        }
+        .indir .tabak {
+          width: 100%;
+          max-width: 420px;
+          margin-inline: auto;
+        }
+      }
+      @media (max-width: 560px) {
+        body {
+          font-size: 17px;
+        }
+        .bolum {
+          padding: 68px 0;
+        }
+        .koyu .en {
+          margin-top: 0;
+        }
+        .hafta li {
+          padding: 10px 14px;
+        }
+        .en {
+          width: calc(100% - 40px);
+        }
+        .acilis p {
+          font-size: 18px;
+        }
+        .tabak-sarmal {
+          width: 168px;
+        }
+        .t1-sarmal {
+          right: -46px;
+        }
+        .t2-sarmal {
+          bottom: 54px;
+          left: -46px;
+          width: 164px;
+        }
+        .sahne .telefon {
+          width: 268px;
+        }
+        dl > div {
+          grid-template-columns: 40px 1fr;
+          gap: 6px 14px;
+          padding: 16px 12px;
+          margin-inline: -12px;
+        }
+        dl > div dd {
+          grid-column: 2;
+          padding-top: 0;
+        }
+        .magaza,
+        .acilis .dugme,
+        .acilis .dugme-ikincil,
+        .zar .dugme {
+          width: 100%;
+          justify-content: center;
+        }
+        .zar-sonuc strong {
+          font-size: 24px;
+        }
+        .uyan ul {
+          gap: 20px 14px;
+          min-height: 380px;
+        }
+        .uyan li {
+          display: block;
+        }
+        .uyan .tabak {
+          margin-bottom: 10px;
+        }
+        .uyan li span {
+          display: block;
+        }
+        summary {
+          padding: 18px 18px;
+          font-size: 17.5px;
+        }
+        details p {
+          padding: 0 24px 20px 18px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+        .js [data-reveal] {
+          opacity: 1 !important;
+          transform: none !important;
+        }
+        *,
+        ::before,
+        ::after {
+          animation: none !important;
+          transition: none !important;
+        }
+      }
+      /* Açılıştaki canlı örnek ve hareketler (D142) */
+
+      html:root #heroTelefon img {
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+        pointer-events: none;
+        object-fit: cover;
+        height: 100%;
+      }
+      html:root #heroTelefon.hazir img {
+        display: none;
+      }
+      html:root #heroTelefon {
+        position: relative;
+        top: auto;
+        left: auto;
+        translate: none;
+        width: min(355px, 79%, max(290px, 37svh));
+        aspect-ratio: 390/824;
+        border-width: 8px;
+        border-radius: 44px;
+        align-self: center;
+        box-shadow:
+          0 30px 64px -14px rgb(0 25 10 / 0.45),
+          0 5px 10px rgb(0 0 0 / 0.12);
+        animation: none;
+      }
+      html:root #heroTelefon::after {
+        background: none;
+      }
+      html:root .ornek {
+        display: none;
+        border: 0;
+        width: 390px;
+        height: 844px;
+        max-width: none;
+        transform-origin: 0 0;
+      }
+      html:root .acilis .en > * {
+        min-width: 0;
+      }
+      html:root #sahne {
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 15px;
+        padding: 24px 0;
+        min-height: unset;
+        height: auto;
+      }
+      html:root .ornek-not {
+        visibility: hidden;
+        color: var(--acik);
+        font-size: 14px;
+        font-weight: 550;
+        text-align: center;
+        position: relative;
+        z-index: 2;
+      }
+      html:root .acilis h1 {
+        font-size: clamp(42px, 4.95vw, 76px);
+        line-height: 1.06;
+        letter-spacing: -0.035em;
+        text-wrap: initial;
+        max-width: none;
+      }
+      html:root .acilis h1 span {
+        white-space: nowrap;
+        position: relative;
+        display: inline-block;
+      }
+      html:root .acilis h1 svg {
+        position: absolute;
+        left: 0;
+        width: 100%;
+        height: 0.21em;
+        bottom: -0.22em;
+        color: var(--turuncu);
+      }
+      html:root .acilis .yazi p {
+        margin: 34px 0 28px;
+        max-width: 27em;
+        text-wrap: pretty;
+        color: var(--yuzey);
+      }
+      html:root .acilis .kanitlar {
+        color: var(--yuzey);
+      }
+      html:root .acilis {
+        background: linear-gradient(
+          150deg,
+          var(--yesil),
+          color-mix(in srgb, var(--yesil) 54%, var(--koyu)) 92%
+        );
+      }
+      html:root .eylemler .dugme {
+        color: var(--koyu);
+      }
+      html:root .eylemler .dugme-ikincil {
+        background: none;
+        border-color: rgb(255 255 255/0.46);
+      }
+      html:root .eylemler .dugme-ikincil:hover {
+        background: rgb(255 255 255/0.12);
+      }
+      html:root .acilis .yazi > * {
+        animation: none;
+      }
+      html:root #heroTelefon:focus-within {
+        outline: 3px solid var(--turuncu);
+        outline-offset: 4px;
+      }
+      @media (prefers-reduced-motion: no-preference) {
+        html:root .acilis h1 svg path {
+          stroke-dasharray: 310;
+          animation: ciz 0.65s 0.12s cubic-bezier(0.2, 0.8, 0.3, 1) backwards;
+        }
+        @keyframes ciz {
+          from {
+            stroke-dashoffset: 310;
+          }
+          to {
+            stroke-dashoffset: 0;
+          }
+        }
+      }
+      @media (max-width: 960px) {
+        html:root .acilis .yazi {
+          text-align: center;
+          margin: auto;
+        }
+        html:root .acilis h1 {
+          font-size: clamp(36px, 8.6vw, 60px);
+          text-wrap: balance;
+        }
+        html:root .acilis .yazi p {
+          margin: 24px auto;
+        }
+        html:root .eylemler,
+        html:root .kanitlar {
+          justify-content: center;
+        }
+        html:root #sahne {
+          padding: 10px 0 36px;
+        }
+        html:root #heroTelefon {
+          width: min(350px, 94%);
+          border-radius: 38px;
+        }
+      }
+      @media (max-width: 560px) {
+        html:root .acilis h1 {
+          font-size: clamp(32px, 9.8vw, 48px);
+        }
+        html:root .acilis .yazi p {
+          font-size: 16px;
+          line-height: 1.5;
+          margin: 23px auto;
+        }
+        html:root .eylemler {
+          gap: 8px;
+        }
+        html:root .eylemler a {
+          width: auto;
+          min-width: 0;
+          flex: 1;
+          padding: 0 5px;
+          min-height: 48px;
+          font-size: 14px;
+          gap: 6px;
+        }
+        html:root .kanitlar {
+          gap: 6px 12px;
+          font-size: 12px;
+          margin-top: 20px;
+          padding-top: 15px;
+        }
+        html:root .kanitlar li {
+          gap: 4px;
+        }
+        html:root .kanitlar svg {
+          width: 14px;
+        }
+        html:root .acilis .yazi {
+          padding-top: 8px;
+        }
+        html:root .t1-sarmal {
+          right: -75px;
+        }
+        html:root .ust .dugme {
+          font-size: 14px;
+          white-space: nowrap;
+          padding-inline: 13px;
+        }
+        html:root .acilis .yazi {
+          width: 100%;
+        }
+        html:root .acilis .en {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        html:root .t2-sarmal {
+          left: -75px;
+        }
+      }
+      /* Hareketler */
+      html:root .ust nav {
+        position: relative;
+      }
+      html:root .ust nav a {
+        position: relative;
+        z-index: 1;
+      }
+      html:root .ust nav a:is(:hover, .aktif) {
+        background: transparent;
+      }
+
+      html:root .ust nav .iz {
+        display: block;
+        position: absolute;
+        left: 0;
+        top: 0;
+        pointer-events: none;
+        background: rgb(255 255 255 / 0.14);
+        border-radius: 40px;
+        opacity: 0;
+      }
+      @media (prefers-reduced-motion: no-preference) {
+        html:root {
+          --akim: cubic-bezier(0.22, 0.74, 0.22, 1);
+        }
+        html:root .ust nav .iz {
+          transition:
+            transform 0.27s var(--akim),
+            width 0.22s var(--akim),
+            opacity 0.16s ease;
+        }
+        html:root.js [data-reveal] {
+          transition:
+            transform 0.39s var(--akim) min(var(--d, 0s), 0.1s),
+            opacity 0.32s ease-out min(var(--d, 0s), 0.1s);
+        }
+        html:root.js [data-reveal]:not(.gorundu) {
+          transform: translateY(12px);
+        }
+        html:root.js .hafta li.gorundu {
+          transition:
+            transform 0.27s var(--akim),
+            opacity 0.3s ease var(--d, 0s),
+            box-shadow 0.24s ease,
+            border-color 0.2s ease;
+        }
+        html:root .hafta li:hover .tabak {
+          transform: scale(1.025) rotate(1.5deg);
+        }
+        html:root .hafta .tabak {
+          transition:
+            transform 0.28s var(--akim),
+            filter 0.28s ease;
+        }
+        html:root .tabak-sarmal .tabak {
+          animation: none;
+        }
+        html:root #heroTelefon.hazir .ornek {
+          animation: ekran 0.32s var(--akim);
+        }
+        @keyframes ekran {
+          from {
+            opacity: 0.65;
+            translate: 0 4px;
+          }
+        }
+        html:root #tercihler-sec button {
+          transition:
+            background-color 0.18s ease,
+            color 0.18s ease,
+            transform 0.16s ease;
+        }
+        html:root :is(#tercihler-sec button, .dugme, .dugme-ikincil):active {
+          transform: scale(0.978);
+        }
+        html:root #uyanSayi {
+          display: inline-block;
+          font-variant-numeric: tabular-nums;
+        }
+        html:root #uyanListe li {
+          animation: ornek-gel 0.245s var(--akim) backwards;
+        }
+        html:root #uyanListe li:nth-child(2) {
+          animation-delay: 25ms;
+        }
+        html:root #uyanListe li:nth-child(3) {
+          animation-delay: 50ms;
+        }
+        html:root #uyanListe li:nth-child(4) {
+          animation-delay: 75ms;
+        }
+        @keyframes ornek-gel {
+          from {
+            opacity: 0.2;
+            translate: 0 6px;
+          }
+        }
+        html:root .akordeon summary {
+          transition: color 0.18s ease;
+        }
+        html:root .akordeon details[open] summary {
+          color: var(--yesil);
+        }
+      }
+      @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+        html:root.js .hafta li.gorundu:hover {
+          transform: translateY(-3px);
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html:root,
+        html:root * {
+          scroll-behavior: auto !important;
+          transition: none !important;
+          animation: none !important;
+        }
+        html:root.js [data-reveal] {
+          transform: none;
+          opacity: 1;
+        }
+      }
+
+      /* Nasıl çalışır: adımlar açılıştaki telefonda gösterilir */
+      #nasil,
+      html:root #acilis.tur-acik .yazi,
+      html:root #acilis.tur-acik .ornek-not {
+        display: none;
+      }
+      html:root #acilis.tur-acik #nasil {
+        display: block;
+        min-width: 0;
+        width: 100%;
+        max-width: 520px;
+        padding: 22px 0 34px;
+      }
+      html:root #nasil button {
+        font: inherit;
+        text-align: left;
+        border: 0;
+        background: none;
+        color: inherit;
+        cursor: pointer;
+        min-height: 44px;
+      }
+      html:root #nasil .tur-geri {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 0;
+        font-weight: 600;
+        font-size: 15px;
+      }
+      html:root #nasil .tur-geri:hover {
+        text-decoration: underline;
+        text-underline-offset: 4px;
+      }
+      html:root #nasil h2 {
+        font-size: clamp(36px, 4vw, 59px);
+        line-height: 1.06;
+        letter-spacing: -0.035em;
+        color: inherit;
+        margin: 20px 0 30px;
+        text-wrap: balance;
+      }
+      html:root #nasil .tur-sec button {
+        display: flex;
+        align-items: flex-start;
+        gap: 18px;
+        width: 100%;
+        padding: 20px 0;
+        border-top: 1px solid rgb(255 255 255/0.25);
+      }
+      html:root #nasil .tur-sec button:last-child {
+        border-bottom: 1px solid rgb(255 255 255/0.25);
+      }
+      html:root #nasil .sira {
+        display: grid;
+        place-items: center;
+        width: 39px;
+        height: 39px;
+        flex: none;
+        border: 1px solid rgb(255 255 255/0.55);
+        border-radius: 50%;
+        font-size: 14px;
+        line-height: 1;
+        font-variant-numeric: tabular-nums;
+        font-weight: 700;
+      }
+      html:root #nasil button[aria-pressed='true'] .sira {
+        background: var(--turuncu);
+        border-color: transparent;
+        color: var(--koyu-derin);
+      }
+      html:root .tur-etiket {
+        display: grid;
+        gap: 4px;
+      }
+      html:root .tur-etiket strong {
+        font-size: 21px;
+        letter-spacing: -0.015em;
+      }
+      html:root .tur-etiket small {
+        font-size: 16px;
+        line-height: 1.45;
+        color: var(--acik);
+        max-width: 40ch;
+      }
+      html:root #nasil :is(.tur-kisa, .tur-ipu) {
+        display: none;
+      }
+      html:root #nasil button:focus-visible {
+        outline: 3px solid var(--turuncu);
+        outline-offset: 3px;
+        border-radius: 8px;
+      }
+      @media (min-width: 761px) and (max-width: 960px) {
+        html:root #acilis.tur-acik .en {
+          grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+          gap: 26px;
+          padding-top: 0;
+          min-height: calc(100svh - 76px);
+        }
+        html:root #acilis.tur-acik #heroTelefon {
+          width: min(94%, max(266px, 39svh));
+        }
+        html:root #acilis.tur-acik #sahne {
+          margin: 0;
+          padding: 24px 0;
+        }
+        html:root #acilis.tur-acik .tabak-sarmal {
+          width: 40%;
+        }
+        html:root #acilis.tur-acik .t2-sarmal {
+          left: -12px;
+        }
+        html:root #nasil .tur-etiket small {
+          font-size: 15px;
+        }
+        html:root #nasil .tur-sec button {
+          gap: 12px;
+          padding: 15px 0;
+        }
+      }
+      @media (max-width: 760px) {
+        html:root #acilis.tur-acik .en {
+          padding-top: 0;
+        }
+        html:root #acilis.tur-acik #nasil {
+          margin: auto;
+          padding: 8px 0 0;
+        }
+        html:root #nasil h2 {
+          font-size: clamp(22px, 6.6vw, 32px);
+          margin: 6px 0 16px;
+        }
+        html:root #nasil h2 br {
+          display: none;
+        }
+        html:root #nasil h2 br + * {
+          margin-left: 5px;
+        }
+        html:root #nasil .tur-sec {
+          display: grid;
+          grid-template-columns: repeat(3, 1fr);
+          gap: 6px;
+        }
+        html:root #nasil .tur-sec button,
+        html:root #nasil .tur-sec button:last-child {
+          align-items: center;
+          justify-content: center;
+          padding: 6px 0;
+          gap: 6px;
+          border: 0;
+          border-radius: 13px;
+          background: rgb(255 255 255/0.1);
+          font-size: 14px;
+          font-weight: 650;
+        }
+        html:root #nasil .tur-sec button[aria-pressed='true'] {
+          background: white;
+          color: var(--koyu);
+        }
+        html:root #nasil .tur-sec .sira {
+          width: 23px;
+          height: 23px;
+          font-size: 11px;
+        }
+        html:root #nasil .tur-etiket {
+          display: none;
+        }
+        html:root #nasil .tur-kisa {
+          display: block;
+        }
+        html:root #nasil .tur-ipu {
+          display: block;
+          margin: 12px 0 0;
+          min-height: 3em;
+          font-size: 15px;
+          line-height: 1.5;
+          max-width: none;
+          color: var(--acik);
+        }
+        html:root #acilis.tur-acik #sahne {
+          margin: 0;
+          padding: 12px 0 22px;
+        }
+        html:root #acilis.tur-acik #heroTelefon {
+          width: min(94%, 325px);
+        }
+      }
+      @media (prefers-reduced-motion: no-preference) {
+        html:root #nasil {
+          animation: tur-belir 260ms var(--akim);
+        }
+        @keyframes tur-belir {
+          from {
+            opacity: 0.3;
+            translate: 0 7px;
+          }
+        }
+        html:root #nasil .sira,
+        html:root #nasil .tur-sec button {
+          transition:
+            background-color 0.18s ease,
+            color 0.18s ease;
+        }
+        html:root #nasil .tur-sec button:hover .sira {
+          border-color: var(--turuncu);
+        }
+      }
+
+      /* Dar ekranda zar ve sonuç aynı görüş alanında kalsın. */
+      @media (max-width: 960px) {
+        html:root #zar .en {
+          grid-template-columns: minmax(0, 1fr);
+          gap: 0;
+          text-align: center;
+        }
+        html:root #zar .en > div:first-child {
+          display: contents;
+        }
+        html:root #zar .en > div:last-child {
+          grid-row: 3;
+          min-width: 0;
+        }
+        html:root #zar .giris {
+          margin: 15px auto 3px;
+          max-width: 42ch;
+        }
+        html:root #zar .makara {
+          --t: min(54vw, 260px, 37svh);
+          --a: clamp(16px, 5vw, 32px);
+          padding: 22px 0 32px;
+        }
+        html:root #zarAt {
+          grid-row: 4;
+          justify-self: center;
+          margin: 16px 0 0;
+          gap: 12px;
+          font-size: 19px;
+        }
+        html:root #zarAt span {
+          width: 60px;
+          height: 60px;
+          border-radius: 18px;
+        }
+        html:root #zarAt i {
+          width: 32px;
+          height: 32px;
+        }
+        html:root #zar .zar-sonuc {
+          min-height: 3.9em;
+        }
+        html:root #zar .zar-sonuc strong {
+          font-size: clamp(23px, 5vw, 30px);
+        }
+        html:root #zar .en > div:last-child {
+          opacity: 1;
+          transform: none;
+        }
+      }
+      @media (min-width: 761px) and (max-width: 960px) {
+        html:root #acilis.tur-acik .t2-sarmal {
+          left: 0;
+          bottom: 5%;
+        }
+        html:root #acilis.tur-acik #nasil {
+          position: relative;
+          z-index: 3;
+        }
+      }
+
+      html:root #heroTelefon.hazir .ornek {
+        display: block;
+      }
+      html:root #heroTelefon.hazir ~ .ornek-not {
+        visibility: visible;
+      }
+      html:root .acilis .ornek-not {
+        margin: 0;
+        max-width: none;
+      }
+      /* Betik çalışmazsa adımlar yazı olarak açılışın altında durur */
+      html:root:not(.js) #nasil {
+        display: block;
+        grid-column: 1/-1;
+      }
+      html:root:not(.js) .tur-geri {
+        display: none;
+      }
+    </style>
+  </head>
+  <body>
+    <a class="atla" href="#icerik">İçeriğe geç</a>
+    <header class="ust" id="ust">
+      <div class="en">
+        <a class="logo-bag" href="#ust" aria-label="Kukit ana sayfa"
+          ><img src="gorsel/logo-yazi-koyu.svg" alt="Kukit" width="104" height="50"
+        /></a>
+        <nav aria-label="Sayfa bölümleri">
+          <a href="#hafta">Haftalık menü</a>
+          <a href="#nasil" aria-controls="nasil" aria-expanded="false">Nasıl çalışır?</a>
+          <a href="#ozellikler">Özellikler</a>
+          <a href="#sorular">Sorular</a>
+        </nav>
+        <a class="dugme" href="#indir">Uygulamayı indir</a>
+      </div>
+      <div class="ilerleme" id="ilerleme" aria-hidden="true"></div>
+    </header>
+
+    <main id="icerik">
+      <section class="acilis dokulu" id="acilis">
+        <div class="en">
+          <div class="yazi">
+            <h1>
+              Evdekilere göre<br />haftalık
+              <span
+                >yemek planı<svg aria-hidden="true" viewBox="0 0 300 15" preserveAspectRatio="none">
+                  <path
+                    d="M4 12Q128 -3 296 8"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="5"
+                    stroke-linecap="round"
+                  /></svg
+              ></span>
+            </h1>
+            <p>
+              Mutfağında ne var, kaç kişisiniz, ne kadar vaktin var? Kukit haftalık menünü hazırlar,
+              eksikleri market listene yazar.
+            </p>
+            <div class="eylemler">
+              <a class="dugme" id="dene" href="#heroTelefon">
+                <span>Menüyü dene</span>
+                <svg
+                  class="ok"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M5 12h14" />
+                  <path d="m13 6 6 6-6 6" />
+                </svg>
+              </a>
+              <a class="dugme-ikincil" href="#nasil" aria-controls="nasil" aria-expanded="false"
+                >Nasıl çalışır?</a
+              >
+            </div>
+            <ul class="kanitlar" aria-label="Öne çıkan özellikler">
+              <li>
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M20 6 9 17l-5-5" />
+                </svg>
+                1–6 kişilik menü
+              </li>
+              <li>
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M20 6 9 17l-5-5" />
+                </svg>
+                İnternetsiz çalışır
+              </li>
+              <li>
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M20 6 9 17l-5-5" />
+                </svg>
+                Üyelik gerekmez
+              </li>
+            </ul>
+          </div>
+          <section class="tur" id="nasil" aria-labelledby="tur-bas">
+            <button class="tur-geri" type="button">
+              <svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true">
+                <path
+                  d="M19 12H5m7-7-7 7 7 7"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                /></svg
+              >Tanıtıma dön
+            </button>
+            <h2 id="tur-bas">Dolaptan sofraya <br />üç adım</h2>
+            <div class="tur-sec">
+              <button type="button" aria-pressed="false">
+                <span class="sira" aria-hidden="true">01</span>
+                <span class="tur-etiket"
+                  ><strong>Evde olanları işaretle</strong
+                  ><small
+                    >Yumurta ya da süt gibi evde olan bir ürüne dokun. Gram girmen gerekmez.</small
+                  ></span
+                >
+                <span class="tur-kisa">Depo</span>
+              </button>
+              <button type="button" aria-pressed="false">
+                <span class="sira" aria-hidden="true">02</span>
+                <span class="tur-etiket"
+                  ><strong>Haftanı gör</strong
+                  ><small
+                    >Yedi günlük menüne göz at. Değiştirmek istediğin öğünü seçebilirsin.</small
+                  ></span
+                >
+                <span class="tur-kisa">Hafta</span>
+              </button>
+              <button type="button" aria-pressed="false">
+                <span class="sira" aria-hidden="true">03</span>
+                <span class="tur-etiket"
+                  ><strong>Eksikleri al</strong
+                  ><small
+                    >Eksikler reyonlara ayrılır. “Aldım”a dokunduğunda ürün depoya geçer.</small
+                  ></span
+                >
+                <span class="tur-kisa">Liste</span>
+              </button>
+            </div>
+            <p class="tur-ipu" aria-live="polite"></p>
+          </section>
+          <div class="sahne" id="sahne">
+            <div class="tabak-sarmal t1-sarmal" data-depth="0.55">
+              <img class="tabak t1" src="gorsel/karniyarik.webp" alt="" width="480" height="480" />
+            </div>
+            <div class="tabak-sarmal t2-sarmal" data-depth="-0.45">
+              <img class="tabak t2" src="gorsel/kisir.webp" alt="" width="480" height="480" />
+            </div>
+            <div class="telefon" id="heroTelefon">
+              <img
+                src="gorsel/ekran-rutin.webp"
+                alt="Kukit'in Rutinim ekranı: pazartesi günü, kahvaltıda yumurtalı ekmek, öğlen yayla çorbası, akşam mercimek çorbası"
+                width="640"
+                height="1385"
+              />
+            </div>
+            <p class="ornek-not">Örnek menü. Dokunarak dene, hiçbir şey kaydedilmez.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="bolum" id="hafta">
+        <div class="en">
+          <div class="bolum-baslik" data-reveal>
+            <div>
+              <h2>Dört kişilik bir evin haftası</h2>
+              <p class="giris">
+                Bu menüyü Kukit hazırladı. Beğenmediğin öğünü değiştirirsin, haftanın geri kalanı
+                yerinde durur.
+              </p>
+            </div>
+          </div>
+          <ul class="hafta" id="haftaListesi">
+            <li data-reveal style="--d: 0s">
+              <img
+                class="tabak"
+                src="gorsel/mercimek-corbasi.webp"
+                alt="Mercimek çorbası"
+                loading="lazy"
+                width="360"
+                height="360"
+              />
+              <b>Pazartesi</b><strong>Mercimek çorbası</strong><span>Öğle: yayla çorbası</span>
+            </li>
+            <li data-reveal style="--d: 0.05s">
+              <img
+                class="tabak"
+                src="gorsel/patatesli-yesil-mercimek-koftesi.webp"
+                alt="Patatesli yeşil mercimek köftesi"
+                loading="lazy"
+                width="360"
+                height="360"
+              />
+              <b>Salı</b><strong>Patatesli yeşil mercimek köftesi</strong><span>Öğle: kısır</span>
+            </li>
+            <li data-reveal style="--d: 0.1s">
+              <img
+                class="tabak"
+                src="gorsel/firinda-yogurtlu-patates.webp"
+                alt="Fırında yoğurtlu patates"
+                loading="lazy"
+                width="360"
+                height="360"
+              />
+              <b>Çarşamba</b><strong>Fırında yoğurtlu patates</strong
+              ><span>Öğle: ton balıklı makarna</span>
+            </li>
+            <li data-reveal style="--d: 0.15s">
+              <img
+                class="tabak"
+                src="gorsel/fellah-koftesi.webp"
+                alt="Fellah köftesi"
+                loading="lazy"
+                width="360"
+                height="360"
+              />
+              <b>Perşembe</b><strong>Fellah köftesi</strong
+              ><span>Öğle: Çin usulü yumurtalı pilav</span>
+            </li>
+            <li data-reveal style="--d: 0.2s">
+              <img
+                class="tabak"
+                src="gorsel/bezelye-yemegi.webp"
+                alt="Bezelye yemeği"
+                loading="lazy"
+                width="360"
+                height="360"
+              />
+              <b>Cuma</b><strong>Bezelye yemeği</strong><span>Öğle: salçalı makarna</span>
+            </li>
+            <li data-reveal style="--d: 0.25s">
+              <img
+                class="tabak"
+                src="gorsel/patatesli-borek.webp"
+                alt="Patatesli börek"
+                loading="lazy"
+                width="360"
+                height="360"
+              />
+              <b>Cumartesi</b><strong>Patatesli börek</strong><span>Öğle: tarhana çorbası</span>
+            </li>
+            <li data-reveal style="--d: 0.3s">
+              <img
+                class="tabak"
+                src="gorsel/nohut-yemegi.webp"
+                alt="Nohut yemeği"
+                loading="lazy"
+                width="360"
+                height="360"
+              />
+              <b>Pazar</b><strong>Nohut yemeği</strong><span>Öğle: ton balıklı makarna</span>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="bolum zar dokulu" id="zar">
+        <div class="en">
+          <div data-reveal>
+            <h2>Karar veremediğin akşama bir zar</h2>
+            <p class="giris">
+              Uygulamada zar tek bir yemek önerir ve önce evdekilerle yapılabilenlere bakar. Burada
+              birkaç yemekle dene.
+            </p>
+            <button class="zar-at" type="button" id="zarAt">
+              <span><i aria-hidden="true"></i></span>
+              Zar at
+            </button>
+          </div>
+          <div data-reveal style="--d: 0.1s">
+            <div class="makara" aria-hidden="true"><div class="serit" id="serit"></div></div>
+            <p class="zar-sonuc" aria-live="polite">
+              <strong id="zarIsim">Menemen</strong>
+              <span id="zarSure">15 dakika</span>
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="bolum" id="ozellikler">
+        <div class="en iki">
+          <div class="kolaj" id="kolaj" data-reveal>
+            <div class="kolaj-cerceve">
+              <img
+                src="gorsel/corba-genis.webp"
+                alt="Bir kase mercimek çorbası"
+                loading="lazy"
+                width="760"
+                height="760"
+              />
+            </div>
+            <div class="telefon" id="kolajTelefon">
+              <img
+                src="gorsel/ekran-pisir.webp"
+                alt="Pişirme ekranı: mercimek çorbasının birinci adımı"
+                loading="lazy"
+                width="560"
+                height="1212"
+              />
+            </div>
+          </div>
+          <div data-reveal style="--d: 0.1s">
+            <h2>Mutfakta yanında duran tarifler</h2>
+            <dl>
+              <div>
+                <span class="ozellik-ikon" aria-hidden="true">
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <circle cx="12" cy="13" r="8" />
+                    <path d="M12 9v4l2.5 1.5" />
+                    <path d="M9 2h6" />
+                  </svg>
+                </span>
+                <dt>Adım adım pişirme</dt>
+                <dd>
+                  Her ekranda tek adım ve o adımın malzemesi görünür. Süreli adımlarda sayaç var.
+                </dd>
+              </div>
+              <div>
+                <span class="ozellik-ikon" aria-hidden="true">
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                    <circle cx="9" cy="7" r="4" />
+                    <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+                    <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+                  </svg>
+                </span>
+                <dt>Kişiye göre miktar</dt>
+                <dd>Kişi sayısını değiştir, tarifin ölçüleri ona göre hesaplansın.</dd>
+              </div>
+              <div>
+                <span class="ozellik-ikon" aria-hidden="true">
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path
+                      d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"
+                    />
+                    <path d="m3.3 7 8.7 5 8.7-5" />
+                    <path d="M12 22V12" />
+                  </svg>
+                </span>
+                <dt>Kendini güncelleyen depo</dt>
+                <dd>“Pişti” dediğinde kullandığın malzemeler evdekilerden düşer.</dd>
+              </div>
+              <div>
+                <span class="ozellik-ikon" aria-hidden="true">
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M3 3v18h18" />
+                    <path d="m7 14 4-4 4 3 5-6" />
+                  </svg>
+                </span>
+                <dt>Haftalık rapor</dt>
+                <dd>Hafta bitince neler pişirdiğine tek sayfada bakarsın.</dd>
+              </div>
+              <div>
+                <span class="ozellik-ikon" aria-hidden="true">
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M12 20h.01" />
+                    <path d="M8.5 16.429a5 5 0 0 1 7 0" />
+                    <path d="M5 12.859a10 10 0 0 1 5.17-2.69" />
+                    <path d="M19 12.859a10 10 0 0 0-2.007-1.523" />
+                    <path d="m2 2 20 20" />
+                  </svg>
+                </span>
+                <dt>İnternetsiz kullanım</dt>
+                <dd>Menün, tariflerin ve listen markette çekmeyen telefonda da açılır.</dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+      </section>
+
+      <section class="bolum koyu dokulu" id="tercihler">
+        <div class="en">
+          <div data-reveal>
+            <h2>Beslenme tercihine uyan menü</h2>
+            <p class="giris">
+              Seçtiğin tercihe uymayan tarifler menüne girmez. Birkaçını seç, uyan yemekleri gör.
+              Alerjin varsa ürün etiketini yine de kontrol et.
+            </p>
+            <div class="tercihler" id="tercihler-sec" role="group" aria-label="Beslenme tercihleri">
+              <button type="button" aria-pressed="false" data-t="1">Glütensiz</button>
+              <button type="button" aria-pressed="false" data-t="2">Vejetaryen</button>
+              <button type="button" aria-pressed="false" data-t="4">Vegan</button>
+              <button type="button" aria-pressed="false" data-t="8">Laktozsuz</button>
+              <button type="button" aria-pressed="false" data-t="16">Kuruyemişsiz</button>
+              <button type="button" aria-pressed="false" data-t="32">Yumurtasız</button>
+              <button type="button" aria-pressed="false" data-t="64">Deniz ürünsüz</button>
+              <button type="button" aria-pressed="false" data-t="128">Susamsız</button>
+              <button type="button" aria-pressed="false" data-t="256">Soyasız</button>
+            </div>
+          </div>
+          <div class="uyan" data-reveal style="--d: 0.1s">
+            <p aria-live="polite"><b id="uyanSayi">768</b> tarif sana uyuyor</p>
+            <ul id="uyanListe"></ul>
+          </div>
+          <div class="gizlilik" data-reveal>
+            <h2>Verilerin senin elinde</h2>
+            <p class="giris">Kukit’i kullanmak için üye olman gerekmez.</p>
+            <ul class="gizlilik-listesi">
+              <li>
+                <span class="gizlilik-ikon" aria-hidden="true">
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <rect x="6" y="2" width="12" height="20" rx="2.5" />
+                    <path d="M12 18h.01" />
+                  </svg>
+                </span>
+                Üye olmadığında bilgilerin yalnız telefonunda durur
+              </li>
+              <li>
+                <span class="gizlilik-ikon" aria-hidden="true">
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <line x1="4" x2="20" y1="8" y2="8" />
+                    <line x1="4" x2="20" y1="16" y2="16" />
+                    <circle cx="9" cy="8" r="2.5" />
+                    <circle cx="15" cy="16" r="2.5" />
+                  </svg>
+                </span>
+                Yaş, boy ve kilo sorularını atlayabilirsin
+              </li>
+              <li>
+                <span class="gizlilik-ikon" aria-hidden="true">
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M12 3v12" />
+                    <path d="m7 10 5 5 5-5" />
+                    <path d="M5 20h14" />
+                  </svg>
+                </span>
+                Yedeğini indirir, istediğinde her şeyi silersin
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="bolum sorular" id="sorular">
+        <div class="en">
+          <div class="sorular-baslik" data-reveal>
+            <h2>Sık sorulan sorular</h2>
+          </div>
+          <div class="akordeon" data-reveal style="--d: 0.1s">
+            <details open>
+              <summary>Kukit kimler için?</summary>
+              <div class="cevap">
+                <p>
+                  “Bugün ne pişirsem?” diye düşünen herkes için. Bir kişiden altı kişiye kadar menü
+                  hazırlar.
+                </p>
+              </div>
+            </details>
+            <details>
+              <summary>Bütün haftaya uymak zorunda mıyım?</summary>
+              <div class="cevap">
+                <p>
+                  Hayır. Tek bir öğünü değiştirebilir, dışarıda yiyeceğin günü işaretleyebilir ya da
+                  haftayı baştan oluşturabilirsin.
+                </p>
+              </div>
+            </details>
+            <details>
+              <summary>Mutfağımda fırın yok, sorun olur mu?</summary>
+              <div class="cevap">
+                <p>
+                  Olmaz. Ocak, fırın, airfryer, mikrodalga gibi eşyalardan hangileri varsa seçersin.
+                  Kukit yalnız onlarla yapılan tarifleri önerir.
+                </p>
+              </div>
+            </details>
+            <details>
+              <summary>Kendi tarifimi ekleyebilir miyim?</summary>
+              <div class="cevap">
+                <p>
+                  Evet. Malzemelerini ve adımlarını yazdığın tarif haftalık menünde de yer alabilir.
+                </p>
+              </div>
+            </details>
+            <details>
+              <summary>Diyetisyen yerine geçer mi?</summary>
+              <div class="cevap">
+                <p>
+                  Hayır. Kalori ve protein değerleri yaklaşıktır. Sağlık durumun özel bir beslenme
+                  gerektiriyorsa hekimine ya da diyetisyenine danış.
+                </p>
+              </div>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <section class="bolum indir dokulu" id="indir">
+        <div class="en">
+          <div data-reveal>
+            <h2>Kukit yakında iPhone ve Android’de</h2>
+            <p class="giris">Uygulamanın mağaza sürümünü hazırlıyoruz.</p>
+            <!-- Mağaza bağlantıları açılınca: <div class="magaza"> yerine <a class="magaza" href="…">, "Yakında" yerine "İndir" -->
+            <div class="magazalar">
+              <div class="magaza">
+                <img src="gorsel/app-store.svg" alt="" width="34" height="34" />
+                <span><small>Yakında</small><b>App Store</b></span>
+              </div>
+              <div class="magaza">
+                <img src="gorsel/google-play.svg" alt="" width="34" height="34" />
+                <span><small>Yakında</small><b>Google Play</b></span>
+              </div>
+            </div>
+          </div>
+          <img
+            class="tabak"
+            id="ctaTabak"
+            src="gorsel/nohut-yemegi.webp"
+            alt="Nohut yemeği"
+            loading="lazy"
+            width="760"
+            height="760"
+          />
+        </div>
+      </section>
+    </main>
+
+    <footer class="alt">
+      <div class="en">
+        <img src="gorsel/logo-yazi-koyu.svg" alt="Kukit" width="120" height="58" />
+        <div>
+          <h2>Destek</h2>
+          <!-- Kutu açılmadan yayınlanmamalı -->
+          <a href="mailto:destek@kukitapp.com">destek@kukitapp.com</a>
+        </div>
+        <div>
+          <h2>Kukit</h2>
+          <a href="https://app.kukitapp.com/site/rehber.html">Kullanım rehberi</a>
+          <a href="https://app.kukitapp.com/site/gizlilik.html">Gizlilik politikası</a>
+        </div>
+        <div class="alt-dip">
+          <small>© 2026 Kukit. App Store, Apple’ın; Google Play, Google’ın markasıdır.</small>
+          <a class="yukari" href="#ust">
+            Yukarı dön
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M12 19V5" />
+              <path d="m6 11 6-6 6 6" />
+            </svg>
+          </a>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      (() => {
+        const azaltilmis = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        /* 1. Yemekler: [görsel, ad, dakika, uyduğu tercihler] */
+        const ORNEK = [
+          ['karniyarik', 'Karnıyarık', 70, 505],
+          ['firinda-yogurtlu-patates', 'Fırında yoğurtlu patates', 40, 499],
+          ['menemen', 'Menemen', 15, 475],
+          ['patatesli-borek', 'Patatesli börek', 60, 466],
+          ['tavuk-sote', 'Tavuk sote', 30, 505],
+          ['kisir', 'Kısır', 25, 510],
+          ['mercimek-corbasi', 'Mercimek çorbası', 35, 510],
+          ['imam-bayildi', 'İmam bayıldı', 60, 511],
+          ['saksuka', 'Şakşuka', 45, 511],
+          ['nohut-yemegi', 'Nohut yemeği', 80, 511],
+          ['barbunya-pilaki', 'Barbunya pilaki', 70, 511],
+          ['bezelye-yemegi', 'Bezelye yemeği', 40, 511],
+          ['tarhana-corbasi', 'Tarhana çorbası', 20, 498],
+          ['fellah-koftesi', 'Fellah köftesi', 45, 510],
+        ];
+        const gorsel = (ad) => `gorsel/${ad}.webp`;
+
+        /* Zar: tabaklar sağdan sola kayar, yavaşlar, biri ortada durur */
+        const zarBolum = document.getElementById('zar');
+        const serit = document.getElementById('serit');
+        const zarIsim = document.getElementById('zarIsim');
+        const zarSure = document.getElementById('zarSure');
+        let secilen = ORNEK.findIndex((y) => y[0] === 'menemen');
+        let donuyor = false;
+        const baska = (...haric) => {
+          let n;
+          do n = Math.floor(Math.random() * ORNEK.length);
+          while (haric.includes(n));
+          return n;
+        };
+        const tabak = (n) => {
+          const im = new Image(360, 360);
+          im.src = gorsel(ORNEK[n][0]);
+          im.alt = '';
+          im.className = 'tabak';
+          im.dataset.n = n;
+          return im;
+        };
+        const yaz = () => {
+          zarIsim.textContent = ORNEK[secilen][1];
+          zarSure.textContent = `${ORNEK[secilen][2]} dakika`;
+        };
+        const sol = baska(secilen);
+        serit.append(tabak(sol), tabak(secilen), tabak(baska(secilen, sol)));
+        serit.children[1].classList.add('orta');
+
+        // Tabaklar önceden çözülür: basınca bekleme olmaz
+        ORNEK.forEach((y) => {
+          const im = new Image();
+          im.src = gorsel(y[0]);
+          im.decode().catch(() => {});
+        });
+
+        // Tabaklar ya da sonuç ekranın dışındaysa basınca ikisi birden görünür alana gelir
+        function sonucuGoster() {
+          const sinir = document.getElementById('ust').getBoundingClientRect().bottom + 14;
+          const ustu = serit.getBoundingClientRect().top;
+          const alti = zarIsim.parentElement.getBoundingClientRect().bottom;
+          if (ustu >= sinir && alti <= innerHeight - 12) return;
+          const pay = Math.max(0, (innerHeight - sinir - (alti - ustu) - 90) / 2);
+          scrollBy({ top: ustu - sinir - pay, behavior: azaltilmis ? 'instant' : 'smooth' });
+        }
+
+        // Kayma, "hareketi azalt" ayarında da çalışır: ziyaretçi kendisi başlatır ve 1 saniyede biter
+        const KAYMA = 1000;
+        document.getElementById('zarAt').addEventListener('click', async (e) => {
+          if (donuyor) return;
+          donuyor = true;
+          sonucuGoster();
+          zarBolum.classList.add('donuyor');
+          const hedef = baska(secilen);
+          // Aradan beş tabak geçer; yan yana aynı yemek gelmez
+          let onceki = Number(serit.lastElementChild.dataset.n);
+          for (let i = 0; i < 4; i++) {
+            onceki = baska(onceki, i === 3 ? hedef : onceki);
+            serit.append(tabak(onceki));
+          }
+          serit.append(tabak(hedef), tabak(baska(hedef)));
+          const hepsi = [...serit.children];
+          const ilk = hepsi[1];
+          const son = hepsi.at(-2);
+          const yol = son.offsetLeft - ilk.offsetLeft;
+          const kay = serit.animate(
+            [{ transform: 'none' }, { transform: `translateX(${-yol}px)` }],
+            {
+              duration: KAYMA,
+              easing: 'cubic-bezier(0.35, 0.2, 0.25, 1)',
+              fill: 'forwards',
+            },
+          );
+          ilk.classList.remove('orta');
+          ilk.animate([{ transform: 'none' }, { transform: 'scale(0.82)' }], 200);
+          son.animate([{ transform: 'scale(0.82)' }, { transform: 'none' }], {
+            delay: KAYMA * 0.65,
+            duration: KAYMA * 0.35,
+            easing: 'ease-out',
+            fill: 'forwards',
+          });
+          e.currentTarget
+            .querySelector('i')
+            .animate(
+              [
+                { transform: 'none' },
+                { transform: 'rotate(360deg) scale(0.8)', offset: 0.5 },
+                { transform: 'rotate(720deg)' },
+              ],
+              { duration: KAYMA, easing: 'ease-out' },
+            );
+          await kay.finished;
+          son.classList.add('orta');
+          hepsi.slice(0, -3).forEach((im) => im.remove());
+          kay.cancel();
+          secilen = hedef;
+          yaz();
+          zarBolum.classList.remove('donuyor');
+          donuyor = false;
+        });
+
+        /* 2. Beslenme tercihleri: sayılar uygulamanın 768 tarifinden (27.12.2026). Bit sırası düğme sırasıyla aynı.
+           UYUM: aynı tercihlere uyan tariflerin sayısı. Tarif eklenince site-sayilar.test.ts uyarır. */
+        const UYUM = {
+          56: 2,
+          82: 1,
+          90: 2,
+          120: 6,
+          126: 2,
+          127: 2,
+          176: 1,
+          184: 1,
+          216: 2,
+          218: 1,
+          232: 4,
+          238: 5,
+          239: 2,
+          248: 9,
+          254: 2,
+          255: 12,
+          313: 1,
+          323: 1,
+          338: 1,
+          339: 1,
+          367: 1,
+          370: 6,
+          371: 2,
+          382: 2,
+          383: 7,
+          400: 2,
+          409: 1,
+          432: 4,
+          433: 9,
+          440: 5,
+          441: 23,
+          448: 1,
+          450: 3,
+          451: 1,
+          464: 16,
+          465: 1,
+          466: 48,
+          467: 25,
+          472: 16,
+          473: 4,
+          474: 4,
+          475: 10,
+          481: 3,
+          482: 19,
+          483: 17,
+          488: 2,
+          489: 5,
+          490: 1,
+          494: 7,
+          495: 11,
+          496: 50,
+          497: 49,
+          498: 60,
+          499: 72,
+          504: 23,
+          505: 77,
+          510: 26,
+          511: 97,
+        };
+        const uyanSayi = document.getElementById('uyanSayi');
+        const uyanListe = document.getElementById('uyanListe');
+        const secenekler = [...document.querySelectorAll('#tercihler-sec button')];
+        function uyanlar() {
+          const secim = secenekler
+            .filter((b) => b.getAttribute('aria-pressed') === 'true')
+            .reduce((x, b) => x | Number(b.dataset.t), 0);
+          uyanSayi.textContent = Object.entries(UYUM).reduce(
+            (x, [m, n]) => ((m & secim) === secim ? x + n : x),
+            0,
+          );
+          uyanListe.replaceChildren(
+            ...ORNEK.filter((y) => (y[3] & secim) === secim)
+              .slice(0, 4)
+              .map(([ad, isim, dk]) => {
+                const li = document.createElement('li');
+                const im = new Image(160, 160);
+                im.src = gorsel(ad);
+                im.alt = '';
+                im.className = 'tabak';
+                const s = document.createElement('strong');
+                s.textContent = isim;
+                const z = document.createElement('span');
+                z.textContent = `${dk} dakika`;
+                li.append(im, s, z);
+                return li;
+              }),
+          );
+        }
+        secenekler.forEach((b) =>
+          b.addEventListener('click', () => {
+            b.setAttribute('aria-pressed', String(b.getAttribute('aria-pressed') !== 'true'));
+            uyanlar();
+          }),
+        );
+        secenekler[2].setAttribute('aria-pressed', 'true');
+        uyanlar();
+
+        /* 4. Yumuşak <details> akordeon animasyonu */
+        if (!azaltilmis && typeof Element.prototype.animate === 'function') {
+          document.querySelectorAll('.akordeon details').forEach((det) => {
+            const sum = det.querySelector('summary');
+            const ic = det.querySelector('.cevap');
+            let anim = null;
+            let kapaniyor = false;
+            let aciliyor = false;
+
+            sum.addEventListener('click', (e) => {
+              e.preventDefault();
+              if (kapaniyor || !det.open) {
+                det.open = true;
+                aciliyor = true;
+                kapaniyor = false;
+                if (anim) anim.cancel();
+                const hedef = ic.scrollHeight;
+                anim = ic.animate(
+                  [
+                    { height: '0px', opacity: 0 },
+                    { height: `${hedef}px`, opacity: 1 },
+                  ],
+                  { duration: 225, easing: 'cubic-bezier(0.22, 0.74, 0.22, 1)' },
+                );
+                anim.onfinish = () => {
+                  anim = null;
+                  aciliyor = false;
+                };
+              } else if (aciliyor || det.open) {
+                kapaniyor = true;
+                aciliyor = false;
+                if (anim) anim.cancel();
+                const baslangic = ic.offsetHeight;
+                anim = ic.animate(
+                  [
+                    { height: `${baslangic}px`, opacity: 1 },
+                    { height: '0px', opacity: 0 },
+                  ],
+                  { duration: 225, easing: 'cubic-bezier(0.22, 0.74, 0.22, 1)' },
+                );
+                anim.onfinish = () => {
+                  det.open = false;
+                  anim = null;
+                  kapaniyor = false;
+                };
+              }
+            });
+          });
+        }
+
+        /* 5. Kaydırma ile görünürlük (IntersectionObserver) */
+        const revealOgeleri = document.querySelectorAll('[data-reveal]');
+        if (!azaltilmis && 'IntersectionObserver' in window) {
+          const gozlem = new IntersectionObserver(
+            (entries, obs) => {
+              entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                  entry.target.classList.add('gorundu');
+                  obs.unobserve(entry.target);
+                }
+              });
+            },
+            { threshold: 0.14, rootMargin: '0px 0px -48px 0px' },
+          );
+          revealOgeleri.forEach((el) => gozlem.observe(el));
+        } else {
+          revealOgeleri.forEach((el) => el.classList.add('gorundu'));
+        }
+
+        /* 6. Üst çubuk cam geçişi, okuma ilerleme çubuğu, aktif menü & paralaks */
+        const ust = document.getElementById('ust');
+        const ilerleme = document.getElementById('ilerleme');
+        const heroTel = document.getElementById('heroTelefon');
+        const sahneTabaklar = document.querySelectorAll('#sahne .tabak-sarmal');
+        const kolaj = document.getElementById('kolaj');
+        const kolajTel = document.getElementById('kolajTelefon');
+        const ctaTabak = document.getElementById('ctaTabak');
+        const indirBolum = document.getElementById('indir');
+        const navLinkler = [...document.querySelectorAll('.ust nav a')];
+        const bolumler = navLinkler
+          .map((a) => document.querySelector(a.getAttribute('href')))
+          // Adımlar açılışın içinde açılır, kaydırılan bir bölüm değildir
+          .filter((b) => b && b.id !== 'nasil');
+
+        let ticking = false;
+        function guncelleKaydirma() {
+          ticking = false;
+          const y = window.scrollY;
+          ust.classList.toggle('kaydi', y > 24);
+
+          const maxY = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+          ilerleme.style.transform = `scaleX(${Math.min(1, Math.max(0, y / maxY))})`;
+
+          // Aktif menü bağlantısı
+          let aktifId = '';
+          for (const sec of bolumler) {
+            if (sec.getBoundingClientRect().top <= 160) aktifId = sec.id;
+          }
+          navLinkler.forEach((a) => {
+            a.classList.toggle('aktif', a.getAttribute('href') === `#${aktifId}`);
+          });
+
+          if (azaltilmis) return;
+
+          // Hero paralaks (yalnızca üst ekrandayken)
+          if (y < 960) {
+            heroTel.style.setProperty('--par-tel', `${(-y * 0.06).toFixed(1)}px`);
+            sahneTabaklar.forEach((el) => {
+              const d = parseFloat(el.dataset.depth || '0.4');
+              el.style.setProperty('--par-y', `${(y * d * 0.14).toFixed(1)}px`);
+              el.style.setProperty('--par-r', `${(y * d * 0.035).toFixed(2)}deg`);
+            });
+          }
+
+          // Kolaj telefon paralaks
+          if (kolaj && kolajTel) {
+            const r = kolaj.getBoundingClientRect();
+            if (r.top < window.innerHeight && r.bottom > 0) {
+              const oran = (r.top + r.height * 0.5 - window.innerHeight * 0.5) / window.innerHeight;
+              kolajTel.style.setProperty('--par-kolaj', `${(oran * 36).toFixed(1)}px`);
+            }
+          }
+
+          // İndir tabak yavaş dönüş
+          if (indirBolum && ctaTabak) {
+            const r = indirBolum.getBoundingClientRect();
+            if (r.top < window.innerHeight && r.bottom > 0) {
+              const oran = (window.innerHeight - r.top) / (window.innerHeight + r.height);
+              ctaTabak.style.setProperty('--cta-rot', `${((oran - 0.5) * 28).toFixed(2)}deg`);
+            }
+          }
+        }
+
+        window.addEventListener(
+          'scroll',
+          () => {
+            if (!ticking) {
+              ticking = true;
+              requestAnimationFrame(guncelleKaydirma);
+            }
+          },
+          { passive: true },
+        );
+        guncelleKaydirma();
+
+        /* 7. Masaüstünde hero tabaklarına hafif imleç paralaksı */
+        if (!azaltilmis && window.matchMedia('(pointer: fine)').matches) {
+          const acilis = document.getElementById('acilis');
+          let hx = 0,
+            hy = 0,
+            tx = 0,
+            ty = 0,
+            rafId = 0;
+
+          function yumusakTakip() {
+            hx += (tx - hx) * 0.08;
+            hy += (ty - hy) * 0.08;
+            sahneTabaklar.forEach((el) => {
+              const d = parseFloat(el.dataset.depth || '0.4');
+              el.style.setProperty('--mx', `${(hx * d * 26).toFixed(2)}px`);
+              el.style.setProperty('--my', `${(hy * d * 20).toFixed(2)}px`);
+            });
+            if (Math.abs(tx - hx) > 0.002 || Math.abs(ty - hy) > 0.002) {
+              rafId = requestAnimationFrame(yumusakTakip);
+            } else {
+              rafId = 0;
+            }
+          }
+
+          acilis.addEventListener(
+            'pointermove',
+            (e) => {
+              const r = acilis.getBoundingClientRect();
+              tx = (e.clientX - r.left) / r.width - 0.5;
+              ty = (e.clientY - r.top) / r.height - 0.5;
+              if (!rafId) rafId = requestAnimationFrame(yumusakTakip);
+            },
+            { passive: true },
+          );
+          acilis.addEventListener('pointerleave', () => {
+            tx = 0;
+            ty = 0;
+            if (!rafId) rafId = requestAnimationFrame(yumusakTakip);
+          });
+        }
+
+        /* 8. Telefonun içindeki canlı örnek (tanitim/site/ornek, npm run site-ornek). Sayfa açıldıktan sonra
+           yüklenir. Gelmezse ekran görüntüleri kalır, sayfa eksiksiz çalışır. */
+        const resim = heroTel.querySelector('img');
+        const deneBag = document.getElementById('dene');
+        const cerceve = document.createElement('iframe');
+        cerceve.title = 'Kukit örnek haftalık menü';
+        cerceve.className = 'ornek';
+        let canli = false;
+        const ic = () => {
+          try {
+            return cerceve.contentDocument;
+          } catch {
+            return null;
+          }
+        };
+        new ResizeObserver(() => {
+          if (!heroTel.clientWidth) return;
+          const oran = heroTel.clientWidth / 390;
+          cerceve.style.transform = `scale(${oran})`;
+          cerceve.style.height = `${Math.ceil(heroTel.clientHeight / oran)}px`;
+        }).observe(heroTel);
+        function ornekYok() {
+          cerceve.remove();
+          deneBag.href = '#indir';
+          deneBag.querySelector('span').textContent = 'Uygulamayı indir';
+        }
+        cerceve.addEventListener('load', () => {
+          let deneme = 0;
+          const bekle = setInterval(() => {
+            if (ic()?.querySelector('#v.dayv .wk')) {
+              clearInterval(bekle);
+              canli = true;
+              ic().addEventListener('click', icTiklama);
+              ic().addEventListener('keydown', icTus);
+              if (aktif >= 0) goster(aktif);
+              setTimeout(() => heroTel.classList.add('hazir'), azaltilmis ? 0 : 520);
+            } else if (++deneme > 80) {
+              clearInterval(bekle);
+              ornekYok();
+            }
+          }, 100);
+        });
+        function ornegiYukle() {
+          cerceve.src = 'ornek/index.html';
+          heroTel.append(cerceve);
+        }
+        const bostayken = () =>
+          'requestIdleCallback' in window
+            ? requestIdleCallback(ornegiYukle, { timeout: 2500 })
+            : setTimeout(ornegiYukle, 400);
+        if (document.readyState === 'complete') bostayken();
+        else addEventListener('load', bostayken, { once: true });
+
+        deneBag.addEventListener('click', (e) => {
+          if (deneBag.hash !== '#heroTelefon') return;
+          e.preventDefault();
+          heroTel.scrollIntoView({ block: 'center', behavior: azaltilmis ? 'instant' : 'smooth' });
+          cerceve.focus({ preventScroll: true });
+          if (!azaltilmis)
+            heroTel.animate([{ scale: 1 }, { scale: 1.025 }, { scale: 1 }], { duration: 480 });
+        });
+
+        /* 9. Nasıl çalışır: üç adım aynı telefonda. Canlı örnek yoksa adımın ekran görüntüsü gösterilir. */
+        const giris = document.getElementById('acilis');
+        const tur = document.getElementById('nasil');
+        const ipucu = tur.querySelector('.tur-ipu');
+        const turDugme = [...tur.querySelectorAll('.tur-sec button')];
+        const nasilBag = [...document.querySelectorAll('a[href="#nasil"]')];
+        const ADIM = [
+          ['pan', 'depo'],
+          ['plan', 'hafta'],
+          ['shop', 'liste'],
+        ];
+        const ilkResim = resim.getAttribute('src');
+        let aktif = -1;
+        let donus = null;
+        let istek = 0;
+        const turAcik = () => giris.classList.contains('tur-acik');
+        function isaretle(i) {
+          if (i === aktif) return;
+          aktif = i;
+          turDugme.forEach((b, j) => b.setAttribute('aria-pressed', String(i === j)));
+          ipucu.textContent = turDugme[i]
+            ? turDugme[i].querySelector('small').textContent
+            : 'Bir adım seçerek örnek menüyü dene.';
+        }
+        function goster(i) {
+          isaretle(i);
+          const [sekme, ekran] = ADIM[i];
+          resim.src = `gorsel/ekran-${ekran}.webp`;
+          if (!canli) return;
+          const sira = ++istek;
+          const d = ic();
+          const b = d.querySelector(`#tabs [data-t="${sekme}"]`);
+          if (!b.matches('.on') || d.querySelector('#v')?.dataset.ad !== sekme) b.click();
+          requestAnimationFrame(() => {
+            if (sira !== istek) return;
+            if (sekme === 'plan')
+              d.querySelector('#v .vt[data-v="gun"] button:last-child')?.click();
+            cerceve.contentWindow.scrollTo({ top: 0, behavior: 'instant' });
+          });
+        }
+        function turAc(bag) {
+          donus = bag;
+          giris.classList.add('tur-acik');
+          nasilBag.forEach((a) => a.setAttribute('aria-expanded', 'true'));
+          goster(0);
+          turDugme[0].focus({ preventScroll: true });
+          scrollTo({ top: 0, behavior: azaltilmis ? 'instant' : 'smooth' });
+        }
+        function turKapat() {
+          giris.classList.remove('tur-acik');
+          nasilBag.forEach((a) => a.setAttribute('aria-expanded', 'false'));
+          isaretle(-1);
+          resim.src = ilkResim;
+          const d = canli && ic();
+          const rutin = d && d.querySelector('#tabs [data-t="plan"]');
+          if (rutin) {
+            if (!rutin.matches('.on')) rutin.click();
+            requestAnimationFrame(() =>
+              d.querySelector('#v .vt[data-v="hafta"] button:first-of-type')?.click(),
+            );
+          }
+          donus?.focus({ preventScroll: true });
+        }
+        // Ziyaretçi örneğin kendi sekmesine dokunursa soldaki adım da değişir
+        function icTiklama(e) {
+          const b = turAcik() && e.target.closest('#tabs button');
+          if (b) isaretle(ADIM.findIndex((a) => a[0] === b.dataset.t));
+        }
+        function icTus(e) {
+          if (e.key === 'Escape' && turAcik() && !ic().querySelector('[role=dialog]')) turKapat();
+        }
+        turDugme.forEach((b, i) => b.addEventListener('click', () => goster(i)));
+        tur.querySelector('.tur-geri').addEventListener('click', turKapat);
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape' && turAcik()) turKapat();
+        });
+        nasilBag.forEach((a) =>
+          a.addEventListener('click', (e) => {
+            e.preventDefault();
+            turAc(a);
+          }),
+        );
+        if (location.hash === '#nasil') turAc(nasilBag[0]);
+
+        /* 10. Üst menüde kayan vurgu */
+        const nav = document.querySelector('.ust nav');
+        const iz = document.createElement('i');
+        iz.className = 'iz';
+        iz.setAttribute('aria-hidden', 'true');
+        nav.prepend(iz);
+        function izle() {
+          const a =
+            nav.querySelector('a:focus-visible') ||
+            nav.querySelector('a:hover') ||
+            nav.querySelector('a.aktif');
+          iz.style.opacity = a ? '1' : '0';
+          if (!a) return;
+          iz.style.width = `${a.offsetWidth}px`;
+          iz.style.height = `${a.offsetHeight}px`;
+          iz.style.transform = `translate(${a.offsetLeft}px, ${a.offsetTop}px)`;
+        }
+        new ResizeObserver(izle).observe(nav);
+        navLinkler.forEach((a) =>
+          new MutationObserver(izle).observe(a, { attributeFilter: ['class'] }),
+        );
+        ['pointerover', 'pointerleave', 'focusin', 'focusout'].forEach((ev) =>
+          nav.addEventListener(ev, () => requestAnimationFrame(izle)),
+        );
+
+        /* 11. Sayı ve zar sonucu değişince kısa bir belirme */
+        if (!azaltilmis)
+          [
+            [uyanSayi, uyanSayi],
+            [zarIsim, zarIsim.parentElement],
+          ].forEach(([izlenen, hareketli]) =>
+            new MutationObserver(() =>
+              hareketli.animate(
+                [
+                  { opacity: 0.45, translate: '0 4px' },
+                  { opacity: 1, translate: '0 0' },
+                ],
+                { duration: 215, easing: 'cubic-bezier(0.22, 0.74, 0.22, 1)' },
+              ),
+            ).observe(izlenen, { childList: true }),
+          );
+      })();
+    </script>
+  <div style="position:fixed;left:0;top:50%;z-index:99;padding:8px 3px;border-radius:0 8px 8px 0;background:#111;color:#fff;font:600 11px/1 system-ui;writing-mode:vertical-rl;opacity:.85;pointer-events:none">Test sürümü</div>
+  </body>
+</html>
