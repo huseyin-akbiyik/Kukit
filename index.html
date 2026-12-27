@@ -26,7 +26,8 @@
     <link rel="apple-touch-icon" href="./apple-touch-icon-180x180.png" />
     <!-- Açılış ekranı: sayfa yüklenirken hemen görünsün diye stili burada (main.tsx kısa süre sonra kaldırır) -->
     <style>#splash{z-index:100;color:#fff;background:#1a7f45;flex-direction:column;justify-content:center;align-items:center;gap:18px;transition:opacity .28s;display:flex;position:fixed;inset:0}#splash svg{width:min(220px,62vw);height:auto}#splash.out{opacity:0;pointer-events:none}@media (prefers-reduced-motion:reduce){#splash{transition:none}}</style>
-    <script type="module" crossorigin src="./assets/index-CcVSVkxk.js"></script>
+    <script type="module" crossorigin src="./assets/index-Dle_qpT-.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/paylasim-ortak-BwWloHF1.js">
     <link rel="stylesheet" crossorigin href="./assets/index-PKjg5THp.css">
   <link rel="manifest" href="./manifest.webmanifest"></head>
   <body>
@@ -6677,11 +6678,17 @@ function mSearch(n){const k=S.mkt,u=mktUrl(k),m=(MKT.find(x=>x[0]==k)||[])[1];if
 // Taze ürünlerin ek alışveriş günü (D139): Yarın, gün adı ya da bir hafta sonrası için gelecek gün adı
 const alisGunu=sonra=>{if(sonra==1)return'Yarın';const d=new Date();d.setDate(d.getDate()+sonra);const ad=DAYS[(d.getDay()+6)%7];return sonra>=7?'Gelecek '+ad:ad};
 // Paylaş / kopyala: reyonlara göre gruplu, paketli, işaretlenebilir liste (WhatsApp, notlar); sonra taze alınacaklar en altta, günüyle
-function listText(){const N=need(),E=N.filter(x=>x.miss>0),T=N.filter(x=>x.sonra);if(!E.length)return'';let t=`${S.next?"Hafta sonu alışverişi":"Market listesi"} · ${dateTxt(stale()?0:TODAY())} – ${S.next?wkDate(S.next.wk,6):dateTxt(6)}`;
- groups(E).forEach(([em,nm,it])=>{t+=`\n\n${em} ${nm}\n`+it.map(x=>`☐ ${x.n} — ${packTxt(x).main}`).join('\n')});
- if(T.length)t+=`\n\n${alisGunu(T[0].sonra)} taze al\n`+T.map(x=>`☐ ${x.n} — ${packTxt({...x,miss:x.ertelenen,pk:x.sonraPk}).main}`).join('\n');
- return t}
-function shareL(){const t=listText();if(!t)return;if(navigator.share){navigator.share({title:'Market listesi',text:t}).catch(e=>{if(!e||e.name!='AbortError')copyL()});return}copyL()}
+// Tek kaynak: düz metin, kopya ve şifreli link (D156) aynı satırları kullanır
+function listeVeri(){const N=need(),E=N.filter(x=>x.miss>0),T=N.filter(x=>x.sonra);if(!E.length)return null;
+ const g=groups(E).map(([em,nm,it])=>({em,nm,it:it.map(x=>[x.n,packTxt(x).main])}));
+ if(T.length)g.push({em:'',nm:`${alisGunu(T[0].sonra)} taze al`,it:T.map(x=>[x.n,packTxt({...x,miss:x.ertelenen,pk:x.sonraPk}).main])});
+ return{tarih:`${dateTxt(stale()?0:TODAY())} – ${S.next?wkDate(S.next.wk,6):dateTxt(6)}`,g}}
+function listText(){const V=listeVeri();if(!V)return'';return`${S.next?"Hafta sonu alışverişi":"Market listesi"} · ${V.tarih}`+V.g.map(({em,nm,it})=>`\n\n${em?em+' ':''}${nm}\n`+it.map(([n,m])=>`☐ ${n} — ${m}`).join('\n')).join('')}
+// Gönderilen metnin sonunda uygulamanın adı ve adresi (main.tsx, brand.json'dan)
+const listeMetni=()=>{const t=listText();return t&&window.listeImza?t+'\n\n'+window.listeImza:t};
+// Sunucu ayarlıysa önce not ve link paneli (src/panels/ListePaylas.tsx), değilse düz metin
+function shareL(){if(!listText())return;if(window.listeLinki){sheet('paylas');return}metinPaylas()}
+function metinPaylas(){const t=listeMetni();if(!t)return;if(navigator.share){navigator.share({title:'Market listesi',text:t}).catch(e=>{if(!e||e.name!='AbortError')copyL()});return}copyL()}
 // Listede yazan miktar: paketli üründe paketlerin tamamı, tartılan ve sayılan üründe satırdaki sayı
 function alinanMiktar(x){const P=PACK[canon(x.n)];return r1(P&&P[1]==x.u?packTxt(x).k*P[0]:x.miss)}
 // Aldım (D118): listede yazan miktar depoya eklenir. Dönen kayıt, işaret kaldırılınca aynı alımı geri almak içindir.
@@ -6753,7 +6760,7 @@ function aldiGeri(n,x,y){const a=ALDI.find(a=>a.n==n);if(!a||ciftDokunus(x,y,60)
 function unbuy(){if(!LB)return;LB.forEach(([,,k])=>{alimGeri(k);ALINAN=Math.max(0,ALINAN-1);ALDI.forEach(a=>{a.al=a.al.filter(z=>z!==k)})});ALDI=ALDI.filter(a=>a.al.length);LB=null;up()}
 // Liste ekranı React'te: src/screens/ShopScreen.tsx
 function setPr(n,k,v){(S.prices[n]=S.prices[n]||{})[k]=+v||0;up()}
-function copyL(){const t=listText();if(!t)return;if(copyNow(t))alert('Liste kopyalandı; WhatsApp’a ya da notlarına yapıştırabilirsin.');else showText(t)}
+function copyL(){const t=listeMetni();if(!t)return;if(copyNow(t))alert('Liste kopyalandı; WhatsApp’a ya da notlarına yapıştırabilirsin.');else showText(t)}
 // ---- Uygulama içi bildirim ve onay pencereleri (tarayıcının alert/confirm/prompt pencereleri yerine) ----
 // a: isteğe bağlı düğme {l, f} (ör. "Listeyi aç"); düğmeli bildirim kısa kalır
 function alert(m,a){if(KAYIT.hata && /kaydedildi|güncellendi|yüklendi|menün hazır|listen hazır|menüsü hazır|eklendi/i.test(m))m=KAYIT.hata;let t=document.getElementById('toast');if(!t){t=document.createElement('div');t.id='toast';t.className='toast';t.setAttribute('role','status');document.body.appendChild(t)}
