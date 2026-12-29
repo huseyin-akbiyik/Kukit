@@ -26,7 +26,7 @@
     <link rel="apple-touch-icon" href="./apple-touch-icon-180x180.png" />
     <!-- Açılış ekranı: sayfa yüklenirken hemen görünsün diye stili burada (main.tsx kısa süre sonra kaldırır) -->
     <style>#splash{z-index:100;color:#fff;background:#1a7f45;flex-direction:column;justify-content:center;align-items:center;gap:18px;transition:opacity .28s;display:flex;position:fixed;inset:0}#splash svg{width:min(220px,62vw);height:auto}#splash.out{opacity:0;pointer-events:none}@media (prefers-reduced-motion:reduce){#splash{transition:none}}</style>
-    <script type="module" crossorigin src="./assets/index-Qc-wCA7a.js"></script>
+    <script type="module" crossorigin src="./assets/index-CI04XeBU.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/paylasim-ortak-BwWloHF1.js">
     <link rel="stylesheet" crossorigin href="./assets/index-D588XGEh.css">
   <link rel="manifest" href="./manifest.webmanifest"></head>
@@ -112,6 +112,8 @@ var Alan = (() => {
     malzemeSozcugu: () => malzemeSozcugu,
     menuyuEtkiler: () => menuyuEtkiler,
     metindekiMalzemeler: () => metindekiMalzemeler,
+    mevsimDisi: () => mevsimDisi,
+    mevsimUrunleri: () => mevsimUrunleri,
     miktarMetni: () => miktarMetni,
     onayli: () => onayli,
     partiDus: () => partiDus,
@@ -1225,6 +1227,65 @@ var Alan = (() => {
     }
     return L.map((e) => e === eski ? son : e);
   }
+
+  // src/domain/mevsim.ts
+  var MEVSIMLIK = {
+    Karpuz: [6, 9],
+    Kavun: [6, 10],
+    Çilek: [3, 7],
+    Kiraz: [5, 7],
+    Vişne: [6, 8],
+    Kayısı: [6, 8],
+    Şeftali: [6, 9],
+    Nektarin: [6, 9],
+    Erik: [5, 9],
+    İncir: [8, 10],
+    Üzüm: [7, 11],
+    Dut: [4, 8],
+    "Yaban mersini": [5, 9],
+    Nar: [9, 2],
+    Ayva: [10, 3],
+    "Trabzon hurması": [10, 1],
+    Portakal: [11, 5],
+    Mandalina: [10, 3],
+    Greyfurt: [10, 4],
+    Kivi: [10, 5],
+    Armut: [8, 4],
+    "Taze fasulye": [5, 10],
+    "Taze barbunya": [6, 10],
+    "Taze bakla": [3, 6],
+    Bamya: [6, 10],
+    Enginar: [3, 6],
+    Kuşkonmaz: [3, 6],
+    Semizotu: [4, 10],
+    Pırasa: [10, 4],
+    Kereviz: [10, 4],
+    Balkabağı: [9, 3],
+    Ispanak: [9, 5],
+    Brokoli: [9, 5],
+    Karnabahar: [9, 5],
+    "Kara lahana": [9, 5],
+    "Brüksel lahanası": [10, 3],
+    Turp: [10, 5],
+    Hamsi: [10, 3],
+    Palamut: [9, 1],
+    Sardalya: [6, 11]
+  };
+  var YUMUSAK = {
+    Patlıcan: [5, 11],
+    Kabak: [5, 11],
+    "Dolmalık biber": [5, 11],
+    "Beyaz lahana": [9, 5],
+    "Mor lahana": [9, 5],
+    "Kırmızı pancar": [9, 5]
+  };
+  var icinde = ([bas, son], ay) => bas <= son ? ay >= bas && ay <= son : ay >= bas || ay <= son;
+  function mevsimDisi(ad, ay) {
+    const kesin = MEVSIMLIK[ad], sera = YUMUSAK[ad];
+    if (kesin) return icinde(kesin, ay) ? 0 : 2;
+    return sera && !icinde(sera, ay) ? 1 : 0;
+  }
+  var mevsimUrunleri = () => [...Object.keys(MEVSIMLIK), ...Object.keys(YUMUSAK)];
   return __toCommonJS(index_exports);
 })();
 // ---- Tema ve renk yönetimi (Theme provider) ----
@@ -3534,7 +3595,8 @@ const memoYeni = () => ({
   protein: /* @__PURE__ */ new WeakMap(),
   tahil: /* @__PURE__ */ new WeakMap(),
   ad: /* @__PURE__ */ new Map(),
-  maliyet: /* @__PURE__ */ new WeakMap()
+  maliyet: /* @__PURE__ */ new WeakMap(),
+  mevsim: /* @__PURE__ */ new WeakMap()
 });
 const memoRun = (fn) => {
   if (MEMD++ == 0) MEMO = memoYeni();
@@ -4993,6 +5055,7 @@ function cesitlilikPuani(s, r, di, si, plan) {
   const nm = baseN(r.n), mp = mainP(r), mf = si > 0 ? mp.map(pFam) : [];
   if (corbaMi(r) && gundeCorba(di, si, plan)) s -= CORBA_CEZA;
   s -= gecmisCezasi(r);
+  s += mevsimPuani(r, di);
   for (let d = 0; d < 7; d++)
     for (let t = 0; t < 3; t++) {
       const o = rOf(plan[d + "-" + t]);
@@ -5302,6 +5365,44 @@ function kaldiYedi(k) {
     vib();
   }
   up();
+}
+const MEVSIM_CEZA = 5e3, SERA_CEZA = 2.5, MEVSIM_ODUL = 0.8;
+let AYLAR = null;
+function gunAyi(di) {
+  const wk = S.wk || weekKey();
+  if (AYLAR?.wk !== wk)
+    AYLAR = { wk, ay: [0, 1, 2, 3, 4, 5, 6].map((d) => +planTarih(d, wk).slice(5, 7)) };
+  return AYLAR.ay[di];
+}
+let MEVSIM_AD = null;
+const mevsimAdi = (n) => {
+  MEVSIM_AD ||= new Map(Alan.mevsimUrunleri().map((x) => [norm(x), x]));
+  return MEVSIM_AD.get(norm(canon(n))) || "";
+};
+function mevsimMalzemesi(r) {
+  const eski = MEMO?.mevsim.get(r);
+  if (eski) return eski;
+  const L = r.i.map((x) => [mevsimAdi(x.n), x]).filter(([ad]) => ad);
+  MEMO?.mevsim.set(r, L);
+  return L;
+}
+function tarifMevsimi(r, di, evdeki = true) {
+  const ay = gunAyi(di);
+  let en = 0;
+  for (const [ad, x] of mevsimMalzemesi(r)) {
+    const m = Alan.mevsimDisi(ad, ay);
+    if (m > en && !(evdeki && has(x))) en = m;
+  }
+  return en;
+}
+function mevsimPuani(r, di) {
+  const m = tarifMevsimi(r, di);
+  if (m) return m == 2 ? -MEVSIM_CEZA : -SERA_CEZA;
+  return mevsimMalzemesi(r).length && !tarifMevsimi(r, di, false) ? MEVSIM_ODUL : 0;
+}
+function mevsimlikler(L, di, enAz, evdeki = true) {
+  const M = L.filter((r) => tarifMevsimi(r, di, evdeki) < 2);
+  return M.length >= enAz ? M : L;
 }
 // ---- Tarif siteleri (8ac, sahibinin isteği) ----
 // Türk yemekleri: Nefis Yemek Tarifleri'ndeki sayfa (02.12.2026'da tek tek kontrol edildi). Metin: birebir aynı yemek; [adres, sitedeki ad]: yakın tarif.
@@ -6127,7 +6228,7 @@ function diceRoll(k,shop){const[di,si]=k.split('-').map(Number);
  if(!active(di,si)||S.done[k]||!planCur())return null;
  const week=new Set(Object.values(S.plan).map(v=>{const r=rOf(v);return r?norm(r.n):''}));if(S.lastSun)week.add(norm(S.lastSun));
  const F=memoRun(()=>{const plan={...S.plan};delete plan[k];const F=[];pool().forEach(r=>{if(isTatli(r)||week.has(norm(r.n))||si>0&&SIDE.has(norm(r.n))||fbOf(r.n)==-1)return;
-  if(slotOk(r,di,si))F.push([score(r,di,si,plan),r])});F.sort((a,b)=>b[0]-a[0]);return F.map(x=>x[1])});
+  if(slotOk(r,di,si))F.push([score(r,di,si,plan),r])});F.sort((a,b)=>b[0]-a[0]);return mevsimlikler(F.map(x=>x[1]),di,1)});
  const buy=r=>missOf(k,r,sideAuto(r,di,si,SIDEP())).length;
  // Evdekilerle (rapor 5.7, D72): yalnız bütün malzemesi yeterli olanlar. Eksikli yemek evde hazırmış gibi sunulmaz,
  // kısıt sessizce gevşetilmez (eskiden 1-2 eksikli olanlar da geliyordu); bulunamazsa panel nedenini söyler.
@@ -6817,8 +6918,10 @@ const snkH=w=>[...String(w||'')].reduce((a,c)=>(a*31+c.charCodeAt(0))%9973,7);
 const hasDay=d=>[0,1,2].some(s=>S.plan[d+'-'+s]!=null);
 // Proteinli ara öğün öne alınır (en az 3 seçenek kalırsa): kas/spor hedefinde ≥ 12 g (süzme yoğurt, yumurta, lor), kilo vermede ≥ 7 g (+ peynir, kefir, leblebi)
 // d verilirse o günün yerine göre (8aq): dışarıdaki gün yalnızca taşınabilir, evdeki gün önce evde hazırlananlar (en az 5 kalırsa)
-function snackList(d){const w=d==null?'':awaySnk(d)?'t':'e';if(MEMO){const c='sl'+w;if(!MEMO[c]||MEMO[c].wk!==S.wk)MEMO[c]={wk:S.wk,L:snackList0(w)};return MEMO[c].L}return snackList0(w)}
-function snackList0(w){let L=SNACKS.filter(r=>!why(r));
+function snackList(d){const w=d==null?'':awaySnk(d)?'t':'e';if(MEMO){const c='sl'+w+(d==null?'':gunAyi(d));if(!MEMO[c]||MEMO[c].wk!==S.wk)MEMO[c]={wk:S.wk,L:snackList0(w,d)};return MEMO[c].L}return snackList0(w,d)}
+function snackList0(w,d){let L=SNACKS.filter(r=>!why(r));
+ // Mevsimi dışındaki meyve önerilmez (D170); evdekine bakılmaz, depo değişince günün ara öğünü kaymasın
+ if(d!=null)L=mevsimlikler(L,d,3,false);
  if(w){const P=L.filter(r=>SNKT.has(r.n)==(w=='t'));if(P.length>=(w=='t'?3:5))L=P}
  // Önce en yüksek eşik; yetmezse (ör. iş yerinde taşınabilir proteinli az) bir alt eşik
  out:for(const[g,M]of[[['kas','spor'],[12,8]],[['ver'],[7]]])if(g.some(hasG))for(const mn of M){const H=L.filter(r=>info(r).p>=mn);if(H.length>=3){L=H;break out}}
