@@ -12,6 +12,7 @@ const yaz = async (k, v) => (await caches.open(ONB)).put(K + k, new Response(JSO
 async function gonder() {
   const L = (await oku('takvim')) || [],
     G = new Set((await oku('gosterilen')) || []),
+    sorulan = new Set((await oku('sorulan')) || []),
     simdi = Date.now();
   const acik = (await clients.matchAll({ type: 'window' })).some(
     (c) => c.visibilityState == 'visible',
@@ -24,7 +25,7 @@ async function gonder() {
     // Zamanı gelmiş, 6 saatten eski olmayan, daha önce gösterilmemiş
     if (x.z > simdi || x.z < simdi - 6 * 36e5 || G.has(x.id)) continue;
     G.add(x.id);
-    if (!acik)
+    if (!acik) {
       await self.registration.showNotification(x.b, {
         body: x.m,
         // Her öğün ayrı durur: kahvaltı cevapsızken akşam da gelir (D150)
@@ -44,8 +45,12 @@ async function gonder() {
           : [],
         data: { h: x.h, k: x.k, id: x.id, kat: x.kat, wk: x.wk, g: x.g, n: x.n, kayit: x.kayit },
       });
+      // Yalnız gerçekten sorulan öğün cevapsız kalınca yenmiş sayılır (D171)
+      if (x.kayit) sorulan.add(x.id + '|' + x.n);
+    }
   }
   await yaz('gosterilen', [...G].slice(-100));
+  await yaz('sorulan', [...sorulan].slice(-100));
 }
 
 self.addEventListener('periodicsync', (e) => {
