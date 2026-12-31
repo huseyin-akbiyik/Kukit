@@ -26,7 +26,7 @@
     <link rel="apple-touch-icon" href="./apple-touch-icon-180x180.png" />
     <!-- Açılış ekranı: sayfa yüklenirken hemen görünsün diye stili burada (main.tsx kısa süre sonra kaldırır) -->
     <style>#splash{z-index:100;color:#fff;background:#1a7f45;flex-direction:column;justify-content:center;align-items:center;gap:18px;transition:opacity .28s;display:flex;position:fixed;inset:0}#splash svg{width:min(220px,62vw);height:auto}#splash.out{opacity:0;pointer-events:none}@media (prefers-reduced-motion:reduce){#splash{transition:none}}</style>
-    <script type="module" crossorigin src="./assets/index-Df1wifbH.js"></script>
+    <script type="module" crossorigin src="./assets/index-wivWU-Vj.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/paylasim-ortak-BwWloHF1.js">
     <link rel="stylesheet" crossorigin href="./assets/index-Cj5lbwbT.css">
   <link rel="manifest" href="./manifest.webmanifest"></head>
@@ -4935,6 +4935,7 @@ const popOf = (n) => POPN[norm(n)] || 3;
 function slotOk(r, di, si) {
   const n = norm(r.n);
   if (corbaMi(r)) return false;
+  if (si > 0 && doyurmaz(r, si)) return false;
   if (!yogunUygun(r, di, si) || !oncedenYetisir(r, di, si)) return false;
   if (si === 0 && KAH_KISITLI.has(n) && !kahvaltiAz(di)) return false;
   return Alan.adayUygun(r, {
@@ -5041,7 +5042,7 @@ function score(r, di, si, plan) {
   });
   s += damakPuani(r);
   s = Alan.yagPuani(s, I, spor, SATW, FATW);
-  return cesitlilikPuani(s, r, di, si, plan);
+  return cesitlilikPuani(s, r, di, si, plan, true);
 }
 const PREM = ["Antrikot", "Kuzu pirzola", "Kuzu eti"];
 const WORLD = new Set(
@@ -5097,6 +5098,29 @@ function menuAdaylari(liste, di, si, izin) {
 }
 const CORBA_CEZA = 5e3;
 const corbaMi = (r) => !!r && SOUP.test(r.n);
+const PILAV = /pilav|kuskus|risotto|şehriye|pirinç/i;
+const PILAV_PROTEIN = 15;
+function yalnizPilav(r) {
+  if (!r || !PILAV.test(r.n)) return false;
+  const I = info(r);
+  return !I.unk.length && I.p < PILAV_PROTEIN;
+}
+const MAKARNA = /makarna|spagetti|erişte/i;
+const MAKARNA_SOSU = new Set(
+  ["Domates", "Maydanoz", "Dereotu", "Ka\u015Far peyniri", "Parmesan"].map((s) => norm(s))
+);
+function sadeMakarna(r) {
+  if (!r || !r.i.some((x) => MAKARNA.test(x.n)) || /pesto|krema/i.test(r.n)) return false;
+  return r.i.every((x) => {
+    const n = norm(x.n);
+    return MAKARNA.test(x.n) || TEMEL_TATLAR.has(n) || MAKARNA_SOSU.has(n);
+  });
+}
+const SALATA = /salata|kısır|humus|piyaz|ezme|^fava$/i;
+function salataMeze(r) {
+  return !!r && SALATA.test(r.n) && !r.i.some((x) => isMF(x.n));
+}
+const doyurmaz = (r, si) => corbaMi(r) || yalnizPilav(r) || sadeMakarna(r) || si === 2 && salataMeze(r);
 function gundeCorba(di, si, plan) {
   const yenen = (d, s) => {
     if (kaldiOf(d, s)) return kalanOf(d, s);
@@ -5128,21 +5152,66 @@ function gecmisCezasi(r) {
   const c = T.get(baseN(r.n)) || 0;
   return c && fbOf(r.n) === 1 ? c / 2 : c;
 }
+const KOMSU_EN_COK = 2;
+const KOMSU_CEZA = 8;
+function komsuDolu(r, di, si, plan) {
+  if (gecmisCezasi(r) < GECMIS_CEZA) return false;
+  let n = 0;
+  for (const k in plan) {
+    const o = k === di + "-" + si ? null : rOf(plan[k]);
+    if (o && gecmisCezasi(o) >= GECMIS_CEZA) n++;
+  }
+  return n >= KOMSU_EN_COK;
+}
+const TEKRAR_EN_COK = 3;
+const TEKRAR_BOS_CEZA = 12;
+const TEKRAR_PAKET = 0.35;
+function tekrarCezasi(r, di, si, plan, n) {
+  if (!n) return 0;
+  return n < TEKRAR_EN_COK && (tekrarBitirir(r, di, si, plan) || tekrarEvde(r, di, si, plan)) ? 0 : TEKRAR_BOS_CEZA;
+}
+function tekrarBitirir(r, di, si, plan) {
+  const T = paketTaban(plan);
+  return paketFarki(T, T.bugun + di, ogunKullanimi(di + "-" + si, r, [])) <= -TEKRAR_PAKET;
+}
+function tekrarEvde(r, di, si, plan) {
+  const k = di + "-" + si, off = (INX ? 7 : 0) + di - TODAY();
+  const ana = r.i.filter((x) => !TEMEL_TATLAR.has(norm(x.n)) && !find(x.n)?.a);
+  if (!ana.length || off < 0) return false;
+  const gerek = (o, a, c) => o.i.reduce(
+    (t, x) => canon(x.n) === c ? t + x.q * Alan.porsiyonCarpani(o, slotKisi(a), isTatli(o)) : t,
+    0
+  );
+  return ana.every((x) => {
+    const c = canon(x.n);
+    let q = gerek(r, k, c);
+    for (const a in plan) {
+      const o = a === k || S.done[a] || pastSlot(+a[0], +a[2]) ? null : rOf(plan[a]);
+      if (o) q += gerek(o, a, c);
+    }
+    return Alan.yeterliMi(kullanilabilir(find(x.n), off), q);
+  });
+}
 var TEKRAR_CEZA = 4;
-function cesitlilikPuani(s, r, di, si, plan) {
+function cesitlilikPuani(s, r, di, si, plan, secim = false) {
   const nm = baseN(r.n), mp = mainP(r), mf = si > 0 ? mp.map(pFam) : [];
   if (corbaMi(r) && gundeCorba(di, si, plan)) s -= CORBA_CEZA;
   s -= gecmisCezasi(r);
+  if (komsuDolu(r, di, si, plan)) s -= KOMSU_CEZA;
+  let ayni = 0;
   s += mevsimPuani(r, di);
   for (let d = 0; d < 7; d++)
     for (let t = 0; t < 3; t++) {
       const o = rOf(plan[d + "-" + t]);
       if (!o) continue;
-      if (baseN(o.n) == nm) s -= Math.abs(d - di) <= 2 ? 6 : TEKRAR_CEZA;
-      else if (d == di && mainP(o).some((x) => mp.includes(x))) s -= 2.5;
+      if (baseN(o.n) == nm) {
+        s -= Math.abs(d - di) <= 2 ? 6 : TEKRAR_CEZA;
+        if (d != di || t != si) ayni++;
+      } else if (d == di && mainP(o).some((x) => mp.includes(x))) s -= 2.5;
       else if (d != di && t > 0 && mf.length && mainP(o).some((x) => mf.includes(pFam(x))))
         s -= Math.abs(d - di) == 1 ? 1.5 : 0.6;
     }
+  if (secim) s -= tekrarCezasi(r, di, si, plan, ayni);
   if (mf.includes("k\u0131rm\u0131z\u0131 et") && redDays(plan, di) >= 3) s -= 8;
   if (mf.includes("kanatl\u0131")) {
     const fd = famDays(plan, di, "kanatl\u0131");
@@ -6452,7 +6521,7 @@ function swapPickN(k){RES0=needRaw({});try{withNext(()=>swapPick(k,1))}finally{R
 const hardWhy=r=>rxWhy(r);
 function pickNote(r,di,si){if(fbOf(r.n)==-1)return'Bir daha önerme demiştin';const y=hardWhy(r)||why(r);if(y)return y;const md=slotMode(di,si);
  if(!['ev','hizli','aksam'].includes(md))return'Bu öğün evde pişmiyor';if(!(r.m||'oa').includes(MK[si]))return si==0?'Kahvaltılık değil':r.m=='k'?'Kahvaltılık':si==1?'Öğleye önerilmez':'Akşama önerilmez';
- if(corbaMi(r))return'Tek başına doyurmaz';
+ if(corbaMi(r)||si>0&&doyurmaz(r,si))return'Tek başına doyurmaz';
  if(!fitsS(r,di,si))return`${r.t} dk, süren ${slotLim(di,si)} dk`;if(md=='aksam'&&!PREP.has(norm(r.n)))return'Akşamdan hazırlanmaz';if(!oncedenYetisir(r,di,si))return`Hazırlığı yetişmez (${oncedenTxt(r)})`;return'Menüye kendiliğinden girmez'}
 // Planlanmamış öğünü bu hafta için ekle: öğün evde sayılır, seçici açılır; seçmeden kapatılırsa geri alınır
 let EKLE=null;
@@ -6614,7 +6683,7 @@ function kurtarOneri(tur){return kurtarSlotlar().map(k=>{const[d,s]=k.split('-')
  // Önce bu öğüne kendiliğinden konabilenler; yoksa (akşamda 15 dk'lık ana yemek az) kısıtlara uyan, tatlı / yan / ara
  // öğün olmayan her hızlı yemek (kahvaltılık bir yumurta yemeği de akşamı kurtarır)
  const dene=gevsek=>pool().forEach(r=>{if(r.n==cur.n||!kurtarUyar(tur,k,r))return;
-  if(gevsek?(isTatli(r)||corbaMi(r)||SIDE.has(norm(r.n))||r.snack||why(r)||!oncedenYetisir(r,d,s)):!slotOk(r,d,s))return;const m=missOf(k,r).length;
+  if(gevsek?(isTatli(r)||doyurmaz(r,s)||SIDE.has(norm(r.n))||r.snack||why(r)||!oncedenYetisir(r,d,s)):!slotOk(r,d,s))return;const m=missOf(k,r).length;
   const sc=score(r,d,s,plan)-m*4-(tur=='yorgun'?(r.t||30)/10+stepsOf(r).length/3:0);if(sc>bs){bs=sc;best=r}});
  dene(false);if(!best)dene(true);
  return{k,eski:cur.n,yeni:best?best.n:null}})}
@@ -7261,6 +7330,7 @@ const SOUP=/çorba|kelle paça|^ekşili köfte$|^gazpaço$|^harira$/i;
 // Zaten yoğurtlu olanlara ve salata/meze türü yemeklere yoğurt önerilmez; laktozsuz/vegan beslenene ve yoğurdu sevmeyene yoğurt önerilmez.
 function sideTip(r){if(!r)return'';const n=r.n,P=S.prof||{},rx=P.rx||[],yog=r.i.some(x=>/yoğurt|kefir/i.test(x.n)),
  noY=yog||rx.includes('laktoz')||rx.includes('vegan')||disList(P.dis).some(d=>/yogurt|cacik|sut urun/.test(d)),Y=noY?'':'yoğurt ya da cacık';
+ if(salataMeze(r)&&!SIDE.has(norm(n)))return noY?'ekmek':'yoğurt';
  if(/salata|kısır|humus|cacık|ezmesi|smoothie|puding/i.test(n))return'';
  const J=(...a)=>a.filter(Boolean).join(' · ');
  if(isFish(r))return'mevsim salatası';
@@ -7284,20 +7354,27 @@ const SALD=[['Mevsim salatası','Marul:200,Domates:150,Salatalık:1a,Havuç:1a,Z
  ['Gavurdağı salatası','Domates:250,Soğan:1a,Maydanoz:0.5a,Ceviz:20,Zeytinyağı:15,Limon:0.5a','Domates ve soğanı küçük küp doğra, maydanozu kıy.|Cevizi elinle ufala.|Hepsini zeytinyağı, limon ve az tuzla karıştır.'],
  ['Yeşil salata','Marul:200,Salatalık:1a,Dereotu:0.5a,Zeytinyağı:15,Limon:0.5a','Marulu ve dereotunu yıka, doğra.|Salatalığı dilimle.|Zeytinyağı, limon ve az tuzla karıştır.']]
  .map(([n,i,y])=>Object.assign(libR(['',n,10,'oa','-',i]),{y:y.split('|'),sal:1}));
-let SDL=null;const SDLIB=()=>SDL||(SDL=Object.assign({bulgur:Object.assign(libR(LIB.find(e=>e[1]=='Bulgur pilavı')),{s:4}),pirinc:Object.assign(libR(LIB.find(e=>e[1]=='Pirinç pilavı')),{s:4}),salata:Object.assign(libR(LIB.find(e=>e[1]=='Çoban salata')),{sal:1})},SDX,Object.fromEntries(SALD.map((x,i)=>['sal'+i,x]))));
+// Yandaki mezeler (D180): en çok 15 dakikalık olanlar. İlk beşi yoğurtlu, sade yoğurdun yerine; kalanı salatanın yerine geçer
+const MEZE=['Cacık','Haydari','Yoğurtlu semizotu salatası','Yoğurtlu havuçlu kabak salatası','Yoğurtlu mor lahana salatası','Acılı ezme','Mor lahana salatası','Turp salatası'],MEZE_YOG=5;
+let SDL=null;const SDLIB=()=>SDL||(SDL=Object.assign({bulgur:Object.assign(libR(LIB.find(e=>e[1]=='Bulgur pilavı')),{s:4}),pirinc:Object.assign(libR(LIB.find(e=>e[1]=='Pirinç pilavı')),{s:4}),salata:Object.assign(libR(LIB.find(e=>e[1]=='Çoban salata')),{sal:1})},SDX,Object.fromEntries(SALD.map((x,i)=>['sal'+i,x])),Object.fromEntries(MEZE.map((n,i)=>['mez'+i,Object.assign(libR(LIB.find(e=>e[1]==n)),{mz:1})]))));
 const SALADS=()=>[SDLIB().salata,...SALD];
 // Günün salatası: haftaya göre karışık sıra, öğle ve akşam farklı; kısıta uymayan (ör. ceviz alerjisi) atlanır
 const saladFor=(di,si)=>{const L=SALADS().filter(x=>!why(x));return L.length?L[(snkH((S.wk||'')+'sal')+di*2+si)%L.length]:null};
+// Günün mezesi (D180): bir öğün sade yoğurt ya da salata, sonraki öğün meze; mevsiminde ve kısıta uyanlardan
+function mezeFor(di,si,yog){const t=snkH((S.wk||'')+'mez')+di+si;if(t%2)return null;
+ const D=SDLIB(),L=MEZE.map((n,i)=>D['mez'+i]).filter((x,i)=>(i<MEZE_YOG)==yog&&!why(x)&&!tarifMevsimi(x,di,false)&&!misafirEngel(di+'-'+si,x));return L.length?L[(t>>1)%L.length]:null}
 // Hafif yemek: tek porsiyonu o öğünün hedef payının %60'ından az (hedef yoksa 450 kcal)
 const lightMeal=(r,di,si)=>{const T=target(),k=info(r).k;return T?k<T.k*sshare(di,si)*.6:k<450};
 function sideAuto(r,di,si,mode){if(!MEMO||!r)return sideAuto0(r,di,si,mode);let m=MEMO.s.get(r);if(!m)MEMO.s.set(r,m=new Map());const k=di+','+si+','+mode;let v=m.get(k);if(!v){v=sideAuto0(r,di,si,mode);m.set(k,v)}return v}
 function sideAuto0(r,di,si,mode){if(!r||si==0||!S.prof||mode=='yok')return[];const n=r.n,D=SDLIB(),ok=x=>x&&!why(x)&&!misafirEngel(di+"-"+si,x);
+ // Etsiz salata ve meze (D180): proteini azsa yanında yoğurt, yoğurt olmuyorsa ekmek; 20 g proteine ulaşan kendi yeter
+ if(salataMeze(r)&&!SIDE.has(norm(n)))return mode=='hep'||info(r).p<20?[[r.i.some(x=>/yoğurt|kefir/i.test(x.n))?null:D.yogurt,D.ekmek,D.gekmek].find(ok)].filter(Boolean):[];
  if(/salata|kısır|humus|cacık|ezme|smoothie|puding|haydari|piyaz|tarator|^fava$/i.test(n)||SIDE.has(norm(n)))return[];
  const light=lightMeal(r,di,si),soup=SOUP.test(n),hasY=r.i.some(x=>/yoğurt|kefir/i.test(x.n)),Y=!hasY&&ok(D.yogurt)?D.yogurt:null,bread=[D.ekmek,D.gekmek].find(ok);
  // Türk sofrasındaki gibi: çorba → ekmek + salata; makarna, pilav, mantı, börek (zaten tahıllı) → yoğurt + salata; yumurtalı/kahvaltılık → ekmek + salata;
  // tencere, sebze, zeytinyağlı → pilav + yoğurt (yoğurt olmazsa salata); et, tavuk, köfte, balık → salata
  const grain=cFam(r).length||/pilav|mantı|börek|gözleme|dürüm|makarna/i.test(n),egg=(r.m||'').includes('k'),dry=isFish(r)||(mainP(r).length&&!/yemeği|kebabı|güveç|kapama|nohut|fasulye|bezelye|türlü|pilav/i.test(n));
- const SA=saladFor(di,si),sec=dry||soup||egg||!Y?SA:Y;let L;
+ const SA=saladFor(di,si),sec=dry||soup||egg||!Y?mezeFor(di,si,false)||SA:mezeFor(di,si,true)||Y;let L;
  if(soup)L=light?[bread,SA]:[SA];
  else if(grain)L=light?[Y,SA]:[Y||SA];
  else if(egg)L=light?[bread,SA]:[SA];
@@ -7331,7 +7408,7 @@ function listDiff(fn,F,W){const snap=()=>{const o={};need().forEach(x=>{if(x.tum
 const sideIng=L=>new Set(L.flatMap(r=>r.i.map(x=>(find(x.n)||{n:x.n}).n)));
 function sdTog(k){const on=sidesOf(k).length>0,r=rOf(S.plan[k]),[d,s]=k.split('-').map(Number),F=sideIng(on?sidesOf(k):sideAuto(r,d,s,'hep'));const m=listDiff(()=>{S.sd=S.sd||{};const wk=weekKey();Object.keys(S.sd).forEach(x=>{if(x.slice(0,10)<wk)delete S.sd[x]});S.sd[(S.wk||'')+'|'+k]=[on?0:1,r.n]},F);up();
  const L=sidesOf(k);alert((on?'✓ Yanındakiler çıkarıldı':L.length?'✓ Yanına eklendi\n'+sideNames(L)+'.':'Yanına eklenecek bir şey yok')+'\n'+m)}
-function setSideP(v){if(!S.prof||SIDEP()==v)return;const m=listDiff(()=>{S.prof.side=v;S.sd={}},sideIng(Object.values(SDLIB())));up();alert('✓ Seçimin kaydedildi\n'+{hafif:'Hafif yemeklerin yanına pilav ya da ekmek ve yoğurt eklenecek.',hep:'Her ana yemeğin yanına yoğurt ya da salata eklenecek.',yok:'Yemeklerin yanına bir şey eklenmeyecek.'}[v]+'\n'+m)}
+function setSideP(v){if(!S.prof||SIDEP()==v)return;const m=listDiff(()=>{S.prof.side=v;S.sd={}},sideIng(Object.values(SDLIB())));up();alert('✓ Seçimin kaydedildi\n'+{hafif:'Hafif yemeklerin yanına pilav ya da ekmek ile yoğurt, salata ya da meze eklenecek.',hep:'Her ana yemeğin yanına yoğurt, salata ya da meze eklenecek.',yok:'Yemeklerin yanına bir şey eklenmeyecek.'}[v]+'\n'+m)}
 function snacks(){const rx=(S.prof||{}).rx||[],no=c=>[...c].some(ch=>({S:rx.includes('laktoz')||rx.includes('vegan'),Y:rx.includes('yumurta')||rx.includes('vegan'),K:rx.includes('kuruyemis'),H:rx.includes('vegan'),Z:rx.includes('susam'),O:rx.includes('soya')})[ch]);
 return[['1 kase süzme yoğurt + 1 muz',300,20,'S'],['2 haşlanmış yumurta',145,13,'Y'],['1 avuç badem veya ceviz (30 g)',180,6,'K'],['Humus + havuç çubukları',200,7,'Z'],['1 bardak kefir veya süt',120,7,'S'],['1 muz + 1 yemek kaşığı fıstık ezmesi',200,5,'K'],['1 kase haşlanmış nohut (150 g)',245,13,'']].filter(x=>!no(x[3]))}
 // Kişi sayısına göre ölçek: tarif s porsiyonluk. F: tarif kartında "N kişilik" düz miktar.
