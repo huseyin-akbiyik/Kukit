@@ -1,4 +1,4 @@
-import{d as e,u as t}from"./index-wivWU-Vj.js";import{i as n,n as r,t as i}from"./market-CDYBFN3X.js";var a=`/*
+var e=()=>window.KUKIT_SOK??!!{name:`Kukit`,version:`1.1.0`,email:`destek@kukitapp.com`,adres:`app.kukitapp.com`,build:`202612311808`,test:!0}.test,t=()=>`javascript:`+encodeURIComponent(`/*
  * Şok sepet yardımcısı (D181). Kukit'te çalışmaz: metni kopyalanıp Safari'de yer imi olarak saklanır, kişi Şok'un
  * sitesinde kendi oturumu açıkken dokunur. Panodaki sepet kodunu okur, ürünleri o hesabın sepetine koyar.
  * Şifre, hesap ve sepet bilgisi Kukit'e ya da başka yere gitmez; istekler yalnız açık olan Şok sitesine yapılır.
@@ -8,6 +8,12 @@ import{d as e,u as t}from"./index-wivWU-Vj.js";import{i as n,n as r,t as i}from"
   var ID = 'kukit-sepet',
     eski = document.getElementById(ID);
   if (eski) eski.remove();
+  /* Kurulum sayfasında çalıştıysa kurulum doğrudur */
+  var kur = document.getElementById('sok-kur');
+  if (kur) {
+    kur.dispatchEvent(new Event('yardimci-calisti'));
+    return;
+  }
   if (!/(^|\\.)sokmarket\\.com\\.tr$/.test(location.hostname)) {
     alert('Önce Şok’un sitesini aç');
     return;
@@ -26,12 +32,12 @@ import{d as e,u as t}from"./index-wivWU-Vj.js";import{i as n,n as r,t as i}from"
   );
   kutu.id = ID;
   kutu.setAttribute('role', 'dialog');
-  kutu.setAttribute('aria-label', 'Kukit sepeti');
-  var baslik = el('div', 'font-weight:700;font-size:18px', 'Kukit sepetin'),
+  kutu.setAttribute('aria-label', '%AD% sepeti');
+  var baslik = el('div', 'font-weight:700;font-size:18px', '%AD% sepetin'),
     durum = el(
       'div',
       'margin:6px 0 12px;white-space:pre-line',
-      'Kukit’te kopyaladığın sepet buraya eklenecek. Sipariş verilmez.',
+      'Kopyaladığın sepet buraya eklenecek. Sipariş verilmez.',
     ),
     alan = el(
       'textarea',
@@ -63,6 +69,17 @@ import{d as e,u as t}from"./index-wivWU-Vj.js";import{i as n,n as r,t as i}from"
       return x.indexOf(n + '=') == 0;
     });
     return m ? decodeURIComponent(m.slice(n.length + 1)) : '';
+  }
+  /* Dokunulması gereken gerçek düğmeyi yuvarlak içine alır */
+  function goster(re) {
+    var b = [].slice.call(document.querySelectorAll('button,a')).find(function (x) {
+      return !kutu.contains(x) && re.test(x.textContent.trim()) && x.getClientRects().length;
+    });
+    if (!b) return;
+    b.style.outline = '4px solid #ff3b30';
+    b.style.outlineOffset = '4px';
+    b.style.borderRadius = '20px';
+    b.scrollIntoView({ block: 'center' });
   }
   function bekle(ms) {
     return new Promise(function (r) {
@@ -134,11 +151,12 @@ import{d as e,u as t}from"./index-wivWU-Vj.js";import{i as n,n as r,t as i}from"
     if (!L.length) {
       alan.style.display = 'block';
       durum.textContent =
-        'Sepet kodu bulunamadı. Kukit’te “Şok sepetimi hazırla”ya bas, sonra kodu buraya yapıştır.';
+        'Sepet kodu bulunamadı. %AD% uygulamasında “Şok sepetimi hazırla”ya bas, sonra kodu buraya yapıştır.';
       return;
     }
     var adres = localStorage.getItem('selectedAddressId');
     if (!adres) {
+      goster(/^(Giriş Yap|Adres)/);
       durum.textContent = 'Önce Şok’a giriş yapıp teslimat adresini seç, sonra yeniden dokun.';
       return;
     }
@@ -194,6 +212,7 @@ import{d as e,u as t}from"./index-wivWU-Vj.js";import{i as n,n as r,t as i}from"
         '\\n\\nŞimdi Cepte Şok uygulamasını aç, sepetini kontrol edip siparişini ver.';
     } catch (e) {
       baslik.textContent = 'Yarım kaldı';
+      if (e.durum == 401 || e.durum == 403) goster(/^Giriş Yap/);
       durum.textContent =
         (e.durum == 401 || e.durum == 403 ? 'Şok’a giriş yapman gerekiyor.' : e.message) +
         (koyulan.length
@@ -203,5 +222,5 @@ import{d as e,u as t}from"./index-wivWU-Vj.js";import{i as n,n as r,t as i}from"
     }
   };
 })();
-`,o=()=>window.KUKIT_SOK??!!{name:`Kukit`,version:`1.1.0`,email:`destek@kukitapp.com`,adres:`app.kukitapp.com`,build:`202612311746`,test:!0}.test,s=()=>`javascript:`+encodeURIComponent(a.replace(/\/\*[\s\S]*?\*\//g,``).replace(/\n\s*/g,`
-`).trim());function c(e){let t=new Map;for(let{secim:n}of e.L)for(let{urun:e,k:r}of n?.L||[]){let n=/-p-(\d+)/.exec(e.y||``)?.[1];n&&t.set(n,(t.get(n)||0)+r)}return t.size?`KUKIT1:`+[...t].map(([e,t])=>`${e}*${t}`).join(`;`):``}var l=`www.sokmarket.com.tr/`;function u(){/iPhone|iPad/.test(navigator.userAgent)?location.href=`x-safari-https://`+l:window.open(`https://`+l,`_blank`,`noopener`)}var d=e();function f({s:e}){let a=e.market,l=a.id==`s`&&o()?c(e):``,f=(t=!1)=>{let n=t?l:r(e),i=copyNow(n);try{t?u():window.open(mktUrl(a.id),`_blank`,`noopener`)}catch{}shut(),siparisVer(a.id,e.L.map(({x:e,secim:t})=>t?{...e,paket:t.q}:e)),i||showText(n)};return(0,d.jsxs)(d.Fragment,{children:[(0,d.jsx)(`p`,{className:`dice-t`,children:`Sepetini ${a.yone} götürelim mi?`}),(0,d.jsx)(`p`,{className:`mut dice-s`,children:l?`Şok’un sitesi Safari’de açılır. Kukit yer imine dokun, ürünler sepetine eklensin. Sonra Cepte Şok uygulamasında sepetin hazır. Ödeme ve sipariş onayı orada.`:`${e.L.length} ürün kopyalanacak ve ${a.ad} açılacak. ${a.adim} Ödeme ve sipariş onayı orada.`}),(0,d.jsxs)(`details`,{className:`mkt-sepet`,children:[(0,d.jsxs)(`summary`,{children:[(0,d.jsx)(`b`,{children:`Sepette ne var?`}),e.fiyat?(0,d.jsx)(`b`,{className:`num`,children:n(e.fiyat.tutar)}):null]}),(0,d.jsx)(`ul`,{children:e.L.map(e=>(0,d.jsxs)(`li`,{children:[(0,d.jsx)(`span`,{children:i(e).map(e=>(0,d.jsx)(`span`,{children:e},e))}),e.secim?(0,d.jsx)(`span`,{className:`num`,children:n(e.secim.tutar)}):null]},e.x.n))})]}),l?(0,d.jsxs)(d.Fragment,{children:[(0,d.jsxs)(`details`,{className:`mkt-sepet`,children:[(0,d.jsx)(`summary`,{children:(0,d.jsx)(`b`,{children:`İlk kez mi? Yer imini kur`})}),(0,d.jsxs)(`ol`,{className:`mkt-kur`,children:[(0,d.jsx)(`li`,{children:(0,d.jsx)(t,{className:`b g s`,onClick:()=>{let e=s();copyNow(e)?alert(`✓ Kopyalandı`):showText(e)},children:`Yer imini kopyala`})}),(0,d.jsx)(`li`,{children:`Safari’de herhangi bir sayfayı yer imlerine ekle, adını Kukit yap.`}),(0,d.jsx)(`li`,{children:`Yer imlerinde Düzenle’ye bas, Kukit’in adresini silip kopyaladığını yapıştır.`}),(0,d.jsx)(`li`,{children:`Safari’de sokmarket.com.tr’yi aç, giriş yap ve teslimat adresini seç.`})]})]}),(0,d.jsx)(t,{className:`b big`,onClick:()=>f(!0),children:`Şok sepetimi hazırla`})]}):null,(0,d.jsx)(t,{className:l?`b g`:`b big`,style:l?{width:`100%`,marginTop:8}:void 0,onClick:()=>f(),children:`Sepeti kopyala ve ${a.yone} git`}),(0,d.jsx)(t,{className:`b g`,style:{width:`100%`,marginTop:8},onClick:()=>shut(),children:`Vazgeç`}),(0,d.jsx)(`p`,{className:`mut mkt-not`,children:`2 saat sonra siparişin geldi mi diye sorarız.`})]})}export{f as default};
+`.replace(/\/\*[\s\S]*?\*\//g,``).replace(/\n\s*/g,`
+`).replace(/%AD%/g,{name:`Kukit`,version:`1.1.0`,email:`destek@kukitapp.com`,adres:`app.kukitapp.com`,build:`202612311808`,test:!0}.name).trim());function n(e){let t=new Map;for(let{secim:n}of e.L)for(let{urun:e,k:r}of n?.L||[]){let n=/-p-(\d+)/.exec(e.y||``)?.[1];n&&t.set(n,(t.get(n)||0)+r)}return t.size?`KUKIT1:`+[...t].map(([e,t])=>`${e}*${t}`).join(`;`):``}var r=()=>/iPhone|iPad/.test(navigator.userAgent),i=e=>r()?`x-safari-`+e:e,a=()=>i(`https://www.sokmarket.com.tr/`);function o(e){/^x-safari/.test(e)?location.href=e:window.open(e,`_blank`,`noopener`)}var s=()=>o(a()),c=()=>o(i(new URL(`sok/`,location.href.split(/[?#]/)[0]).href)),l=`mp1_sok_kur`,u=()=>localStorage.getItem(l)==`1`,d=()=>localStorage.setItem(l,`1`);export{d as a,t as c,c as i,e as n,u as o,a as r,s,n as t};
