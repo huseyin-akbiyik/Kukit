@@ -26,7 +26,7 @@
     <link rel="apple-touch-icon" href="./apple-touch-icon-180x180.png" />
     <!-- Açılış ekranı: sayfa yüklenirken hemen görünsün diye stili burada (main.tsx kısa süre sonra kaldırır) -->
     <style>#splash{z-index:100;color:#fff;background:#1a7f45;flex-direction:column;justify-content:center;align-items:center;gap:18px;transition:opacity .28s;display:flex;position:fixed;inset:0}#splash svg{width:min(220px,62vw);height:auto}#splash.out{opacity:0;pointer-events:none}@media (prefers-reduced-motion:reduce){#splash{transition:none}}</style>
-    <script type="module" crossorigin src="./assets/index-BmMhdOdl.js"></script>
+    <script type="module" crossorigin src="./assets/index-Df1wifbH.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/paylasim-ortak-BwWloHF1.js">
     <link rel="stylesheet" crossorigin href="./assets/index-Cj5lbwbT.css">
   <link rel="manifest" href="./manifest.webmanifest"></head>
@@ -7472,7 +7472,7 @@ function elleYaz(ad,q,u){const raw=String(ad).trim().slice(0,60);if(!raw)return'
 function elleDegis(n,q,u){S.elle=elleListe().map(e=>ayniUrun(e.n,n)?(q>0?{n:e.n,q,u}:{n:e.n}):e);up()}
 function elleCikar(n){S.elle=elleListe().filter(e=>!ayniUrun(e.n,n));if(!S.elle.length)delete S.elle}
 function elleSil(n){elleCikar(n);up()}
-// Alışveriş Tercihi (D176): [kimlik, ad, adres]; m markete gideceğim. Hangi marketin görüneceğini net fiyatı belirler (src/fiyat/market.ts).
+// Alışveriş Tercihi (D176): [kimlik, ad, adres]; m markete gideceğim. Sıra ve tutar src/fiyat/market.ts'te.
 const MKT=[['s','Cepte Şok','https://www.sokmarket.com.tr/'],['mg','Migros Sanal Market','https://www.migros.com.tr/'],['g','Getir','https://getir.com/'],['t','Trendyol Go','https://www.trendyolgo.com/'],['y','Yemeksepeti','https://www.yemeksepeti.com/'],['m','Markete gideceğim','']];
 // Sitelere Kukit'ten gelindiğini söyleyen etiket (D151). Kullanıcı ya da liste bilgisi taşımaz.
 const mktUrl=k=>{const u=(MKT.find(x=>x[0]==k)||[])[2];return u?u+'?utm_source=kukit&utm_medium=app&utm_campaign=liste':undefined};
